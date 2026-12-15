@@ -1,0 +1,288 @@
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[square]{natbib}
+\bibpunct{[}{]}{;}{a}{}{,}
+\usepackage{booktabs,array,colortbl,graphicx,hyperref,xcolor,amsmath,amssymb}
+
+\renewcommand{\refname}{Referências}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabela}
+\renewcommand{\abstractname}{Abstract}
+
+\definecolor{ufalblue}{RGB}{24,54,128}
+\definecolor{insightbg}{RGB}{246,249,255}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ufalblue,
+  citecolor=ufalblue,
+  urlcolor=ufalblue
+}
+
+\sloppy
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+\title{Predição de Severidade Viária, Explicabilidade SHAP e Detecção de \emph{Blackspots} em Rodovias Federais Brasileiras (PRF 2025): Evidências Nacionais e Foco em Alagoas}
+
+\author{Robert Rodrigo Oliveira Costa\inst{1}}
+
+\address{Instituto de Computação -- Universidade Federal de Alagoas (UFAL)\\
+Maceió -- AL -- Brasil \quad | \quad Ciência de Dados -- Semestre 2026.1}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Traffic crashes on Brazilian federal highways caused 6,043 deaths in 2025, with stark regional inequality: Alagoas (AL) reached a 13.67\% fatal crash rate against the 7.18\% national average (OR = 2.06). We present a reproducible pipeline over all 72,529 PRF crash records from 2025 (\texttt{datatran2025.csv}), enforcing strict anti-leakage separation between pre-crash structural risk (Scenario A, 143 features) and post-dispatch triage (Scenario B, 206 features). Holm-Bonferroni corrected tests confirm higher lethality on single-lane highways (OR = 2.21), night/dawn (OR = 2.10), rural zones (OR = 2.07), head-on/pedestrian crashes (OR = 8.87), and non-random `Ignored' weather (OR = 1.43). Under 5-fold CV (Q1--Q3) and blind temporal Q4 validation, XGBoost leads all baselines, reaching ROC-AUC = 0.7088 and PR-AUC = 0.5285 for severe/fatal triage (ROC-AUC = 0.8362 for fatalities), explained via TreeSHAP. Haversine DBSCAN detects 330 national clusters and 29 clusters in AL (Silhouette = 0.6554), capturing 51.04\% of state deaths led by BR-316 in Satuba, operationalized in four actionable insights and an interactive Web/LLM dashboard.
+\end{abstract}
+
+\begin{resumo}
+Os sinistros em rodovias federais brasileiras provocaram 6.043 óbitos em 2025, com forte assimetria regional: Alagoas (AL) atingiu 13,67\% de letalidade frente à média nacional de 7,18\% (OR = 2,06). Este trabalho apresenta um \emph{pipeline} reprodutível sobre os 72.529 registros da PRF de 2025 (\texttt{datatran2025.csv}), com protocolo \emph{anti-leakage} separando risco pré-sinistro (Cenário A, 143 atributos) e triagem pós-chamado (Cenário B, 206 atributos). Testes com correção de Holm-Bonferroni confirmam maior letalidade em pista simples (OR = 2,21), noite/madrugada (OR = 2,10), zona rural (OR = 2,07), colisão frontal/atropelamento (OR = 8,87) e clima ``Ignorado'' (OR = 1,43). Sob CV 5-\emph{fold} (Q1--Q3) e validação temporal cega (Q4), o XGBoost lidera com ROC-AUC = 0,7088 e PR-AUC = 0,5285 para graves/fatais no Cenário B (ROC-AUC = 0,8362 para óbitos), interpretado via TreeSHAP. O DBSCAN Haversine detecta 330 \emph{clusters} nacionais e 29 em AL (Silhouette = 0,6554), capturando 51,04\% dos óbitos estaduais (liderados pela BR-316 em Satuba), consolidados em quatro \emph{insights} acionáveis e um \emph{dashboard} Web/LLM.
+\end{resumo}
+
+\section{Aplicação}
+
+Os sinistros viários figuram entre as principais causas externas de mortalidade no mundo \citep{who2023road}. No Brasil, as rodovias federais sob jurisdição da Polícia Rodoviária Federal (PRF) e do Departamento Nacional de Infraestrutura de Transportes (DNIT) acumularam em 2025 exatamente 72.529 ocorrências, \textbf{6.043 óbitos} e \textbf{20.018 feridos graves} \citep{prf2025dados}. Embora a taxa nacional de sinistros fatais seja de \textbf{7,18\%} (28,25\% graves/fatais), a severidade distribui-se de forma desigual: em \textbf{Alagoas (AL)}, 629 ocorrências geraram 96 óbitos e 231 feridos graves, elevando a letalidade estadual para \textbf{13,67\%} (quase o dobro do país).
+
+Sob restrições de efetivo e orçamento, gestores da PRF, engenheiros do DNIT e concessionárias precisam converter boletins históricos em decisões práticas. Este projeto articula inferência estatística, aprendizado de máquina explicável, clusterização geoespacial e síntese por LLM para apoiar três frentes decisórias: \textbf{(i)} realocação dinâmica de patrulhamento e equipes de resgate (PRF/SAMU) por corredor e janela horária; \textbf{(ii)} priorização de engenharia viária (radares, tachões, sonorizadores, iluminação e travessias) nos trechos mais letais; e \textbf{(iii)} triagem preditiva no despacho de emergências e governança dos boletins eletrônicos.
+
+\section{Base de Dados}
+
+Utilizou-se a base oficial da PRF de acidentes agrupados por ocorrência em 2025 (\texttt{datatran2025.csv}, 01/01/2025--31/12/2025) \citep{prf2025dados}, auditada com \textbf{72.529 linhas} e \textbf{30 colunas} (\texttt{latin1}, separador \texttt{;}), abrangendo variáveis temporais, espaciais/viárias, contextuais, administrativas e contagens pós-desfecho.
+
+\subsection{Auditoria de Qualidade e Engenharia de Atributos}
+
+O módulo \texttt{01\_limpeza\_auditoria.py} expandiu a base para \textbf{72.529 $\times$ 71} colunas sem descartar registros válidos (Tabela~\ref{tab:auditoria}). A coluna multivalorada \texttt{tracado\_via} (605 combinações separadas por \texttt{;}) foi decomposta por casamento exato de \emph{tokens} em \textbf{12 \emph{flags} binárias} (\texttt{reta}, \texttt{curva}, \texttt{declive}, \texttt{aclive}, \texttt{intersecao}, \texttt{rotatoria}, \texttt{retorno}, \texttt{obras}, \texttt{viaduto}, \texttt{ponte}, \texttt{desvio}, \texttt{tunel}), além de \texttt{n\_elementos\_tracado} e \texttt{possui\_curva\_ou\_inclinacao}. A transição contínua 23h59--00h00 foi preservada via \emph{encoding} cíclico:
+\begin{equation}
+\text{hora\_sin} = \operatorname{sen}\!\left(\frac{2\pi \cdot \text{hora\_decimal}}{24}\right), \qquad \text{hora\_cos} = \cos\!\left(\frac{2\pi \cdot \text{hora\_decimal}}{24}\right).
+\end{equation}
+Derivaram-se ainda \emph{flags} de calendário (\texttt{mes}, \texttt{dia\_semana\_num}, \texttt{fim\_de\_semana}, \texttt{periodo\_estendido\_fds}, \texttt{madrugada\_ou\_noite}), região, os alvos binários \texttt{alvo\_grave\_fatal} (28,25\%) e \texttt{alvo\_fatal} (7,18\%), e a escala ordinal \texttt{severidade\_ord} $\in \{0,1,2,3\}$.
+
+\begin{table}[htb]
+\centering
+\caption{Auditoria de integridade e pré-processamento em \texttt{datatran2025.csv} ($N = 72.529$).}
+\label{tab:auditoria}
+\scriptsize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.85cm} r >{\raggedright\arraybackslash}p{8.45cm} @{}}
+\toprule
+\textbf{Achado / Inconsistência} & \textbf{Ocorr.} & \textbf{Tratamento Implementado} \\
+\midrule
+Nulo em \texttt{classificacao\_acidente} & 1 & \texttt{id=652519} (Penaforte/CE, BR-116 km 546,2; 1 morto, 1 ferido): imputação determinística para \emph{Com Vítimas Fatais}. \\
+Nulos administrativos & 2/22/38 & Preenchimento explícito (\emph{``Não Informado''}) em \texttt{regional}/\texttt{delegacia}/\texttt{uop} + \emph{flag} \texttt{uop\_ausente}. \\
+Clima espúrio (\emph{``Neve''}) & 1 & Ocorrência em Frutal/MG recategorizada para \emph{``Outros/Raro''} em \texttt{condicao\_clima\_tratada}. \\
+Rodovia sentinela (\texttt{br=0}) & 167 & 100\% equivalem a \texttt{km=0} e \texttt{sentido\_via='Não Informado'}; criada \emph{flag} \texttt{rodovia\_nao\_identificada}. \\
+Clima \emph{``Ignorado''} & 1.000 & Mantido como categoria explícita + \emph{flag} \texttt{clima\_ignorado} (quebra de MCAR provada na Seção~3). \\
+Divergência em \texttt{pessoas} & 3.823 & \texttt{pessoas} diverge da soma dos desfechos (excluída; \texttt{feridos = leves + graves} tem 0 divergências). \\
+Vírgula decimal textual & 3 cols. & Conversão de \texttt{km}, \texttt{latitude} e \texttt{longitude} para ponto flutuante (0 \texttt{NaN} gerados). \\
+\emph{Bounding boxes} / Duplicatas & 0 / 0 & Zero \texttt{id}s ou linhas duplicadas; 0 coordenadas fora dos limites do Brasil e de Alagoas. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Protocolo Anti-Leakage: Cenário A vs.\ Cenário B}
+
+Para evitar vazamento de dados (\emph{data leakage}), baniram-se todas as contagens pós-desfecho (\texttt{mortos}, \texttt{feridos*}, \texttt{ilesos}, \texttt{ignorados}, \texttt{pessoas}, \texttt{classificacao\_acidente}, \texttt{severidade\_ord}) e definiram-se dois cenários:
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item \textbf{Cenário A (Pré-Sinistro / Estrutural):} 29 atributos numéricos e 7 categóricos (\texttt{uf}, \texttt{regiao}, \texttt{fase\_dia}, \texttt{sentido\_via}, \texttt{condicao\_clima\_tratada}, \texttt{tipo\_pista}, \texttt{br\_str}), gerando \textbf{143 \emph{features}} após \texttt{StandardScaler} e \texttt{OneHotEncoder(min\_frequency=80)}. Orienta patrulhamento preventivo.
+    \item \textbf{Cenário B (Triagem Pós-Chamado):} adiciona \texttt{veiculos}, \texttt{tipo\_acidente} e \texttt{causa\_acidente}, totalizando \textbf{206 \emph{features}}. Orienta despacho prioritário de resgate.
+\end{itemize}
+
+\section{Estatística Descritiva e Inferência}
+
+Na base nacional, registraram-se médias de 2,00 veículos ($\text{DP}=1,13$), 2,60 pessoas ($\text{DP}=2,26$) e km 260,04 ($\text{DP}=227,92$). Sudeste (32,16\% dos sinistros; letalidade 5,59\%) e Sul (28,56\%; 5,60\%) concentram maior volume, enquanto Norte (11,12\%) e Nordeste (10,46\%) exibem maior letalidade. Na Figura~\ref{fig:eda_ufs}(a), Alagoas figura em 5º lugar nacional em letalidade (13,67\%, IC 95\% [11,21\%; 16,58\%]), atrás apenas de MA (18,70\%), PA (17,28\%), RR (16,20\%) e AM (13,77\%). Na Figura~\ref{fig:eda_ufs}(b), os 629 sinistros de AL distribuem-se em BR-101 ($n=254$; 31 óbitos; 11,4\% fatal; 31,5\% G/F), BR-316 ($n=177$; 27 óbitos; 13,6\% fatal; 44,1\% G/F), BR-104 ($n=130$; 16 óbitos; 11,5\% fatal; 45,4\% G/F) e Outras BRs ($n=68$; 22 óbitos; 26,5\% fatal; 55,9\% G/F). Em AL, \textbf{61,84\%} dos sinistros ocorrem em pista simples (vs.\ 47,77\% no resto do Brasil, com 15,42\% de letalidade em pista simples alagoana), \textbf{73,61\%} em zona rural (vs.\ 57,00\%) e \textbf{5,72\%} são atropelamentos (vs.\ 4,20\%).
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.80\textwidth]{figuras/fig01_eda_letalidade_ufs_br_al.pdf}
+\caption{(a) Taxa fatal por UF com IC Wilson 95\%; (b) Severidade e óbitos por rodovia em Alagoas.}
+\label{fig:eda_ufs}
+\end{figure}
+
+A Figura~\ref{fig:eda_fatores} evidencia os contrastes das hipóteses H1--H4: pista simples (9,86\% vs.\ 4,88\% dupla e 4,06\% múltipla), janela noturna e fins de semana (amanhecer 11,20\% e plena noite 10,18\% vs.\ pleno dia 5,07\%), atropelamento de pedestre (29,51\%) e colisão frontal (29,46\%) frente à colisão traseira (4,31\%), além de nevoeiro/neblina (10,85\%) e clima ``Ignorado'' (9,90\%). No mapa de calor (Figura~\ref{fig:eda_heatmap}), o volume de ocorrências concentra-se nos picos diurnos (07h--08h e 17h--19h) e de sexta a domingo, enquanto a letalidade dispara na \textbf{madrugada (00h--05h)}, superando 14\%--18\%.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.78\textwidth]{figuras/fig02_eda_fatores_hipoteses.pdf}
+\caption{Taxa fatal por tipo de pista, fase do dia $\times$ fim de semana, tipologia e condição climática (H1--H4).}
+\label{fig:eda_fatores}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.78\textwidth]{figuras/fig03_eda_heatmap_dia_hora.pdf}
+\caption{Padrão dia $\times$ hora: (a) volume de ocorrências; (b) letalidade fatal (\%) crítica na madrugada (00h--05h).}
+\label{fig:eda_heatmap}
+\end{figure}
+
+Aplicaram-se testes Qui-quadrado ($\chi^2$), \emph{Odds Ratio} (OR, IC 95\%), $V$ de Cramér, Mann-Whitney $U$ e Kruskal-Wallis sobre \texttt{severidade\_ord}, com correção múltipla de \textbf{Holm-Bonferroni} \citep{holm1979simple} (Tabela~\ref{tab:hipoteses}). Todas as hipóteses foram confirmadas ($p_{\text{Holm}} < 0,05$). Os testes de Mann-Whitney corroboraram H1a ($p = 3,95\times 10^{-128}$), H1b ($p = 1,31\times 10^{-11}$), H2a ($p = 1,07\times 10^{-12}$), H3a ($p = 1,05\times 10^{-5}$), H3c ($p < 10^{-300}$) e H\textsubscript{AL} ($p = 2,96\times 10^{-8}$), bem como Kruskal-Wallis para \texttt{tipo\_pista} ($H=580,21$), \texttt{fase\_dia} ($H=59,15$), clima ($H=82,54$) e região ($H=452,32$, todos $p \le 1,5\times 10^{-12}$). H4a e H4b rejeitam ausência completamente aleatória (MCAR) \citep{rubin1976inference}: o clima ``Ignorado'' associa-se a maior mortalidade (OR = 1,43) e a áreas rurais (OR = 1,27).
+
+\begin{table}[htb]
+\centering
+\caption{Testes de hipótese com correção de Holm-Bonferroni ($\alpha = 0,05$).}
+\label{tab:hipoteses}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} l >{\raggedright\arraybackslash}p{4.0cm} r r r r r r @{}}
+\toprule
+\textbf{Hip.} & \textbf{Contraste (Exposto vs.\ Ref.)} & \textbf{Exp.\ (\%)} & \textbf{Ref.\ (\%)} & \textbf{OR [IC 95\%]} & \textbf{$\chi^2$} & \textbf{V} & \textbf{$p_{\text{Holm}}$} \\
+\midrule
+H1a & Pista Simples vs.\ Dupla/Múlt. (Fatal) & 9,86 & 4,73 & 2,21 [2,08; 2,34] & 715,18 & 0,099 & $1,94\times 10^{-156}$ \\
+H1a\textsubscript{GF} & Pista Simples vs.\ Dupla/Múlt. (G/F) & 33,41 & 23,52 & 1,63 [1,58; 1,69] & 874,45 & 0,110 & $4,91\times 10^{-191}$ \\
+H1b & Curva/Declive/Aclive vs.\ Demais & 8,79 & 6,45 & 1,40 [1,32; 1,48] & 128,70 & 0,042 & $7,11\times 10^{-29}$ \\
+H2a & Noite/Amanhecer vs.\ Dia/Anoitecer & 10,30 & 5,20 & 2,10 [1,98; 2,22] & 674,09 & 0,096 & $1,55\times 10^{-147}$ \\
+H2b & Fim de Semana vs.\ Seg--Sex (Fatal) & 8,56 & 6,54 & 1,34 [1,26; 1,42] & 95,37 & 0,036 & $1,11\times 10^{-21}$ \\
+H2b\textsubscript{GF} & Fim de Semana vs.\ Seg--Sex (G/F) & 30,49 & 27,22 & 1,17 [1,13; 1,21] & 82,80 & 0,034 & $5,45\times 10^{-19}$ \\
+H3a & Zona Rural vs.\ Urbana (Fatal) & 9,11 & 4,62 & 2,07 [1,94; 2,20] & 536,29 & 0,086 & $1,33\times 10^{-117}$ \\
+H3b & Nevoeiro/Neblina vs.\ Demais & 10,85 & 7,16 & 1,58 [1,21; 2,07] & 11,24 & 0,012 & $1,60\times 10^{-3}$ \\
+H3c & Frontal / Pedestre vs.\ Demais & 29,48 & 4,50 & 8,87 [8,35; 9,43] & 6.511,11 & 0,300 & $< 10^{-300}$ \\
+H4a & Clima ``Ignorado'' vs.\ Informado & 9,90 & 7,15 & 1,43 [1,16; 1,76] & 11,22 & 0,012 & $1,60\times 10^{-3}$ \\
+H4b & Clima ``Ignorado'' em Zona Rural & 62,80 & 57,06 & 1,27 [1,12; 1,45] & 13,26 & 0,014 & $8,14\times 10^{-4}$ \\
+H\textsubscript{AL} & Alagoas vs.\ Resto do Brasil (Fatal) & 13,67 & 7,13 & 2,06 [1,64; 2,60] & 40,07 & 0,024 & $9,78\times 10^{-10}$ \\
+H\textsubscript{AL,GF} & Alagoas vs.\ Resto do Brasil (G/F) & 40,54 & 28,15 & 1,74 [1,48; 2,04] & 47,24 & 0,026 & $3,13\times 10^{-11}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Métodos Avaliados}
+
+Nos quatro experimentos (Cenários A e B $\times$ alvos \texttt{alvo\_grave\_fatal} e \texttt{alvo\_fatal}), compararam-se seis classificadores \citep{pedregosa2011scikit}: \textbf{(1) Dummy Baseline} (\emph{most\_frequent}); \textbf{(2) Regressão Logística} ($C=0,5$, \texttt{lbfgs}, \texttt{class\_weight='balanced'}); \textbf{(3) Árvore de Decisão} (\texttt{max\_depth=8}, \texttt{min\_samples\_leaf=50}, \texttt{balanced}); \textbf{(4) Random Forest} \citep{breiman2001random} (140 árvores, \texttt{max\_depth=15}, \texttt{max\_samples=0,75}, \texttt{balanced\_subsample}); \textbf{(5) XGBoost} \citep{chen2016xgboost} (260 árvores \texttt{hist}, \texttt{max\_depth=5}, $\eta=0,06$, \texttt{subsample=0,85}, \texttt{colsample\_bytree=0,80}, \texttt{eval\_metric='aucpr'} e \texttt{scale\_pos\_weight} $= n_{\text{neg}}/n_{\text{pos}}$); e \textbf{(6) LightGBM} \citep{ke2017lightgbm} (260 árvores, \texttt{num\_leaves=31}, $\eta=0,06$, \texttt{class\_weight='balanced'}).
+
+Para explicabilidade global ($\text{média }|\text{SHAP}|$) e local por ocorrência, aplicou-se \textbf{TreeSHAP} \citep{lundberg2020treeshap} sobre o campeão em árvores. Para detecção espacial de \emph{blackspots}, empregou-se \textbf{DBSCAN} \citep{ester1996dbscan} com distância geodésica \textbf{Haversine} e \texttt{ball\_tree} ($R = 6.371,0088\text{ km}$), ranqueando \emph{clusters} por:
+\begin{equation}
+\text{Escore}_{\text{prioridade}} = 5,0 \times \text{mortos} + 2,0 \times \text{feridos\_graves} + 0,5 \times \text{ocorrências}.
+\end{equation}
+Complementarmente, construiu-se um \emph{dashboard} web interativo (\texttt{05\_dashboard\_e\_llm.py}) com mapa Folium, simulador ML+SHAP em tempo real (\texttt{/api/simular}) e gerador de \emph{briefings} operacionais via LLM (\texttt{/api/resumo\_llm}).
+
+\section{Métricas de Avaliação}
+
+Frente ao desbalanceamento das classes (28,25\% grave/fatal e 7,18\% fatal), utilizaram-se métricas complementares: \textbf{ROC-AUC} para discriminação global; \textbf{PR-AUC (\emph{Average Precision})} como critério primário na classe minoritária \citep{saito2015precision} (linhas de base 0,2825 e 0,0699 em Q4); \textbf{Precisão}, \textbf{Revocação}, \textbf{F1-Score} e \textbf{Matriz de Confusão} no limiar calibrado e em 0,50; \textbf{Brier Score} \citep{brier1950verification} para calibração probabilística; e \textbf{Silhouette Haversine} \citep{rousseeuw1987silhouettes} mais concentração óbitos/ocorrências para o DBSCAN.
+
+\section{Métodos de Avaliação}
+
+Adotou-se esquema de \textbf{dupla validação} em \texttt{03\_modelagem\_shap.py}: \textbf{(1) 5-Fold Stratified Cross-Validation em Q1--Q3} ($n = 53.280$), ajustando o \texttt{ColumnTransformer} dentro de cada dobra para garantir zero vazamento; e \textbf{(2) Validação Temporal Prospectiva Cega em Q4} (Out--Dez, $n = 19.249$, prevalências de 28,25\% G/F e 6,99\% fatal), treinando exclusivamente em Jan--Set. A \textbf{calibração do limiar ótimo de F1} ocorreu internamente em \textbf{agosto--setembro} (ajustando em Jan--Jul), mantendo Q4 estritamente cego. No DBSCAN, testaram-se $\varepsilon \in \{0,8; 1,5; 2,5\}\text{ km}$ e $\text{min\_samples} \in \{15, 20, 30\}$ no Brasil, e $\varepsilon \in \{1,0; 1,5; 2,0\}\text{ km}$ e $\text{min\_samples} \in \{5, 8\}$ em AL.
+
+\section{Resultados e Discussão}
+
+\subsection{Comparação dos Modelos Preditivos (CV 5-Fold e Teste Cego Q4)}
+
+A Tabela~\ref{tab:modelos} e a Figura~\ref{fig:roc_pr} consolidam os resultados dos seis modelos nos quatro experimentos em Q4. O \textbf{XGBoost} é o campeão nos quatro cenários por PR-AUC/ROC-AUC (seguido de perto pelo LightGBM). A inclusão de tipologia e causa no Cenário B eleva a discriminação em Q4 de ROC-AUC = 0,6224 / PR-AUC = 0,3949 para \textbf{0,7088 / 0,5285} (+87,1\% sobre o \emph{baseline} 0,2825) em grave/fatal, e de 0,7259 / 0,1877 para \textbf{0,8362 / 0,3527} (5,0$\times$ o \emph{baseline} 0,0699) em óbitos. A calibração do limiar em Ago--Set supera o corte fixo 0,50 em F1-Score em todos os experimentos (ex.: de 0,4396 para 0,4601 no Cenário A G/F com 79,8\% de revocação; de 0,3207 para 0,4000 no Cenário B Fatal).
+
+\begin{table}[htb]
+\centering
+\caption{Desempenho dos 6 classificadores nos 4 experimentos: CV 5-\emph{Fold} (Q1--Q3) e Teste Cego Q4 ($n = 19.249$, limiar calibrado).}
+\label{tab:modelos}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{} ll cccc ccccc @{}}
+\toprule
+\textbf{Experimento} & \textbf{Modelo} & \textbf{CV ROC} & \textbf{CV PR} & \textbf{Q4 ROC} & \textbf{Q4 PR} & \textbf{Limiar} & \textbf{F1} & \textbf{Prec.} & \textbf{Rec.} & \textbf{Brier} \\
+\midrule
+\textbf{Cen. A (G/F)} & Dummy (Baseline) & 0,5000 & 0,2826 & 0,5000 & 0,2825 & 0,500 & 0,000 & 0,000 & 0,000 & 0,2825 \\
+143 \emph{features} & Regressão Logística & 0,6224 & 0,3885 & 0,6145 & 0,3834 & 0,448 & 0,458 & 0,330 & 0,748 & 0,2409 \\
+Pré-sinistro & Árvore de Decisão & 0,6069 & 0,3698 & 0,5975 & 0,3667 & 0,399 & 0,448 & 0,307 & 0,829 & 0,2419 \\
+& Random Forest & 0,6286 & 0,3972 & 0,6162 & 0,3879 & 0,417 & 0,459 & 0,320 & 0,810 & \textbf{0,2323} \\
+& \textbf{XGBoost} & \textbf{0,6299} & \textbf{0,3987} & \textbf{0,6224} & \textbf{0,3949} & 0,416 & \textbf{0,460} & 0,323 & 0,798 & 0,2344 \\
+& LightGBM & 0,6275 & 0,3954 & 0,6209 & 0,3948 & 0,376 & 0,459 & 0,313 & \textbf{0,857} & 0,2339 \\
+\midrule
+\textbf{Cen. B (G/F)} & Dummy (Baseline) & 0,5000 & 0,2826 & 0,5000 & 0,2825 & 0,500 & 0,000 & 0,000 & 0,000 & 0,2825 \\
+206 \emph{features} & Regressão Logística & 0,7137 & 0,5252 & 0,7034 & 0,5168 & 0,482 & 0,503 & 0,420 & 0,627 & 0,2146 \\
+Pós-chamado & Árvore de Decisão & 0,6846 & 0,4825 & 0,6809 & 0,4835 & 0,412 & 0,483 & 0,346 & \textbf{0,803} & 0,2181 \\
+& Random Forest & 0,7082 & 0,5207 & 0,6950 & 0,5090 & 0,446 & 0,493 & 0,389 & 0,676 & 0,2129 \\
+& \textbf{XGBoost} & \textbf{0,7193} & \textbf{0,5358} & \textbf{0,7088} & \textbf{0,5285} & 0,473 & \textbf{0,507} & 0,424 & 0,631 & 0,2096 \\
+& LightGBM & 0,7174 & 0,5335 & 0,7080 & 0,5264 & 0,492 & 0,507 & \textbf{0,443} & 0,592 & \textbf{0,2084} \\
+\midrule
+\textbf{Cen. A (Fatal)} & Dummy (Baseline) & 0,5000 & 0,0725 & 0,5000 & 0,0699 & 0,500 & 0,000 & 0,000 & 0,000 & 0,0699 \\
+143 \emph{features} & Regressão Logística & 0,6967 & 0,1574 & 0,7066 & 0,1704 & 0,668 & 0,237 & 0,181 & 0,343 & 0,2247 \\
+Pré-sinistro & Árvore de Decisão & 0,6711 & 0,1347 & 0,6815 & 0,1472 & 0,627 & 0,213 & 0,146 & 0,393 & 0,2216 \\
+& Random Forest & 0,7052 & \textbf{0,1640} & 0,7182 & 0,1762 & 0,576 & 0,248 & \textbf{0,198} & 0,333 & \textbf{0,1716} \\
+& \textbf{XGBoost} & \textbf{0,7073} & 0,1627 & 0,7259 & \textbf{0,1877} & 0,598 & 0,243 & 0,168 & \textbf{0,441} & 0,1912 \\
+& LightGBM & 0,7039 & 0,1624 & \textbf{0,7262} & 0,1831 & 0,598 & \textbf{0,252} & 0,179 & 0,427 & 0,1777 \\
+\midrule
+\textbf{Cen. B (Fatal)} & Dummy (Baseline) & 0,5000 & 0,0725 & 0,5000 & 0,0699 & 0,500 & 0,000 & 0,000 & 0,000 & 0,0699 \\
+206 \emph{features} & Regressão Logística & 0,8235 & 0,3120 & 0,8247 & 0,3132 & 0,724 & 0,382 & 0,310 & \textbf{0,496} & 0,1688 \\
+Pós-chamado & Árvore de Decisão & 0,7851 & 0,2788 & 0,7975 & 0,2801 & 0,754 & 0,369 & 0,339 & 0,404 & 0,1686 \\
+& Random Forest & 0,8159 & 0,3266 & 0,8154 & 0,3265 & 0,615 & 0,380 & 0,329 & 0,451 & 0,1419 \\
+& \textbf{XGBoost} & \textbf{0,8326} & \textbf{0,3447} & \textbf{0,8362} & \textbf{0,3527} & 0,731 & \textbf{0,400} & 0,357 & 0,455 & 0,1467 \\
+& LightGBM & 0,8320 & 0,3405 & 0,8320 & 0,3468 & 0,782 & 0,398 & \textbf{0,408} & 0,388 & \textbf{0,1356} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.78\textwidth]{figuras/fig04_modelagem_roc_pr_comparacao.pdf}
+\caption{Curvas ROC e Precision-Recall em Q4 (\texttt{alvo\_grave\_fatal}): Cenário A (topo) e Cenário B (base).}
+\label{fig:roc_pr}
+\end{figure}
+
+\subsection{Explicabilidade Global e Casos Locais em Alagoas (TreeSHAP)}
+
+Na Figura~\ref{fig:shap_global}, o XGBoost estrutural (Cenário A, G/F) é guiado por \texttt{latitude} (0,179; $+0,891$), \texttt{pista\_simples} (0,142; $+0,966$), \texttt{hora\_cos} (0,104; $+0,882$), \texttt{km} (0,069) e \texttt{longitude} (0,065), enquanto \texttt{Chuva} ($-0,921$) e \texttt{BR-116} ($-0,943$) atuam como redutores relativos. No Cenário B (triagem), sobressaem \texttt{latitude} (0,174), \texttt{Colisão frontal} (0,155; $+0,993$), \texttt{Atropelamento de Pedestre} (0,140; $+0,995$), \texttt{Incêndio} (0,135; protetor $-0,9996$, 0 óbitos em 1.771 casos) e \texttt{veiculos} (0,134; $+0,938$).
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.80\textwidth]{figuras/fig05_shap_importancia_cenario_a_b.pdf}
+\caption{Importância global TreeSHAP (XGBoost, \texttt{alvo\_grave\_fatal}): (a) Cenário A; (b) Cenário B.}
+\label{fig:shap_global}
+\end{figure}
+
+A Figura~\ref{fig:cm_al} mostra a matriz de confusão do XGBoost (Cenário B Q4: 9.152 VN, 3.430 VP, 4.660 FP, 2.007 FN) e explica casos reais de Alagoas em Q4: \textbf{(i) \texttt{id=733923}} (23/11/2025, 18h30, BR-424 km 99, Coqueiro Seco/AL, pista simples, fatal), no qual o Cenário A previu \textbf{78,88\%} guiado por \texttt{latitude} ($+0,369$), \texttt{br\_str\_infrequent} ($+0,273$), \texttt{pista\_simples} ($+0,163$) e \texttt{hora\_cos} ($+0,133$); e \textbf{(ii) \texttt{id=726670}} (22/10/2025, 05h20, BR-101 km 187,9, Junqueiro/AL, atropelamento fatal, Fig.~\ref{fig:cm_al}b), no qual o Cenário B previu \textbf{92,12\%} G/F (\textbf{93,16\%} fatal) impulsionado por \texttt{Atropelamento de Pedestre} ($+1,481$), \texttt{veiculos} ($+0,315$), \texttt{latitude} ($+0,195$) e \texttt{Pedestre andava na pista} ($+0,161$).
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.80\textwidth]{figuras/fig06_matriz_confusao_e_caso_alagoas.pdf}
+\caption{(a) Matriz de confusão Q4 (XGBoost Cenário B); (b) SHAP local do caso fatal \texttt{id=726670} em Junqueiro/AL.}
+\label{fig:cm_al}
+\end{figure}
+
+\subsection{Clusterização Espacial DBSCAN Haversine: Brasil vs.\ Alagoas}
+
+No recorte nacional ($\varepsilon = 1,5\text{ km}$, $\text{min\_samples} = 20$), o DBSCAN detectou \textbf{330 \emph{clusters}} englobando 34.382 ocorrências (\textbf{47,40\%}) e 1.307 mortos (\textbf{21,63\%}), com \textbf{Silhouette = 0,5304} --- evidenciando que \textbf{78,37\% dos óbitos ocorrem dispersos} fora das aglomerações metropolitanas. Em \textbf{Alagoas} ($\varepsilon = 1,5\text{ km}$, $\text{min\_samples} = 5$), \textbf{29 \emph{clusters}} capturaram 405 ocorrências (\textbf{64,39\%}) e \textbf{49 dos 96 óbitos (51,04\%)}, com \textbf{Silhouette = 0,6554} (Figura~\ref{fig:dbscan_al}). O Top 3 alagoano reúne: \textbf{\#1 BR-316 km 255,0--271,9 (Satuba)} (48 ocorr., \textbf{9 óbitos}, 16,67\% fatal, pista simples, colisão frontal, escore 93,0); \textbf{\#2 BR-104 km 73,0--93,5 (Rio Largo)} (57 ocorr., 4 óbitos, 35,09\% G/F, álcool, escore 92,5); e \textbf{\#3 BR-104 km 33,0--37,2 (União dos Palmares)} (20 ocorr., 2 óbitos, 55,0\% G/F, 60,0\% noturno, escore 44,0).
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.80\textwidth]{figuras/fig07_dbscan_blackspots_alagoas.pdf}
+\caption{DBSCAN Haversine em Alagoas ($\varepsilon = 1,5\text{ km}$, $\text{min\_samples} = 5$): mapa espacial e Top 10 \emph{blackspots}.}
+\label{fig:dbscan_al}
+\end{figure}
+
+\subsection{Insights Acionáveis para Tomada de Decisão}
+
+\noindent\fcolorbox{ufalblue!40}{insightbg}{\parbox{0.975\textwidth}{\scriptsize
+\textbf{INSIGHT-01 --- Engenharia e Fiscalização em Pista Simples (Foco Alagoas):} \textbf{Percebemos que} ocorrências em pista simples apresentaram letalidade de 9,86\% contra 4,73\% em pistas duplas/múltiplas (OR = 2,21, $p_{\text{Holm}} = 1,94\times 10^{-156}$), risco amplificado em curvas/declives (8,79\% vs.\ 6,45\%, OR = 1,40); em Alagoas, onde 61,8\% ocorrem em pista simples e 73,6\% em área rural, a letalidade estadual alcançou 13,67\% contra 7,13\% no resto do país (OR = 2,06, $p_{\text{Holm}} = 9,78\times 10^{-10}$). \textbf{Isso sugere que} a ausência de separação física expõe condutores a colisões frontais (29,48\% de letalidade somadas a atropelamentos, OR = 8,87). \textbf{Por isso, recomendamos} priorizar tachões reflexivos, sonorizadores, radares fixos e fiscalização de ultrapassagens em pista simples nos 29 \emph{blackspots} alagoanos --- iniciando pela BR-316 km 255,0--271,9 (Satuba, 48 ocorrências e 9 óbitos). \textbf{A decisão foi sustentada por} testes Qui-quadrado Holm-Bonferroni (H1a/H1b/H3c/H\textsubscript{AL}), DBSCAN Haversine (Silhouette = 0,6554, 51,0\% dos óbitos) e explicações SHAP (XGBoost, Cenários A e B). \textbf{Após} 6 meses, \textbf{o sucesso da ação pode ser avaliado por} taxa de acidentes graves/fatais e colisões frontais por km nos 29 \emph{blackspots} \textbf{e acompanhado por} velocidade média em radares e autuações por ultrapassagem proibida. \textbf{A ação será considerada bem-sucedida se} houver redução $\ge$ 15\% nos graves/fatais e $\ge$ 20\% nos óbitos nos trechos tratados, sem migração relevante para segmentos adjacentes.
+}}
+
+\smallskip
+\noindent\fcolorbox{ufalblue!40}{insightbg}{\parbox{0.975\textwidth}{\scriptsize
+\textbf{INSIGHT-02 --- Realocação de Patrulhamento Noturno / Madrugada e Fins de Semana:} \textbf{Percebemos que} sinistros em Plena Noite/Amanhecer registram letalidade de 10,30\% contra 5,20\% de dia/anoitecer (OR = 2,10, $p_{\text{Holm}} = 1,55\times 10^{-147}$), e fins de semana elevam a mortalidade de 6,54\% para 8,56\% (OR = 1,34, $p_{\text{Holm}} = 1,11\times 10^{-21}$), com pico na madrugada (00h--05h). \textbf{Isso sugere que} fadiga, baixa visibilidade, velocidade e álcool agravam os desfechos e retardam o socorro. \textbf{Por isso, recomendamos} redistribuir ao menos 25\% das horas de patrulhamento preventivo e posicionamento SAMU/PRF para 22h--05h e sextas à noite até domingo, guiados pelo escore do Cenário A e pelo resumo tático LLM. \textbf{A decisão foi sustentada por} testes H2a/H2b, mapa de calor (Fig.~\ref{fig:eda_heatmap}) e XGBoost em Q4 (ROC-AUC = 0,6224, PR-AUC = 0,3949, Revocação = 79,8\%). \textbf{Após} 90 dias, \textbf{o sucesso da ação pode ser avaliado por} taxa de letalidade na janela 22h--05h/FDS \textbf{e acompanhado por} tempo médio de resposta e testes de alcoolemia. \textbf{A ação será considerada bem-sucedida se} houver queda $\ge$ 12\% na proporção de sinistros fatais noturnos/FDS e menor tempo de atendimento sem elevar horas-homem extras acima de 10\%.
+}}
+
+\smallskip
+\noindent\fcolorbox{ufalblue!40}{insightbg}{\parbox{0.975\textwidth}{\scriptsize
+\textbf{INSIGHT-03 --- Protocolos Rurais, Travessias de Pedestres e Neblina:} \textbf{Percebemos que} trechos rurais têm 9,11\% de letalidade frente a 4,62\% urbanos (OR = 2,07, $p_{\text{Holm}} = 1,33\times 10^{-117}$), com 78,4\% dos óbitos fora dos 330 \emph{clusters} densos; atropelamentos e colisões frontais atingem 29,48\% (OR = 8,87), e o XGBoost (Cenário B) alcança ROC-AUC = 0,7088 e PR-AUC = 0,5285 em Q4. \textbf{Isso sugere que} áreas rurais sofrem atropelamentos lindeiros e colisões frontais esparsas que exigem triagem preditiva imediata. \textbf{Por isso, recomendamos} integrar o classificador Cenário B ao despacho de emergências para acionar UTI móvel/aeromédico em chamados de atropelamento ou colisão frontal rural, e implantar travessias iluminadas em Messias, Junqueiro e Santana do Ipanema/AL. \textbf{A decisão foi sustentada por} contrastes DBSCAN (H3a/H3c) e desempenho Q4 do XGBoost (Revocação = 63,1\%, Precisão = 42,4\%) com SHAP. \textbf{Após} 6 meses, \textbf{o sucesso da ação pode ser avaliado por} taxa de sobrevida em graves/fatais e queda de atropelamentos urbano-rurais \textbf{e acompanhado por} sensibilidade da triagem pré-hospitalar. \textbf{A ação será considerada bem-sucedida se} a cobertura prioritária atingir $\ge$ 75\% nos acionamentos graves/fatais reais e houver queda $\ge$ 18\% de óbitos por atropelamento nos segmentos rurais-lindeiros.
+}}
+
+\smallskip
+\noindent\fcolorbox{ufalblue!40}{insightbg}{\parbox{0.975\textwidth}{\scriptsize
+\textbf{INSIGHT-04 --- Governança dos Boletins PRF (Clima ``Ignorado''):} \textbf{Percebemos que} os 1.000 registros com clima ``Ignorado'' têm letalidade de 9,90\% contra 7,15\% com clima informado (OR = 1,43, $p_{\text{Holm}} = 1,60\times 10^{-3}$) e maior frequência rural (62,80\% vs.\ 57,06\%, $p_{\text{Holm}} = 8,14\times 10^{-4}$), além de 1 óbito sem classificação (\texttt{id=652519}), 1 ``Neve'' em MG, 167 \texttt{br=0} e 3.823 divergências em \texttt{pessoas}. \textbf{Isso sugere que} a omissão não é aleatória (rejeita-se MCAR): em socorros rurais graves, o preenchimento é preterido e descartar tais linhas subestimaria a mortalidade. \textbf{Por isso, recomendamos} manter ``Ignorado'' como categoria explícita nos modelos e implantar travas no boletim eletrônico PRF (bloqueio climático por UF, coerência obrigatória quando $\text{mortos} > 0$ e preenchimento via API meteorológica georreferenciada). \textbf{A decisão foi sustentada por} auditoria dos 72.529 registros e testes H4a/H4b Holm-Bonferroni. \textbf{Após} 120 dias da atualização do formulário, \textbf{o sucesso da ação pode ser avaliado por} percentual de clima ``Ignorado'' e inconsistências \textbf{e acompanhado por} concordância humano vs.\ API meteorológica. \textbf{A ação será considerada bem-sucedida se} houver redução $\ge$ 50\% de ``Ignorado'' em sinistros graves/fatais e zero registros sem classificação havendo óbito.
+}}
+
+\subsection{Dashboard Web Interativo, LLM Operacional e Limitações}
+
+Como recurso adicional, entregou-se o servidor \texttt{05\_dashboard\_e\_llm.py}, o painel \texttt{Dashboard\_Executivo\_PRF2025.html} e o mapa \texttt{mapa\_blackspots\_prf2025.html}. Pela interface web, o operador consulta trecho (UF/BR/km via \texttt{km\_geo\_lookup.json}) e condições ambientais; o \emph{endpoint} \texttt{/api/simular} computa risco e os 5 principais fatores SHAP em tempo real, enquanto \texttt{/api/resumo\_llm} aciona um LLM (API compatível OpenAI, \texttt{llama.cpp} offline com \texttt{Llama-3.2-3B-Instruct} ou motor determinístico SHAP) para emitir um plano tático em quatro itens.
+
+Entre as limitações críticas destacam-se: \textbf{(1) efeito \emph{chaining} do DBSCAN} em corredores conurbados (ex.: BR-101/SC São José km 0,6--226,9 com 1.686 ocorrências, Itajaí km 4,0--170,0, e BR-116/RS Porto Alegre km 0,0--444,0), demandando HDBSCAN ou janelas quilométricas para obras pontuais; \textbf{(2) ausência de Volume Diário Médio (VDM)} para normalizar exposição por veículo-km; \textbf{(3) teto estrutural do Cenário A} (ROC-AUC = 0,6224 em G/F) frente ao Cenário B (0,7088 / 0,8362), pois a dinâmica instantânea da colisão só é conhecida pós-chamado; \textbf{(4) possível subnotificação rural} de sinistros leves; e \textbf{(5) descalibração probabilística} pelo uso de \texttt{scale\_pos\_weight} (Brier 0,1467--0,2344), sugerindo calibração isotônica antes de usar escores como probabilidades absolutas.
+
+\section{Conclusão}
+
+Este artigo desenvolveu um \emph{pipeline} auditável sobre os 72.529 sinistros da PRF em 2025, unindo limpeza \emph{anti-leakage}, testes com correção de Holm-Bonferroni, modelagem comparativa sob dupla validação (5-\emph{fold} em Q1--Q3 e teste cego temporal em Q4), TreeSHAP, DBSCAN Haversine e \emph{dashboard} Web/LLM. Comprovou-se que Alagoas apresenta letalidade quase dupla à nacional (13,67\% vs.\ 7,18\%, OR = 2,06), associada a pista simples (61,84\%), zona rural (73,61\%) e colisões frontais/atropelamentos (OR = 8,87). O XGBoost liderou os quatro experimentos (ROC-AUC = 0,8362 para óbitos no Cenário B) e os 29 \emph{blackspots} alagoanos capturaram 51,04\% dos óbitos estaduais (liderados pela BR-316 em Satuba), sustentando quatro \emph{insights} acionáveis com metas quantitativas. Trabalhos futuros incluem incorporar séries plurianuais e VDM do DNIT, aplicar HDBSCAN por rodovia para mitigar \emph{chaining} e calibrar probabilidades para despacho em tempo real.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}

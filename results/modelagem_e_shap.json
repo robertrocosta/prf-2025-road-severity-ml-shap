@@ -1,0 +1,1682 @@
+{
+  "split_info": {
+    "train_Q1_Q3": 53280,
+    "test_Q4": 19249,
+    "prevalencia_grave_fatal_train": 28.258,
+    "prevalencia_grave_fatal_test": 28.246,
+    "prevalencia_fatal_train": 7.252,
+    "prevalencia_fatal_test": 6.993
+  },
+  "cenario_a_grave_fatal": {
+    "scenario": "cenario_a",
+    "target_col": "alvo_grave_fatal",
+    "n_features_encoded": 143,
+    "best_model": "XGBoost",
+    "shap_model": "XGBoost",
+    "models": {
+      "Dummy (Baseline)": {
+        "cv5_roc_auc_mean": 0.5,
+        "cv5_roc_auc_std": 0.0,
+        "cv5_pr_auc_mean": 0.2826,
+        "cv5_pr_auc_std": 0.0,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.5,
+          "roc_auc": 0.5,
+          "pr_auc": 0.2825,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "accuracy": 0.7175,
+          "brier": 0.2825,
+          "confusion_matrix": [
+            [
+              13812,
+              0
+            ],
+            [
+              5437,
+              0
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.5,
+          "pr_auc": 0.2825,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "accuracy": 0.7175,
+          "brier": 0.2825,
+          "confusion_matrix": [
+            [
+              13812,
+              0
+            ],
+            [
+              5437,
+              0
+            ]
+          ]
+        }
+      },
+      "Regressão Logística": {
+        "cv5_roc_auc_mean": 0.6224,
+        "cv5_roc_auc_std": 0.0045,
+        "cv5_pr_auc_mean": 0.3885,
+        "cv5_pr_auc_std": 0.0049,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.4477,
+          "roc_auc": 0.6145,
+          "pr_auc": 0.3834,
+          "f1": 0.4578,
+          "precision": 0.3298,
+          "recall": 0.748,
+          "accuracy": 0.4995,
+          "brier": 0.2409,
+          "confusion_matrix": [
+            [
+              5548,
+              8264
+            ],
+            [
+              1370,
+              4067
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.6145,
+          "pr_auc": 0.3834,
+          "f1": 0.4398,
+          "precision": 0.3517,
+          "recall": 0.5867,
+          "accuracy": 0.5778,
+          "brier": 0.2409,
+          "confusion_matrix": [
+            [
+              7932,
+              5880
+            ],
+            [
+              2247,
+              3190
+            ]
+          ]
+        }
+      },
+      "Árvore de Decisão": {
+        "cv5_roc_auc_mean": 0.6069,
+        "cv5_roc_auc_std": 0.0053,
+        "cv5_pr_auc_mean": 0.3698,
+        "cv5_pr_auc_std": 0.0038,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.3986,
+          "roc_auc": 0.5975,
+          "pr_auc": 0.3667,
+          "f1": 0.4483,
+          "precision": 0.3072,
+          "recall": 0.8289,
+          "accuracy": 0.4237,
+          "brier": 0.2419,
+          "confusion_matrix": [
+            [
+              3649,
+              10163
+            ],
+            [
+              930,
+              4507
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.5975,
+          "pr_auc": 0.3667,
+          "f1": 0.421,
+          "precision": 0.3393,
+          "recall": 0.5545,
+          "accuracy": 0.5692,
+          "brier": 0.2419,
+          "confusion_matrix": [
+            [
+              7941,
+              5871
+            ],
+            [
+              2422,
+              3015
+            ]
+          ]
+        }
+      },
+      "Random Forest": {
+        "cv5_roc_auc_mean": 0.6286,
+        "cv5_roc_auc_std": 0.0044,
+        "cv5_pr_auc_mean": 0.3972,
+        "cv5_pr_auc_std": 0.0038,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.4171,
+          "roc_auc": 0.6162,
+          "pr_auc": 0.3879,
+          "f1": 0.4589,
+          "precision": 0.3201,
+          "recall": 0.8104,
+          "accuracy": 0.4602,
+          "brier": 0.2323,
+          "confusion_matrix": [
+            [
+              4452,
+              9360
+            ],
+            [
+              1031,
+              4406
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.6162,
+          "pr_auc": 0.3879,
+          "f1": 0.4239,
+          "precision": 0.3669,
+          "recall": 0.5019,
+          "accuracy": 0.6147,
+          "brier": 0.2323,
+          "confusion_matrix": [
+            [
+              9103,
+              4709
+            ],
+            [
+              2708,
+              2729
+            ]
+          ]
+        }
+      },
+      "XGBoost": {
+        "cv5_roc_auc_mean": 0.6299,
+        "cv5_roc_auc_std": 0.0043,
+        "cv5_pr_auc_mean": 0.3987,
+        "cv5_pr_auc_std": 0.0031,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.4157,
+          "roc_auc": 0.6224,
+          "pr_auc": 0.3949,
+          "f1": 0.4601,
+          "precision": 0.3233,
+          "recall": 0.7977,
+          "accuracy": 0.4712,
+          "brier": 0.2344,
+          "confusion_matrix": [
+            [
+              4734,
+              9078
+            ],
+            [
+              1100,
+              4337
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.6224,
+          "pr_auc": 0.3949,
+          "f1": 0.4396,
+          "precision": 0.3612,
+          "recall": 0.5615,
+          "accuracy": 0.5957,
+          "brier": 0.2344,
+          "confusion_matrix": [
+            [
+              8413,
+              5399
+            ],
+            [
+              2384,
+              3053
+            ]
+          ]
+        }
+      },
+      "LightGBM": {
+        "cv5_roc_auc_mean": 0.6275,
+        "cv5_roc_auc_std": 0.0035,
+        "cv5_pr_auc_mean": 0.3954,
+        "cv5_pr_auc_std": 0.0023,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.3758,
+          "roc_auc": 0.6209,
+          "pr_auc": 0.3948,
+          "f1": 0.4587,
+          "precision": 0.3132,
+          "recall": 0.8567,
+          "accuracy": 0.4289,
+          "brier": 0.2339,
+          "confusion_matrix": [
+            [
+              3598,
+              10214
+            ],
+            [
+              779,
+              4658
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.6209,
+          "pr_auc": 0.3948,
+          "f1": 0.4376,
+          "precision": 0.361,
+          "recall": 0.5553,
+          "accuracy": 0.5968,
+          "brier": 0.2339,
+          "confusion_matrix": [
+            [
+              8469,
+              5343
+            ],
+            [
+              2418,
+              3019
+            ]
+          ]
+        }
+      }
+    },
+    "top_15_shap": [
+      {
+        "feature": "latitude",
+        "mean_abs_shap": 0.17899,
+        "direction_corr": 0.8914
+      },
+      {
+        "feature": "pista_simples",
+        "mean_abs_shap": 0.14206,
+        "direction_corr": 0.9659
+      },
+      {
+        "feature": "hora_cos",
+        "mean_abs_shap": 0.1042,
+        "direction_corr": 0.8823
+      },
+      {
+        "feature": "km",
+        "mean_abs_shap": 0.06945,
+        "direction_corr": 0.2718
+      },
+      {
+        "feature": "longitude",
+        "mean_abs_shap": 0.06499,
+        "direction_corr": 0.2784
+      },
+      {
+        "feature": "tipo_pista_Simples",
+        "mean_abs_shap": 0.03768,
+        "direction_corr": 0.9611
+      },
+      {
+        "feature": "tracado_reta",
+        "mean_abs_shap": 0.03646,
+        "direction_corr": 0.8958
+      },
+      {
+        "feature": "n_elementos_tracado",
+        "mean_abs_shap": 0.03631,
+        "direction_corr": 0.9303
+      },
+      {
+        "feature": "condicao_clima_tratada_Chuva",
+        "mean_abs_shap": 0.03537,
+        "direction_corr": -0.9214
+      },
+      {
+        "feature": "hora_sin",
+        "mean_abs_shap": 0.03324,
+        "direction_corr": -0.4034
+      },
+      {
+        "feature": "sentido_via_Crescente",
+        "mean_abs_shap": 0.03249,
+        "direction_corr": 0.9407
+      },
+      {
+        "feature": "dia_semana_num",
+        "mean_abs_shap": 0.0307,
+        "direction_corr": 0.7835
+      },
+      {
+        "feature": "madrugada_ou_noite",
+        "mean_abs_shap": 0.02952,
+        "direction_corr": 0.9596
+      },
+      {
+        "feature": "br_str_BR-116",
+        "mean_abs_shap": 0.02882,
+        "direction_corr": -0.943
+      },
+      {
+        "feature": "uf_SP",
+        "mean_abs_shap": 0.02743,
+        "direction_corr": -0.9305
+      }
+    ],
+    "alagoas_q4_case": [
+      {
+        "id": 733923,
+        "data_inversa": "2025-11-23",
+        "horario": "18:30:00",
+        "br": 424,
+        "km": 99.0,
+        "municipio": "COQUEIRO SECO",
+        "tipo_pista": "Simples",
+        "tipo_acidente": "Saída de leito carroçável",
+        "classificacao_acidente": "Com Vítimas Fatais",
+        "prob_predita": 0.7888,
+        "top_contribuicoes_shap": [
+          {
+            "feature": "latitude",
+            "valor_codificado": 1.182,
+            "shap": 0.3689
+          },
+          {
+            "feature": "br_str_infrequent_sklearn",
+            "valor_codificado": 1.0,
+            "shap": 0.2732
+          },
+          {
+            "feature": "pista_simples",
+            "valor_codificado": 1.037,
+            "shap": 0.1625
+          },
+          {
+            "feature": "hora_cos",
+            "valor_codificado": 0.429,
+            "shap": 0.1332
+          },
+          {
+            "feature": "dia_semana_num",
+            "valor_codificado": 1.412,
+            "shap": 0.0603
+          },
+          {
+            "feature": "longitude",
+            "valor_codificado": 1.697,
+            "shap": -0.0584
+          },
+          {
+            "feature": "regiao_Nordeste",
+            "valor_codificado": 1.0,
+            "shap": 0.0561
+          },
+          {
+            "feature": "madrugada_ou_noite",
+            "valor_codificado": 1.239,
+            "shap": 0.0475
+          }
+        ]
+      }
+    ]
+  },
+  "cenario_b_grave_fatal": {
+    "scenario": "cenario_b",
+    "target_col": "alvo_grave_fatal",
+    "n_features_encoded": 206,
+    "best_model": "XGBoost",
+    "shap_model": "XGBoost",
+    "models": {
+      "Dummy (Baseline)": {
+        "cv5_roc_auc_mean": 0.5,
+        "cv5_roc_auc_std": 0.0,
+        "cv5_pr_auc_mean": 0.2826,
+        "cv5_pr_auc_std": 0.0,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.5,
+          "roc_auc": 0.5,
+          "pr_auc": 0.2825,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "accuracy": 0.7175,
+          "brier": 0.2825,
+          "confusion_matrix": [
+            [
+              13812,
+              0
+            ],
+            [
+              5437,
+              0
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.5,
+          "pr_auc": 0.2825,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "accuracy": 0.7175,
+          "brier": 0.2825,
+          "confusion_matrix": [
+            [
+              13812,
+              0
+            ],
+            [
+              5437,
+              0
+            ]
+          ]
+        }
+      },
+      "Regressão Logística": {
+        "cv5_roc_auc_mean": 0.7137,
+        "cv5_roc_auc_std": 0.0047,
+        "cv5_pr_auc_mean": 0.5252,
+        "cv5_pr_auc_std": 0.0061,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.4816,
+          "roc_auc": 0.7034,
+          "pr_auc": 0.5168,
+          "f1": 0.503,
+          "precision": 0.42,
+          "recall": 0.6266,
+          "accuracy": 0.6502,
+          "brier": 0.2146,
+          "confusion_matrix": [
+            [
+              9108,
+              4704
+            ],
+            [
+              2030,
+              3407
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.7034,
+          "pr_auc": 0.5168,
+          "f1": 0.5022,
+          "precision": 0.4372,
+          "recall": 0.5898,
+          "accuracy": 0.6697,
+          "brier": 0.2146,
+          "confusion_matrix": [
+            [
+              9684,
+              4128
+            ],
+            [
+              2230,
+              3207
+            ]
+          ]
+        }
+      },
+      "Árvore de Decisão": {
+        "cv5_roc_auc_mean": 0.6846,
+        "cv5_roc_auc_std": 0.0037,
+        "cv5_pr_auc_mean": 0.4825,
+        "cv5_pr_auc_std": 0.0071,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.4123,
+          "roc_auc": 0.6809,
+          "pr_auc": 0.4835,
+          "f1": 0.4832,
+          "precision": 0.3456,
+          "recall": 0.8026,
+          "accuracy": 0.515,
+          "brier": 0.2181,
+          "confusion_matrix": [
+            [
+              5550,
+              8262
+            ],
+            [
+              1073,
+              4364
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.6809,
+          "pr_auc": 0.4835,
+          "f1": 0.4753,
+          "precision": 0.4312,
+          "recall": 0.5295,
+          "accuracy": 0.6698,
+          "brier": 0.2181,
+          "confusion_matrix": [
+            [
+              10014,
+              3798
+            ],
+            [
+              2558,
+              2879
+            ]
+          ]
+        }
+      },
+      "Random Forest": {
+        "cv5_roc_auc_mean": 0.7082,
+        "cv5_roc_auc_std": 0.0037,
+        "cv5_pr_auc_mean": 0.5207,
+        "cv5_pr_auc_std": 0.0063,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.4462,
+          "roc_auc": 0.695,
+          "pr_auc": 0.509,
+          "f1": 0.4934,
+          "precision": 0.3885,
+          "recall": 0.6759,
+          "accuracy": 0.6079,
+          "brier": 0.2129,
+          "confusion_matrix": [
+            [
+              8027,
+              5785
+            ],
+            [
+              1762,
+              3675
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.695,
+          "pr_auc": 0.509,
+          "f1": 0.4823,
+          "precision": 0.4544,
+          "recall": 0.5137,
+          "accuracy": 0.6885,
+          "brier": 0.2129,
+          "confusion_matrix": [
+            [
+              10459,
+              3353
+            ],
+            [
+              2644,
+              2793
+            ]
+          ]
+        }
+      },
+      "XGBoost": {
+        "cv5_roc_auc_mean": 0.7193,
+        "cv5_roc_auc_std": 0.0047,
+        "cv5_pr_auc_mean": 0.5358,
+        "cv5_pr_auc_std": 0.0085,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.4734,
+          "roc_auc": 0.7088,
+          "pr_auc": 0.5285,
+          "f1": 0.5071,
+          "precision": 0.424,
+          "recall": 0.6309,
+          "accuracy": 0.6536,
+          "brier": 0.2096,
+          "confusion_matrix": [
+            [
+              9152,
+              4660
+            ],
+            [
+              2007,
+              3430
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.7088,
+          "pr_auc": 0.5285,
+          "f1": 0.5054,
+          "precision": 0.4486,
+          "recall": 0.5786,
+          "accuracy": 0.6801,
+          "brier": 0.2096,
+          "confusion_matrix": [
+            [
+              9945,
+              3867
+            ],
+            [
+              2291,
+              3146
+            ]
+          ]
+        }
+      },
+      "LightGBM": {
+        "cv5_roc_auc_mean": 0.7174,
+        "cv5_roc_auc_std": 0.0051,
+        "cv5_pr_auc_mean": 0.5335,
+        "cv5_pr_auc_std": 0.008,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.4921,
+          "roc_auc": 0.708,
+          "pr_auc": 0.5264,
+          "f1": 0.5067,
+          "precision": 0.4427,
+          "recall": 0.5922,
+          "accuracy": 0.6743,
+          "brier": 0.2084,
+          "confusion_matrix": [
+            [
+              9759,
+              4053
+            ],
+            [
+              2217,
+              3220
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.708,
+          "pr_auc": 0.5264,
+          "f1": 0.5058,
+          "precision": 0.4491,
+          "recall": 0.579,
+          "accuracy": 0.6805,
+          "brier": 0.2084,
+          "confusion_matrix": [
+            [
+              9950,
+              3862
+            ],
+            [
+              2289,
+              3148
+            ]
+          ]
+        }
+      }
+    },
+    "top_15_shap": [
+      {
+        "feature": "latitude",
+        "mean_abs_shap": 0.17371,
+        "direction_corr": 0.9274
+      },
+      {
+        "feature": "tipo_acidente_Colisão frontal",
+        "mean_abs_shap": 0.15494,
+        "direction_corr": 0.9932
+      },
+      {
+        "feature": "tipo_acidente_Atropelamento de Pedestre",
+        "mean_abs_shap": 0.1403,
+        "direction_corr": 0.9951
+      },
+      {
+        "feature": "tipo_acidente_Incêndio",
+        "mean_abs_shap": 0.1354,
+        "direction_corr": -0.9996
+      },
+      {
+        "feature": "veiculos",
+        "mean_abs_shap": 0.13358,
+        "direction_corr": 0.9378
+      },
+      {
+        "feature": "hora_cos",
+        "mean_abs_shap": 0.09789,
+        "direction_corr": 0.9213
+      },
+      {
+        "feature": "km",
+        "mean_abs_shap": 0.06924,
+        "direction_corr": 0.303
+      },
+      {
+        "feature": "pista_simples",
+        "mean_abs_shap": 0.06762,
+        "direction_corr": 0.9493
+      },
+      {
+        "feature": "tipo_acidente_Colisão transversal",
+        "mean_abs_shap": 0.06321,
+        "direction_corr": 0.9866
+      },
+      {
+        "feature": "longitude",
+        "mean_abs_shap": 0.05164,
+        "direction_corr": 0.4064
+      },
+      {
+        "feature": "dia_semana_num",
+        "mean_abs_shap": 0.04178,
+        "direction_corr": 0.8209
+      },
+      {
+        "feature": "zona_rural",
+        "mean_abs_shap": 0.03749,
+        "direction_corr": 0.8254
+      },
+      {
+        "feature": "tipo_acidente_Colisão lateral mesmo sentido",
+        "mean_abs_shap": 0.03641,
+        "direction_corr": -0.9822
+      },
+      {
+        "feature": "causa_acidente_Velocidade Incompatível",
+        "mean_abs_shap": 0.03582,
+        "direction_corr": 0.9718
+      },
+      {
+        "feature": "causa_acidente_Ingestão de álcool pelo condutor",
+        "mean_abs_shap": 0.03577,
+        "direction_corr": -0.9764
+      }
+    ],
+    "alagoas_q4_case": [
+      {
+        "id": 726670,
+        "data_inversa": "2025-10-22",
+        "horario": "05:20:00",
+        "br": 101,
+        "km": 187.9,
+        "municipio": "JUNQUEIRO",
+        "tipo_pista": "Simples",
+        "tipo_acidente": "Atropelamento de Pedestre",
+        "classificacao_acidente": "Com Vítimas Fatais",
+        "prob_predita": 0.9212,
+        "top_contribuicoes_shap": [
+          {
+            "feature": "tipo_acidente_Atropelamento de Pedestre",
+            "valor_codificado": 1.0,
+            "shap": 1.4809
+          },
+          {
+            "feature": "veiculos",
+            "valor_codificado": 1.733,
+            "shap": 0.3153
+          },
+          {
+            "feature": "latitude",
+            "valor_codificado": 1.149,
+            "shap": 0.1954
+          },
+          {
+            "feature": "causa_acidente_Pedestre andava na pista",
+            "valor_codificado": 1.0,
+            "shap": 0.1611
+          },
+          {
+            "feature": "zona_rural",
+            "valor_codificado": -1.147,
+            "shap": -0.1299
+          },
+          {
+            "feature": "hora_cos",
+            "valor_codificado": 0.496,
+            "shap": 0.1058
+          },
+          {
+            "feature": "tracado_aclive",
+            "valor_codificado": 3.314,
+            "shap": 0.0585
+          },
+          {
+            "feature": "hora_sin",
+            "valor_codificado": 1.518,
+            "shap": 0.0542
+          }
+        ]
+      }
+    ]
+  },
+  "cenario_a_fatal": {
+    "scenario": "cenario_a_fatal",
+    "target_col": "alvo_fatal",
+    "n_features_encoded": 143,
+    "best_model": "XGBoost",
+    "shap_model": "XGBoost",
+    "models": {
+      "Dummy (Baseline)": {
+        "cv5_roc_auc_mean": 0.5,
+        "cv5_roc_auc_std": 0.0,
+        "cv5_pr_auc_mean": 0.0725,
+        "cv5_pr_auc_std": 0.0,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.5,
+          "roc_auc": 0.5,
+          "pr_auc": 0.0699,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "accuracy": 0.9301,
+          "brier": 0.0699,
+          "confusion_matrix": [
+            [
+              17903,
+              0
+            ],
+            [
+              1346,
+              0
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.5,
+          "pr_auc": 0.0699,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "accuracy": 0.9301,
+          "brier": 0.0699,
+          "confusion_matrix": [
+            [
+              17903,
+              0
+            ],
+            [
+              1346,
+              0
+            ]
+          ]
+        }
+      },
+      "Regressão Logística": {
+        "cv5_roc_auc_mean": 0.6967,
+        "cv5_roc_auc_std": 0.0052,
+        "cv5_pr_auc_mean": 0.1574,
+        "cv5_pr_auc_std": 0.0011,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.6678,
+          "roc_auc": 0.7066,
+          "pr_auc": 0.1704,
+          "f1": 0.2366,
+          "precision": 0.1805,
+          "recall": 0.3432,
+          "accuracy": 0.8451,
+          "brier": 0.2247,
+          "confusion_matrix": [
+            [
+              15806,
+              2097
+            ],
+            [
+              884,
+              462
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.7066,
+          "pr_auc": 0.1704,
+          "f1": 0.2004,
+          "precision": 0.1184,
+          "recall": 0.6516,
+          "accuracy": 0.6363,
+          "brier": 0.2247,
+          "confusion_matrix": [
+            [
+              11372,
+              6531
+            ],
+            [
+              469,
+              877
+            ]
+          ]
+        }
+      },
+      "Árvore de Decisão": {
+        "cv5_roc_auc_mean": 0.6711,
+        "cv5_roc_auc_std": 0.0046,
+        "cv5_pr_auc_mean": 0.1347,
+        "cv5_pr_auc_std": 0.0032,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.627,
+          "roc_auc": 0.6815,
+          "pr_auc": 0.1472,
+          "f1": 0.2129,
+          "precision": 0.146,
+          "recall": 0.393,
+          "accuracy": 0.7968,
+          "brier": 0.2216,
+          "confusion_matrix": [
+            [
+              14809,
+              3094
+            ],
+            [
+              817,
+              529
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.6815,
+          "pr_auc": 0.1472,
+          "f1": 0.1892,
+          "precision": 0.1088,
+          "recall": 0.7251,
+          "accuracy": 0.5655,
+          "brier": 0.2216,
+          "confusion_matrix": [
+            [
+              9909,
+              7994
+            ],
+            [
+              370,
+              976
+            ]
+          ]
+        }
+      },
+      "Random Forest": {
+        "cv5_roc_auc_mean": 0.7052,
+        "cv5_roc_auc_std": 0.0056,
+        "cv5_pr_auc_mean": 0.164,
+        "cv5_pr_auc_std": 0.0062,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.5755,
+          "roc_auc": 0.7182,
+          "pr_auc": 0.1762,
+          "f1": 0.2481,
+          "precision": 0.1977,
+          "recall": 0.3328,
+          "accuracy": 0.8589,
+          "brier": 0.1716,
+          "confusion_matrix": [
+            [
+              16085,
+              1818
+            ],
+            [
+              898,
+              448
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.7182,
+          "pr_auc": 0.1762,
+          "f1": 0.2317,
+          "precision": 0.1482,
+          "recall": 0.5305,
+          "accuracy": 0.754,
+          "brier": 0.1716,
+          "confusion_matrix": [
+            [
+              13799,
+              4104
+            ],
+            [
+              632,
+              714
+            ]
+          ]
+        }
+      },
+      "XGBoost": {
+        "cv5_roc_auc_mean": 0.7073,
+        "cv5_roc_auc_std": 0.0053,
+        "cv5_pr_auc_mean": 0.1627,
+        "cv5_pr_auc_std": 0.0051,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.5984,
+          "roc_auc": 0.7259,
+          "pr_auc": 0.1877,
+          "f1": 0.2434,
+          "precision": 0.1682,
+          "recall": 0.4406,
+          "accuracy": 0.8085,
+          "brier": 0.1912,
+          "confusion_matrix": [
+            [
+              14970,
+              2933
+            ],
+            [
+              753,
+              593
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.7259,
+          "pr_auc": 0.1877,
+          "f1": 0.2219,
+          "precision": 0.1342,
+          "recall": 0.6412,
+          "accuracy": 0.6856,
+          "brier": 0.1912,
+          "confusion_matrix": [
+            [
+              12335,
+              5568
+            ],
+            [
+              483,
+              863
+            ]
+          ]
+        }
+      },
+      "LightGBM": {
+        "cv5_roc_auc_mean": 0.7039,
+        "cv5_roc_auc_std": 0.0094,
+        "cv5_pr_auc_mean": 0.1624,
+        "cv5_pr_auc_std": 0.0063,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.5977,
+          "roc_auc": 0.7262,
+          "pr_auc": 0.1831,
+          "f1": 0.2518,
+          "precision": 0.1785,
+          "recall": 0.4272,
+          "accuracy": 0.8224,
+          "brier": 0.1777,
+          "confusion_matrix": [
+            [
+              15256,
+              2647
+            ],
+            [
+              771,
+              575
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.7262,
+          "pr_auc": 0.1831,
+          "f1": 0.2303,
+          "precision": 0.1423,
+          "recall": 0.6025,
+          "accuracy": 0.7183,
+          "brier": 0.1777,
+          "confusion_matrix": [
+            [
+              13016,
+              4887
+            ],
+            [
+              535,
+              811
+            ]
+          ]
+        }
+      }
+    },
+    "top_15_shap": [
+      {
+        "feature": "latitude",
+        "mean_abs_shap": 0.29093,
+        "direction_corr": 0.9167
+      },
+      {
+        "feature": "hora_cos",
+        "mean_abs_shap": 0.24561,
+        "direction_corr": 0.8865
+      },
+      {
+        "feature": "pista_simples",
+        "mean_abs_shap": 0.19481,
+        "direction_corr": 0.9292
+      },
+      {
+        "feature": "zona_rural",
+        "mean_abs_shap": 0.1615,
+        "direction_corr": 0.9161
+      },
+      {
+        "feature": "longitude",
+        "mean_abs_shap": 0.09809,
+        "direction_corr": -0.3001
+      },
+      {
+        "feature": "km",
+        "mean_abs_shap": 0.09465,
+        "direction_corr": 0.1889
+      },
+      {
+        "feature": "madrugada_ou_noite",
+        "mean_abs_shap": 0.08956,
+        "direction_corr": 0.9611
+      },
+      {
+        "feature": "tracado_reta",
+        "mean_abs_shap": 0.08687,
+        "direction_corr": 0.9052
+      },
+      {
+        "feature": "n_elementos_tracado",
+        "mean_abs_shap": 0.08477,
+        "direction_corr": 0.93
+      },
+      {
+        "feature": "hora_sin",
+        "mean_abs_shap": 0.08422,
+        "direction_corr": 0.4084
+      },
+      {
+        "feature": "possui_curva_ou_inclinacao",
+        "mean_abs_shap": 0.06953,
+        "direction_corr": 0.9229
+      },
+      {
+        "feature": "tracado_intersecao",
+        "mean_abs_shap": 0.05144,
+        "direction_corr": -0.9523
+      },
+      {
+        "feature": "periodo_noturno",
+        "mean_abs_shap": 0.04859,
+        "direction_corr": 0.9606
+      },
+      {
+        "feature": "dia_semana_num",
+        "mean_abs_shap": 0.04832,
+        "direction_corr": 0.843
+      },
+      {
+        "feature": "tipo_pista_Simples",
+        "mean_abs_shap": 0.04763,
+        "direction_corr": 0.9095
+      }
+    ],
+    "alagoas_q4_case": [
+      {
+        "id": 740144,
+        "data_inversa": "2025-12-19",
+        "horario": "23:30:00",
+        "br": 424,
+        "km": 100.0,
+        "municipio": "MARECHAL DEODORO",
+        "tipo_pista": "Simples",
+        "tipo_acidente": "Colisão frontal",
+        "classificacao_acidente": "Com Vítimas Fatais",
+        "prob_predita": 0.8409,
+        "top_contribuicoes_shap": [
+          {
+            "feature": "latitude",
+            "valor_codificado": 1.181,
+            "shap": 0.4116
+          },
+          {
+            "feature": "br_str_infrequent_sklearn",
+            "valor_codificado": 1.0,
+            "shap": 0.2617
+          },
+          {
+            "feature": "hora_cos",
+            "valor_codificado": 1.778,
+            "shap": 0.2566
+          },
+          {
+            "feature": "pista_simples",
+            "valor_codificado": 1.037,
+            "shap": 0.1752
+          },
+          {
+            "feature": "zona_rural",
+            "valor_codificado": 0.872,
+            "shap": 0.1387
+          },
+          {
+            "feature": "tracado_reta",
+            "valor_codificado": -1.653,
+            "shap": -0.0893
+          },
+          {
+            "feature": "madrugada_ou_noite",
+            "valor_codificado": 1.239,
+            "shap": 0.0791
+          },
+          {
+            "feature": "tipo_pista_Simples",
+            "valor_codificado": 1.0,
+            "shap": 0.0538
+          }
+        ]
+      }
+    ]
+  },
+  "cenario_b_fatal": {
+    "scenario": "cenario_b_fatal",
+    "target_col": "alvo_fatal",
+    "n_features_encoded": 206,
+    "best_model": "XGBoost",
+    "shap_model": "XGBoost",
+    "models": {
+      "Dummy (Baseline)": {
+        "cv5_roc_auc_mean": 0.5,
+        "cv5_roc_auc_std": 0.0,
+        "cv5_pr_auc_mean": 0.0725,
+        "cv5_pr_auc_std": 0.0,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.5,
+          "roc_auc": 0.5,
+          "pr_auc": 0.0699,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "accuracy": 0.9301,
+          "brier": 0.0699,
+          "confusion_matrix": [
+            [
+              17903,
+              0
+            ],
+            [
+              1346,
+              0
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.5,
+          "pr_auc": 0.0699,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "accuracy": 0.9301,
+          "brier": 0.0699,
+          "confusion_matrix": [
+            [
+              17903,
+              0
+            ],
+            [
+              1346,
+              0
+            ]
+          ]
+        }
+      },
+      "Regressão Logística": {
+        "cv5_roc_auc_mean": 0.8235,
+        "cv5_roc_auc_std": 0.0063,
+        "cv5_pr_auc_mean": 0.312,
+        "cv5_pr_auc_std": 0.0181,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.7236,
+          "roc_auc": 0.8247,
+          "pr_auc": 0.3132,
+          "f1": 0.3819,
+          "precision": 0.3104,
+          "recall": 0.4963,
+          "accuracy": 0.8877,
+          "brier": 0.1688,
+          "confusion_matrix": [
+            [
+              16419,
+              1484
+            ],
+            [
+              678,
+              668
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.8247,
+          "pr_auc": 0.3132,
+          "f1": 0.3012,
+          "precision": 0.1912,
+          "recall": 0.7103,
+          "accuracy": 0.7696,
+          "brier": 0.1688,
+          "confusion_matrix": [
+            [
+              13858,
+              4045
+            ],
+            [
+              390,
+              956
+            ]
+          ]
+        }
+      },
+      "Árvore de Decisão": {
+        "cv5_roc_auc_mean": 0.7851,
+        "cv5_roc_auc_std": 0.0093,
+        "cv5_pr_auc_mean": 0.2788,
+        "cv5_pr_auc_std": 0.0193,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.7535,
+          "roc_auc": 0.7975,
+          "pr_auc": 0.2801,
+          "f1": 0.3688,
+          "precision": 0.3392,
+          "recall": 0.4042,
+          "accuracy": 0.9033,
+          "brier": 0.1686,
+          "confusion_matrix": [
+            [
+              16843,
+              1060
+            ],
+            [
+              802,
+              544
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.7975,
+          "pr_auc": 0.2801,
+          "f1": 0.28,
+          "precision": 0.1735,
+          "recall": 0.7251,
+          "accuracy": 0.7393,
+          "brier": 0.1686,
+          "confusion_matrix": [
+            [
+              13254,
+              4649
+            ],
+            [
+              370,
+              976
+            ]
+          ]
+        }
+      },
+      "Random Forest": {
+        "cv5_roc_auc_mean": 0.8159,
+        "cv5_roc_auc_std": 0.006,
+        "cv5_pr_auc_mean": 0.3266,
+        "cv5_pr_auc_std": 0.0199,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.6153,
+          "roc_auc": 0.8154,
+          "pr_auc": 0.3265,
+          "f1": 0.3802,
+          "precision": 0.3286,
+          "recall": 0.451,
+          "accuracy": 0.8972,
+          "brier": 0.1419,
+          "confusion_matrix": [
+            [
+              16663,
+              1240
+            ],
+            [
+              739,
+              607
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.8154,
+          "pr_auc": 0.3265,
+          "f1": 0.3497,
+          "precision": 0.2444,
+          "recall": 0.6144,
+          "accuracy": 0.8402,
+          "brier": 0.1419,
+          "confusion_matrix": [
+            [
+              15346,
+              2557
+            ],
+            [
+              519,
+              827
+            ]
+          ]
+        }
+      },
+      "XGBoost": {
+        "cv5_roc_auc_mean": 0.8326,
+        "cv5_roc_auc_std": 0.0087,
+        "cv5_pr_auc_mean": 0.3447,
+        "cv5_pr_auc_std": 0.0216,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.7311,
+          "roc_auc": 0.8362,
+          "pr_auc": 0.3527,
+          "f1": 0.4,
+          "precision": 0.3566,
+          "recall": 0.4554,
+          "accuracy": 0.9045,
+          "brier": 0.1467,
+          "confusion_matrix": [
+            [
+              16797,
+              1106
+            ],
+            [
+              733,
+              613
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.8362,
+          "pr_auc": 0.3527,
+          "f1": 0.3207,
+          "precision": 0.2079,
+          "recall": 0.7006,
+          "accuracy": 0.7925,
+          "brier": 0.1467,
+          "confusion_matrix": [
+            [
+              14311,
+              3592
+            ],
+            [
+              403,
+              943
+            ]
+          ]
+        }
+      },
+      "LightGBM": {
+        "cv5_roc_auc_mean": 0.832,
+        "cv5_roc_auc_std": 0.0084,
+        "cv5_pr_auc_mean": 0.3405,
+        "cv5_pr_auc_std": 0.0222,
+        "test_Q4_thr_calibrado": {
+          "threshold": 0.782,
+          "roc_auc": 0.832,
+          "pr_auc": 0.3468,
+          "f1": 0.3976,
+          "precision": 0.4078,
+          "recall": 0.3878,
+          "accuracy": 0.9178,
+          "brier": 0.1356,
+          "confusion_matrix": [
+            [
+              17145,
+              758
+            ],
+            [
+              824,
+              522
+            ]
+          ]
+        },
+        "test_Q4_thr_0_5": {
+          "threshold": 0.5,
+          "roc_auc": 0.832,
+          "pr_auc": 0.3468,
+          "f1": 0.3318,
+          "precision": 0.2191,
+          "recall": 0.6835,
+          "accuracy": 0.8075,
+          "brier": 0.1356,
+          "confusion_matrix": [
+            [
+              14624,
+              3279
+            ],
+            [
+              426,
+              920
+            ]
+          ]
+        }
+      }
+    },
+    "top_15_shap": [
+      {
+        "feature": "veiculos",
+        "mean_abs_shap": 0.42067,
+        "direction_corr": 0.9081
+      },
+      {
+        "feature": "latitude",
+        "mean_abs_shap": 0.29305,
+        "direction_corr": 0.9453
+      },
+      {
+        "feature": "hora_cos",
+        "mean_abs_shap": 0.26777,
+        "direction_corr": 0.9324
+      },
+      {
+        "feature": "tipo_acidente_Colisão frontal",
+        "mean_abs_shap": 0.23351,
+        "direction_corr": 0.9853
+      },
+      {
+        "feature": "tipo_acidente_Atropelamento de Pedestre",
+        "mean_abs_shap": 0.21132,
+        "direction_corr": 0.9908
+      },
+      {
+        "feature": "zona_rural",
+        "mean_abs_shap": 0.18585,
+        "direction_corr": 0.9474
+      },
+      {
+        "feature": "tipo_acidente_Colisão lateral mesmo sentido",
+        "mean_abs_shap": 0.10724,
+        "direction_corr": -0.9722
+      },
+      {
+        "feature": "pista_simples",
+        "mean_abs_shap": 0.10434,
+        "direction_corr": 0.9004
+      },
+      {
+        "feature": "tipo_acidente_Incêndio",
+        "mean_abs_shap": 0.09598,
+        "direction_corr": -0.9974
+      },
+      {
+        "feature": "tipo_acidente_Colisão traseira",
+        "mean_abs_shap": 0.09239,
+        "direction_corr": -0.9599
+      },
+      {
+        "feature": "hora_sin",
+        "mean_abs_shap": 0.08195,
+        "direction_corr": 0.7637
+      },
+      {
+        "feature": "dia_semana_num",
+        "mean_abs_shap": 0.07174,
+        "direction_corr": 0.8987
+      },
+      {
+        "feature": "causa_acidente_Condutor deixou de manter distância do veículo da frente",
+        "mean_abs_shap": 0.07057,
+        "direction_corr": -0.9887
+      },
+      {
+        "feature": "tipo_acidente_Saída de leito carroçável",
+        "mean_abs_shap": 0.06748,
+        "direction_corr": 0.9265
+      },
+      {
+        "feature": "madrugada_ou_noite",
+        "mean_abs_shap": 0.06154,
+        "direction_corr": 0.9443
+      }
+    ],
+    "alagoas_q4_case": [
+      {
+        "id": 726670,
+        "data_inversa": "2025-10-22",
+        "horario": "05:20:00",
+        "br": 101,
+        "km": 187.9,
+        "municipio": "JUNQUEIRO",
+        "tipo_pista": "Simples",
+        "tipo_acidente": "Atropelamento de Pedestre",
+        "classificacao_acidente": "Com Vítimas Fatais",
+        "prob_predita": 0.9316,
+        "top_contribuicoes_shap": [
+          {
+            "feature": "tipo_acidente_Atropelamento de Pedestre",
+            "valor_codificado": 1.0,
+            "shap": 1.1141
+          },
+          {
+            "feature": "veiculos",
+            "valor_codificado": 1.733,
+            "shap": 0.6105
+          },
+          {
+            "feature": "latitude",
+            "valor_codificado": 1.149,
+            "shap": 0.2888
+          },
+          {
+            "feature": "zona_rural",
+            "valor_codificado": -1.147,
+            "shap": -0.2565
+          },
+          {
+            "feature": "causa_acidente_Pedestre andava na pista",
+            "valor_codificado": 1.0,
+            "shap": 0.2548
+          },
+          {
+            "feature": "hora_sin",
+            "valor_codificado": 1.518,
+            "shap": 0.2375
+          },
+          {
+            "feature": "hora_cos",
+            "valor_codificado": 0.496,
+            "shap": 0.1959
+          },
+          {
+            "feature": "madrugada_ou_noite",
+            "valor_codificado": -0.807,
+            "shap": -0.1544
+          }
+        ]
+      }
+    ]
+  }
+}

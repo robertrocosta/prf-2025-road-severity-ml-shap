@@ -1,0 +1,1978 @@
+{
+  "estatistica_numerica": {
+    "km": {
+      "mean": 260.0424,
+      "std": 227.921,
+      "median": 192.5,
+      "iqr": 335.0,
+      "min": 0.0,
+      "max": 1257.0
+    },
+    "veiculos": {
+      "mean": 1.9981,
+      "std": 1.1262,
+      "median": 2.0,
+      "iqr": 1.0,
+      "min": 1.0,
+      "max": 82.0
+    },
+    "pessoas": {
+      "mean": 2.5968,
+      "std": 2.2551,
+      "median": 2.0,
+      "iqr": 1.0,
+      "min": 1.0,
+      "max": 76.0
+    },
+    "mortos": {
+      "mean": 0.0833,
+      "std": 0.3387,
+      "median": 0.0,
+      "iqr": 0.0,
+      "min": 0.0,
+      "max": 16.0
+    },
+    "feridos_graves": {
+      "mean": 0.276,
+      "std": 0.6112,
+      "median": 0.0,
+      "iqr": 0.0,
+      "min": 0.0,
+      "max": 22.0
+    },
+    "feridos_leves": {
+      "mean": 0.876,
+      "std": 1.0376,
+      "median": 1.0,
+      "iqr": 1.0,
+      "min": 0.0,
+      "max": 41.0
+    },
+    "ilesos": {
+      "mean": 1.0535,
+      "std": 1.8335,
+      "median": 1.0,
+      "iqr": 1.0,
+      "min": 0.0,
+      "max": 71.0
+    },
+    "hora": {
+      "mean": 12.8925,
+      "std": 6.027,
+      "median": 14.0,
+      "iqr": 10.0,
+      "min": 0.0,
+      "max": 23.0
+    },
+    "n_elementos_tracado": {
+      "mean": 1.2892,
+      "std": 0.5232,
+      "median": 1.0,
+      "iqr": 1.0,
+      "min": 1.0,
+      "max": 6.0
+    }
+  },
+  "testes_hipotese_binarios": [
+    {
+      "hipotese": "H1a",
+      "alvo": "alvo_fatal",
+      "descricao": "Pista Simples vs Dupla/Múltipla (Letalidade Fatal)",
+      "grupo_exposto": "Simples",
+      "grupo_ref": "Dupla/Múltipla",
+      "n_exposto": 34733,
+      "eventos_exposto": 3424,
+      "taxa_exposto_pct": 9.8581,
+      "ic95_exposto_pct": [
+        9.549,
+        10.176
+      ],
+      "n_ref": 37796,
+      "eventos_ref": 1786,
+      "taxa_ref_pct": 4.7254,
+      "ic95_ref_pct": [
+        4.516,
+        4.944
+      ],
+      "diferenca_pp": 5.1327,
+      "risco_relativo": 2.0862,
+      "odds_ratio": 2.205,
+      "or_ic95": [
+        2.0783,
+        2.3394
+      ],
+      "chi2": 715.1792,
+      "p_valor_chi2": 1.4959832242314624e-157,
+      "cramers_v": 0.0993,
+      "z_stat": 26.7428,
+      "p_valor_z": 1.495983224231189e-157,
+      "mann_whitney_u_severidade": 717333657.0,
+      "p_valor_mw_severidade": 3.95192117914531e-128,
+      "p_valor_holm": 1.9447781915009012e-156,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H1a_GF",
+      "alvo": "alvo_grave_fatal",
+      "descricao": "Pista Simples vs Dupla/Múltipla (Grave ou Fatal)",
+      "grupo_exposto": "Simples",
+      "grupo_ref": "Dupla/Múltipla",
+      "n_exposto": 34733,
+      "eventos_exposto": 11605,
+      "taxa_exposto_pct": 33.412,
+      "ic95_exposto_pct": [
+        32.918,
+        33.91
+      ],
+      "n_ref": 37796,
+      "eventos_ref": 8888,
+      "taxa_ref_pct": 23.5157,
+      "ic95_ref_pct": [
+        23.091,
+        23.946
+      ],
+      "diferenca_pp": 9.8963,
+      "risco_relativo": 1.4208,
+      "odds_ratio": 1.632,
+      "or_ic95": [
+        1.5797,
+        1.6861
+      ],
+      "chi2": 874.4545,
+      "p_valor_chi2": 3.509066960353372e-192,
+      "cramers_v": 0.1098,
+      "z_stat": 29.5712,
+      "p_valor_z": 3.509066960352757e-192,
+      "mann_whitney_u_severidade": 717333657.0,
+      "p_valor_mw_severidade": 3.95192117914531e-128,
+      "p_valor_holm": 4.912693744494721e-191,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H1b",
+      "alvo": "alvo_fatal",
+      "descricao": "Traçado com Curva/Declive/Aclive vs Reta/Outros (Fatal)",
+      "grupo_exposto": "Curva/Declive/Aclive",
+      "grupo_ref": "Sem Curva/Inclinação",
+      "n_exposto": 22865,
+      "eventos_exposto": 2009,
+      "taxa_exposto_pct": 8.7864,
+      "ic95_exposto_pct": [
+        8.426,
+        9.16
+      ],
+      "n_ref": 49664,
+      "eventos_ref": 3201,
+      "taxa_ref_pct": 6.4453,
+      "ic95_ref_pct": [
+        6.233,
+        6.665
+      ],
+      "diferenca_pp": 2.341,
+      "risco_relativo": 1.3632,
+      "odds_ratio": 1.3982,
+      "or_ic95": [
+        1.3192,
+        1.4819
+      ],
+      "chi2": 128.6968,
+      "p_valor_chi2": 7.901206010653151e-30,
+      "cramers_v": 0.04212,
+      "z_stat": 11.3445,
+      "p_valor_z": 7.901206010652914e-30,
+      "mann_whitney_u_severidade": 583713730.0,
+      "p_valor_mw_severidade": 1.312842286881014e-11,
+      "p_valor_holm": 7.111085409587836e-29,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H2a",
+      "alvo": "alvo_fatal",
+      "descricao": "Plena Noite + Amanhecer vs Pleno Dia + Anoitecer (Fatal)",
+      "grupo_exposto": "Noite/Amanhecer",
+      "grupo_ref": "Dia/Anoitecer",
+      "n_exposto": 28228,
+      "eventos_exposto": 2908,
+      "taxa_exposto_pct": 10.3018,
+      "ic95_exposto_pct": [
+        9.953,
+        10.662
+      ],
+      "n_ref": 44301,
+      "eventos_ref": 2302,
+      "taxa_ref_pct": 5.1963,
+      "ic95_ref_pct": [
+        4.993,
+        5.407
+      ],
+      "diferenca_pp": 5.1056,
+      "risco_relativo": 1.9825,
+      "odds_ratio": 2.0954,
+      "or_ic95": [
+        1.9796,
+        2.218
+      ],
+      "chi2": 674.0874,
+      "p_valor_chi2": 1.2903911684706592e-148,
+      "cramers_v": 0.09641,
+      "z_stat": 25.9632,
+      "p_valor_z": 1.2903911684705872e-148,
+      "mann_whitney_u_severidade": 642857053.5,
+      "p_valor_mw_severidade": 1.0657454991997001e-12,
+      "p_valor_holm": 1.548469402164791e-147,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H2a_noite",
+      "alvo": "alvo_fatal",
+      "descricao": "Plena Noite vs Demais Fases (Fatal)",
+      "grupo_exposto": "Plena Noite",
+      "grupo_ref": "Demais",
+      "n_exposto": 24781,
+      "eventos_exposto": 2522,
+      "taxa_exposto_pct": 10.1772,
+      "ic95_exposto_pct": [
+        9.807,
+        10.56
+      ],
+      "n_ref": 47748,
+      "eventos_ref": 2688,
+      "taxa_ref_pct": 5.6296,
+      "ic95_ref_pct": [
+        5.426,
+        5.84
+      ],
+      "diferenca_pp": 4.5476,
+      "risco_relativo": 1.8078,
+      "odds_ratio": 1.8993,
+      "or_ic95": [
+        1.7947,
+        2.0101
+      ],
+      "chi2": 506.0276,
+      "p_valor_chi2": 4.639824360521627e-112,
+      "cramers_v": 0.08353,
+      "z_stat": 22.4951,
+      "p_valor_z": 4.639824360521734e-112,
+      "mann_whitney_u_severidade": 609448727.5,
+      "p_valor_mw_severidade": 1.1803111718593257e-13,
+      "p_valor_holm": 4.6398243605216276e-111,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H2b",
+      "alvo": "alvo_fatal",
+      "descricao": "Fim de Semana (Sáb/Dom) vs Dias Úteis (Fatal)",
+      "grupo_exposto": "Sáb/Dom",
+      "grupo_ref": "Seg–Sex",
+      "n_exposto": 23024,
+      "eventos_exposto": 1970,
+      "taxa_exposto_pct": 8.5563,
+      "ic95_exposto_pct": [
+        8.202,
+        8.925
+      ],
+      "n_ref": 49505,
+      "eventos_ref": 3240,
+      "taxa_ref_pct": 6.5448,
+      "ic95_ref_pct": [
+        6.33,
+        6.766
+      ],
+      "diferenca_pp": 2.0115,
+      "risco_relativo": 1.3073,
+      "odds_ratio": 1.3361,
+      "or_ic95": [
+        1.2604,
+        1.4163
+      ],
+      "chi2": 95.3684,
+      "p_valor_chi2": 1.5805933882462737e-22,
+      "cramers_v": 0.03626,
+      "z_stat": 9.7657,
+      "p_valor_z": 1.5805933882462887e-22,
+      "mann_whitney_u_severidade": 570544204.5,
+      "p_valor_mw_severidade": 0.7852431974443626,
+      "p_valor_holm": 1.1064153717723915e-21,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H2b_GF",
+      "alvo": "alvo_grave_fatal",
+      "descricao": "Fim de Semana (Sáb/Dom) vs Dias Úteis (Grave/Fatal)",
+      "grupo_exposto": "Sáb/Dom",
+      "grupo_ref": "Seg–Sex",
+      "n_exposto": 23024,
+      "eventos_exposto": 7019,
+      "taxa_exposto_pct": 30.4856,
+      "ic95_exposto_pct": [
+        29.894,
+        31.083
+      ],
+      "n_ref": 49505,
+      "eventos_ref": 13474,
+      "taxa_ref_pct": 27.2175,
+      "ic95_ref_pct": [
+        26.827,
+        27.611
+      ],
+      "diferenca_pp": 3.2681,
+      "risco_relativo": 1.1201,
+      "odds_ratio": 1.1727,
+      "or_ic95": [
+        1.1331,
+        1.2137
+      ],
+      "chi2": 82.7999,
+      "p_valor_chi2": 9.079236681793495e-20,
+      "cramers_v": 0.03379,
+      "z_stat": 9.0994,
+      "p_valor_z": 9.079236681794296e-20,
+      "mann_whitney_u_severidade": 570544204.5,
+      "p_valor_mw_severidade": 0.7852431974443626,
+      "p_valor_holm": 5.447542009076097e-19,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H3a",
+      "alvo": "alvo_fatal",
+      "descricao": "Zona Rural (uso_solo=Não) vs Urbana (Fatal)",
+      "grupo_exposto": "Rural",
+      "grupo_ref": "Urbana",
+      "n_exposto": 41444,
+      "eventos_exposto": 3774,
+      "taxa_exposto_pct": 9.1063,
+      "ic95_exposto_pct": [
+        8.833,
+        9.387
+      ],
+      "n_ref": 31085,
+      "eventos_ref": 1436,
+      "taxa_ref_pct": 4.6196,
+      "ic95_ref_pct": [
+        4.392,
+        4.859
+      ],
+      "diferenca_pp": 4.4867,
+      "risco_relativo": 1.9712,
+      "odds_ratio": 2.0685,
+      "or_ic95": [
+        1.9429,
+        2.2023
+      ],
+      "chi2": 536.2874,
+      "p_valor_chi2": 1.2109084470477897e-118,
+      "cramers_v": 0.08599,
+      "z_stat": 23.1579,
+      "p_valor_z": 1.2109084470479187e-118,
+      "mann_whitney_u_severidade": 655190753.0,
+      "p_valor_mw_severidade": 1.0525764452707845e-05,
+      "p_valor_holm": 1.3319992917525687e-117,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H3a_GF",
+      "alvo": "alvo_grave_fatal",
+      "descricao": "Zona Rural (uso_solo=Não) vs Urbana (Grave/Fatal)",
+      "grupo_exposto": "Rural",
+      "grupo_ref": "Urbana",
+      "n_exposto": 41444,
+      "eventos_exposto": 12304,
+      "taxa_exposto_pct": 29.6883,
+      "ic95_exposto_pct": [
+        29.25,
+        30.13
+      ],
+      "n_ref": 31085,
+      "eventos_ref": 8189,
+      "taxa_ref_pct": 26.3439,
+      "ic95_ref_pct": [
+        25.857,
+        26.836
+      ],
+      "diferenca_pp": 3.3444,
+      "risco_relativo": 1.127,
+      "odds_ratio": 1.1806,
+      "or_ic95": [
+        1.1424,
+        1.22
+      ],
+      "chi2": 98.0032,
+      "p_valor_chi2": 4.1770158325120546e-23,
+      "cramers_v": 0.03676,
+      "z_stat": 9.8997,
+      "p_valor_z": 4.177015832512551e-23,
+      "mann_whitney_u_severidade": 655190753.0,
+      "p_valor_mw_severidade": 1.0525764452707845e-05,
+      "p_valor_holm": 3.3416126660096437e-22,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H3b",
+      "alvo": "alvo_fatal",
+      "descricao": "Nevoeiro/Neblina vs Demais Condições (Fatal)",
+      "grupo_exposto": "Nevoeiro/Neblina",
+      "grupo_ref": "Demais",
+      "n_exposto": 553,
+      "eventos_exposto": 60,
+      "taxa_exposto_pct": 10.8499,
+      "ic95_exposto_pct": [
+        8.523,
+        13.717
+      ],
+      "n_ref": 71976,
+      "eventos_ref": 5150,
+      "taxa_ref_pct": 7.1552,
+      "ic95_ref_pct": [
+        6.969,
+        7.346
+      ],
+      "diferenca_pp": 3.6947,
+      "risco_relativo": 1.5164,
+      "odds_ratio": 1.5792,
+      "or_ic95": [
+        1.2062,
+        2.0677
+      ],
+      "chi2": 11.2362,
+      "p_valor_chi2": 0.0008021829769362009,
+      "cramers_v": 0.01245,
+      "z_stat": 3.352,
+      "p_valor_z": 0.0008021829769362059,
+      "mann_whitney_u_severidade": 20255969.0,
+      "p_valor_mw_severidade": 0.42104290271194156,
+      "p_valor_holm": 0.0016043659538724018,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H3c",
+      "alvo": "alvo_fatal",
+      "descricao": "Colisão Frontal / Atropelamento de Pedestre vs Demais (Fatal)",
+      "grupo_exposto": "Frontal/Pedestre",
+      "grupo_ref": "Demais Tipos",
+      "n_exposto": 7796,
+      "eventos_exposto": 2298,
+      "taxa_exposto_pct": 29.4767,
+      "ic95_exposto_pct": [
+        28.475,
+        30.499
+      ],
+      "n_ref": 64733,
+      "eventos_ref": 2912,
+      "taxa_ref_pct": 4.4985,
+      "ic95_ref_pct": [
+        4.341,
+        4.661
+      ],
+      "diferenca_pp": 24.9782,
+      "risco_relativo": 6.5526,
+      "odds_ratio": 8.8734,
+      "or_ic95": [
+        8.3462,
+        9.4339
+      ],
+      "chi2": 6511.1145,
+      "p_valor_chi2": 0.0,
+      "cramers_v": 0.29962,
+      "z_stat": 80.6915,
+      "p_valor_z": 0.0,
+      "mann_whitney_u_severidade": 372631022.5,
+      "p_valor_mw_severidade": 0.0,
+      "p_valor_holm": 0.0,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H4a",
+      "alvo": "alvo_fatal",
+      "descricao": "Clima 'Ignorado' vs Clima Informado — Omissão Não Aleatória (Fatal)",
+      "grupo_exposto": "Clima Ignorado",
+      "grupo_ref": "Clima Informado",
+      "n_exposto": 1000,
+      "eventos_exposto": 99,
+      "taxa_exposto_pct": 9.9,
+      "ic95_exposto_pct": [
+        8.2,
+        11.907
+      ],
+      "n_ref": 71529,
+      "eventos_ref": 5111,
+      "taxa_ref_pct": 7.1454,
+      "ic95_ref_pct": [
+        6.959,
+        7.336
+      ],
+      "diferenca_pp": 2.7546,
+      "risco_relativo": 1.3855,
+      "odds_ratio": 1.4279,
+      "or_ic95": [
+        1.158,
+        1.7606
+      ],
+      "chi2": 11.2241,
+      "p_valor_chi2": 0.0008074344551905751,
+      "cramers_v": 0.01244,
+      "z_stat": 3.3502,
+      "p_valor_z": 0.000807434455190572,
+      "mann_whitney_u_severidade": 35253117.0,
+      "p_valor_mw_severidade": 0.38672389436480303,
+      "p_valor_holm": 0.0016043659538724018,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H4b_mecanismo_rural",
+      "alvo": "zona_rural",
+      "descricao": "Clima 'Ignorado' associado a Zona Rural (Quebra de MCAR)",
+      "grupo_exposto": "Clima Ignorado",
+      "grupo_ref": "Clima Informado",
+      "n_exposto": 1000,
+      "eventos_exposto": 628,
+      "taxa_exposto_pct": 62.8,
+      "ic95_exposto_pct": [
+        59.761,
+        65.741
+      ],
+      "n_ref": 71529,
+      "eventos_ref": 40816,
+      "taxa_ref_pct": 57.0622,
+      "ic95_ref_pct": [
+        56.699,
+        57.425
+      ],
+      "diferenca_pp": 5.7378,
+      "risco_relativo": 1.1006,
+      "odds_ratio": 1.2703,
+      "or_ic95": [
+        1.1165,
+        1.4453
+      ],
+      "chi2": 13.258,
+      "p_valor_chi2": 0.000271425450651226,
+      "cramers_v": 0.01352,
+      "z_stat": 3.6411,
+      "p_valor_z": 0.0002714254506512275,
+      "mann_whitney_u_severidade": 35253117.0,
+      "p_valor_mw_severidade": 0.38672389436480303,
+      "p_valor_holm": 0.0008142763519536781,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H_AL_fatal",
+      "alvo": "alvo_fatal",
+      "descricao": "Alagoas vs Demais UFs (Letalidade Fatal)",
+      "grupo_exposto": "Alagoas (AL)",
+      "grupo_ref": "Resto do Brasil",
+      "n_exposto": 629,
+      "eventos_exposto": 86,
+      "taxa_exposto_pct": 13.6725,
+      "ic95_exposto_pct": [
+        11.207,
+        16.579
+      ],
+      "n_ref": 71900,
+      "eventos_ref": 5124,
+      "taxa_ref_pct": 7.1266,
+      "ic95_ref_pct": [
+        6.941,
+        7.317
+      ],
+      "diferenca_pp": 6.5459,
+      "risco_relativo": 1.9185,
+      "odds_ratio": 2.064,
+      "or_ic95": [
+        1.6412,
+        2.5958
+      ],
+      "chi2": 40.0736,
+      "p_valor_chi2": 2.4456765061823137e-10,
+      "cramers_v": 0.02351,
+      "z_stat": 6.3304,
+      "p_valor_z": 2.445676506182275e-10,
+      "mann_whitney_u_severidade": 25216951.0,
+      "p_valor_mw_severidade": 2.9576547075202502e-08,
+      "p_valor_holm": 9.782706024729255e-10,
+      "significativo_holm_0_05": true
+    },
+    {
+      "hipotese": "H_AL_gf",
+      "alvo": "alvo_grave_fatal",
+      "descricao": "Alagoas vs Demais UFs (Grave ou Fatal)",
+      "grupo_exposto": "Alagoas (AL)",
+      "grupo_ref": "Resto do Brasil",
+      "n_exposto": 629,
+      "eventos_exposto": 255,
+      "taxa_exposto_pct": 40.5405,
+      "ic95_exposto_pct": [
+        36.772,
+        44.424
+      ],
+      "n_ref": 71900,
+      "eventos_ref": 20238,
+      "taxa_ref_pct": 28.1474,
+      "ic95_ref_pct": [
+        27.82,
+        28.477
+      ],
+      "diferenca_pp": 12.3931,
+      "risco_relativo": 1.4403,
+      "odds_ratio": 1.7405,
+      "or_ic95": [
+        1.4831,
+        2.0425
+      ],
+      "chi2": 47.2436,
+      "p_valor_chi2": 6.2691542313654e-12,
+      "cramers_v": 0.02552,
+      "z_stat": 6.8734,
+      "p_valor_z": 6.269154231365282e-12,
+      "mann_whitney_u_severidade": 25216951.0,
+      "p_valor_mw_severidade": 2.9576547075202502e-08,
+      "p_valor_holm": 3.1345771156826997e-11,
+      "significativo_holm_0_05": true
+    }
+  ],
+  "testes_multigrupo": [
+    {
+      "hipotese": "H1_multi",
+      "tipo_teste": "Qui-quadrado multigrupo + Kruskal-Wallis",
+      "variavel": "tipo_pista",
+      "alvo": "alvo_fatal",
+      "descricao": "Independência entre tipo_pista e fatalidade",
+      "graus_liberdade": 2,
+      "chi2": 720.8412,
+      "p_valor_chi2": 2.9602279195056955e-157,
+      "cramers_v": 0.09969,
+      "kruskal_h_severidade": 580.2062,
+      "p_valor_kruskal_severidade": 1.0228847305896017e-126
+    },
+    {
+      "hipotese": "H2_multi",
+      "tipo_teste": "Qui-quadrado multigrupo + Kruskal-Wallis",
+      "variavel": "fase_dia",
+      "alvo": "alvo_fatal",
+      "descricao": "Independência entre fase_dia e fatalidade",
+      "graus_liberdade": 3,
+      "chi2": 688.8808,
+      "p_valor_chi2": 5.40855175252413e-149,
+      "cramers_v": 0.09746,
+      "kruskal_h_severidade": 59.1506,
+      "p_valor_kruskal_severidade": 8.926852336901577e-13
+    },
+    {
+      "hipotese": "H2_dia_multi",
+      "tipo_teste": "Qui-quadrado multigrupo + Kruskal-Wallis",
+      "variavel": "dia_semana",
+      "alvo": "alvo_fatal",
+      "descricao": "Independência entre dia_semana e fatalidade",
+      "graus_liberdade": 6,
+      "chi2": 101.326,
+      "p_valor_chi2": 1.3269003965315162e-19,
+      "cramers_v": 0.03738,
+      "kruskal_h_severidade": 5.9063,
+      "p_valor_kruskal_severidade": 0.4337668818142191
+    },
+    {
+      "hipotese": "H3_H4_clima_multi",
+      "tipo_teste": "Qui-quadrado multigrupo + Kruskal-Wallis",
+      "variavel": "condicao_clima_tratada",
+      "alvo": "alvo_fatal",
+      "descricao": "Independência entre clima tratado e fatalidade",
+      "graus_liberdade": 8,
+      "chi2": 50.0137,
+      "p_valor_chi2": 4.062045563873065e-08,
+      "cramers_v": 0.02626,
+      "kruskal_h_severidade": 82.5355,
+      "p_valor_kruskal_severidade": 1.507478779746078e-14
+    },
+    {
+      "hipotese": "H_regiao_multi",
+      "tipo_teste": "Qui-quadrado multigrupo + Kruskal-Wallis",
+      "variavel": "regiao",
+      "alvo": "alvo_fatal",
+      "descricao": "Independência entre macrorregião e fatalidade",
+      "graus_liberdade": 4,
+      "chi2": 517.5073,
+      "p_valor_chi2": 1.0946741883254705e-110,
+      "cramers_v": 0.08447,
+      "kruskal_h_severidade": 452.3173,
+      "p_valor_kruskal_severidade": 1.3704962154085052e-96
+    }
+  ],
+  "alagoas_composicao_risco": {
+    "al_pista_simples_pct": 61.84,
+    "br_pista_simples_pct": 47.77,
+    "al_zona_rural_pct": 73.61,
+    "br_zona_rural_pct": 57.0,
+    "al_fatal_pista_simples_pct": 15.42,
+    "al_fatal_pista_dupla_pct": 11.06,
+    "al_pedestre_pct": 5.72,
+    "br_pedestre_pct": 4.2
+  },
+  "resumo_por_uf": [
+    {
+      "uf": "MG",
+      "ocorrencias": 9570,
+      "mortos": 765,
+      "feridos_graves": 2939,
+      "fatais": 647,
+      "graves_ou_fatais": 2867,
+      "pct_total": 13.19,
+      "taxa_fatal_pct": 6.76,
+      "taxa_grave_fatal_pct": 29.96
+    },
+    {
+      "uf": "SC",
+      "ocorrencias": 8186,
+      "mortos": 434,
+      "feridos_graves": 2263,
+      "fatais": 374,
+      "graves_ou_fatais": 2186,
+      "pct_total": 11.29,
+      "taxa_fatal_pct": 4.57,
+      "taxa_grave_fatal_pct": 26.7
+    },
+    {
+      "uf": "PR",
+      "ocorrencias": 7630,
+      "mortos": 593,
+      "feridos_graves": 1893,
+      "fatais": 511,
+      "graves_ou_fatais": 1946,
+      "pct_total": 10.52,
+      "taxa_fatal_pct": 6.7,
+      "taxa_grave_fatal_pct": 25.5
+    },
+    {
+      "uf": "RJ",
+      "ocorrencias": 6428,
+      "mortos": 330,
+      "feridos_graves": 1241,
+      "fatais": 306,
+      "graves_ou_fatais": 1334,
+      "pct_total": 8.86,
+      "taxa_fatal_pct": 4.76,
+      "taxa_grave_fatal_pct": 20.75
+    },
+    {
+      "uf": "RS",
+      "ocorrencias": 4899,
+      "mortos": 327,
+      "feridos_graves": 1086,
+      "fatais": 275,
+      "graves_ou_fatais": 1081,
+      "pct_total": 6.75,
+      "taxa_fatal_pct": 5.61,
+      "taxa_grave_fatal_pct": 22.07
+    },
+    {
+      "uf": "SP",
+      "ocorrencias": 4683,
+      "mortos": 221,
+      "feridos_graves": 746,
+      "fatais": 205,
+      "graves_ou_fatais": 836,
+      "pct_total": 6.46,
+      "taxa_fatal_pct": 4.38,
+      "taxa_grave_fatal_pct": 17.85
+    },
+    {
+      "uf": "BA",
+      "ocorrencias": 4108,
+      "mortos": 583,
+      "feridos_graves": 1293,
+      "fatais": 476,
+      "graves_ou_fatais": 1392,
+      "pct_total": 5.66,
+      "taxa_fatal_pct": 11.59,
+      "taxa_grave_fatal_pct": 33.89
+    },
+    {
+      "uf": "GO",
+      "ocorrencias": 3196,
+      "mortos": 308,
+      "feridos_graves": 924,
+      "fatais": 247,
+      "graves_ou_fatais": 919,
+      "pct_total": 4.41,
+      "taxa_fatal_pct": 7.73,
+      "taxa_grave_fatal_pct": 28.75
+    },
+    {
+      "uf": "PE",
+      "ocorrencias": 3013,
+      "mortos": 336,
+      "feridos_graves": 1094,
+      "fatais": 302,
+      "graves_ou_fatais": 1115,
+      "pct_total": 4.15,
+      "taxa_fatal_pct": 10.02,
+      "taxa_grave_fatal_pct": 37.01
+    },
+    {
+      "uf": "ES",
+      "ocorrencias": 2642,
+      "mortos": 161,
+      "feridos_graves": 851,
+      "fatais": 145,
+      "graves_ou_fatais": 834,
+      "pct_total": 3.64,
+      "taxa_fatal_pct": 5.49,
+      "taxa_grave_fatal_pct": 31.57
+    },
+    {
+      "uf": "MT",
+      "ocorrencias": 2636,
+      "mortos": 243,
+      "feridos_graves": 733,
+      "fatais": 204,
+      "graves_ou_fatais": 737,
+      "pct_total": 3.63,
+      "taxa_fatal_pct": 7.74,
+      "taxa_grave_fatal_pct": 27.96
+    },
+    {
+      "uf": "PB",
+      "ocorrencias": 1978,
+      "mortos": 142,
+      "feridos_graves": 677,
+      "fatais": 127,
+      "graves_ou_fatais": 672,
+      "pct_total": 2.73,
+      "taxa_fatal_pct": 6.42,
+      "taxa_grave_fatal_pct": 33.97
+    },
+    {
+      "uf": "MS",
+      "ocorrencias": 1654,
+      "mortos": 150,
+      "feridos_graves": 477,
+      "fatais": 136,
+      "graves_ou_fatais": 484,
+      "pct_total": 2.28,
+      "taxa_fatal_pct": 8.22,
+      "taxa_grave_fatal_pct": 29.26
+    },
+    {
+      "uf": "RN",
+      "ocorrencias": 1648,
+      "mortos": 111,
+      "feridos_graves": 459,
+      "fatais": 102,
+      "graves_ou_fatais": 496,
+      "pct_total": 2.27,
+      "taxa_fatal_pct": 6.19,
+      "taxa_grave_fatal_pct": 30.1
+    },
+    {
+      "uf": "PI",
+      "ocorrencias": 1490,
+      "mortos": 168,
+      "feridos_graves": 607,
+      "fatais": 149,
+      "graves_ou_fatais": 604,
+      "pct_total": 2.05,
+      "taxa_fatal_pct": 10.0,
+      "taxa_grave_fatal_pct": 40.54
+    },
+    {
+      "uf": "RO",
+      "ocorrencias": 1452,
+      "mortos": 102,
+      "feridos_graves": 381,
+      "fatais": 86,
+      "graves_ou_fatais": 368,
+      "pct_total": 2.0,
+      "taxa_fatal_pct": 5.92,
+      "taxa_grave_fatal_pct": 25.34
+    },
+    {
+      "uf": "CE",
+      "ocorrencias": 1302,
+      "mortos": 171,
+      "feridos_graves": 453,
+      "fatais": 153,
+      "graves_ou_fatais": 494,
+      "pct_total": 1.8,
+      "taxa_fatal_pct": 11.75,
+      "taxa_grave_fatal_pct": 37.94
+    },
+    {
+      "uf": "MA",
+      "ocorrencias": 1262,
+      "mortos": 281,
+      "feridos_graves": 468,
+      "fatais": 236,
+      "graves_ou_fatais": 580,
+      "pct_total": 1.74,
+      "taxa_fatal_pct": 18.7,
+      "taxa_grave_fatal_pct": 45.96
+    },
+    {
+      "uf": "PA",
+      "ocorrencias": 1117,
+      "mortos": 224,
+      "feridos_graves": 394,
+      "fatais": 193,
+      "graves_ou_fatais": 444,
+      "pct_total": 1.54,
+      "taxa_fatal_pct": 17.28,
+      "taxa_grave_fatal_pct": 39.75
+    },
+    {
+      "uf": "DF",
+      "ocorrencias": 1011,
+      "mortos": 47,
+      "feridos_graves": 212,
+      "fatais": 43,
+      "graves_ou_fatais": 198,
+      "pct_total": 1.39,
+      "taxa_fatal_pct": 4.25,
+      "taxa_grave_fatal_pct": 19.58
+    },
+    {
+      "uf": "TO",
+      "ocorrencias": 677,
+      "mortos": 102,
+      "feridos_graves": 183,
+      "fatais": 83,
+      "graves_ou_fatais": 227,
+      "pct_total": 0.93,
+      "taxa_fatal_pct": 12.26,
+      "taxa_grave_fatal_pct": 33.53
+    },
+    {
+      "uf": "AL",
+      "ocorrencias": 629,
+      "mortos": 96,
+      "feridos_graves": 231,
+      "fatais": 86,
+      "graves_ou_fatais": 255,
+      "pct_total": 0.87,
+      "taxa_fatal_pct": 13.67,
+      "taxa_grave_fatal_pct": 40.54
+    },
+    {
+      "uf": "SE",
+      "ocorrencias": 589,
+      "mortos": 51,
+      "feridos_graves": 156,
+      "fatais": 44,
+      "graves_ou_fatais": 171,
+      "pct_total": 0.81,
+      "taxa_fatal_pct": 7.47,
+      "taxa_grave_fatal_pct": 29.03
+    },
+    {
+      "uf": "AC",
+      "ocorrencias": 280,
+      "mortos": 29,
+      "feridos_graves": 80,
+      "fatais": 29,
+      "graves_ou_fatais": 93,
+      "pct_total": 0.39,
+      "taxa_fatal_pct": 10.36,
+      "taxa_grave_fatal_pct": 33.21
+    },
+    {
+      "uf": "AP",
+      "ocorrencias": 169,
+      "mortos": 14,
+      "feridos_graves": 72,
+      "fatais": 9,
+      "graves_ou_fatais": 54,
+      "pct_total": 0.23,
+      "taxa_fatal_pct": 5.33,
+      "taxa_grave_fatal_pct": 31.95
+    },
+    {
+      "uf": "RR",
+      "ocorrencias": 142,
+      "mortos": 28,
+      "feridos_graves": 61,
+      "fatais": 23,
+      "graves_ou_fatais": 60,
+      "pct_total": 0.2,
+      "taxa_fatal_pct": 16.2,
+      "taxa_grave_fatal_pct": 42.25
+    },
+    {
+      "uf": "AM",
+      "ocorrencias": 138,
+      "mortos": 26,
+      "feridos_graves": 44,
+      "fatais": 19,
+      "graves_ou_fatais": 46,
+      "pct_total": 0.19,
+      "taxa_fatal_pct": 13.77,
+      "taxa_grave_fatal_pct": 33.33
+    }
+  ],
+  "resumo_por_regiao": [
+    {
+      "regiao": "Sudeste",
+      "ocorrencias": 23323,
+      "mortos": 1477,
+      "feridos_graves": 5777,
+      "fatais": 1303,
+      "graves_ou_fatais": 5871,
+      "pct_total": 32.16,
+      "taxa_fatal_pct": 5.59,
+      "taxa_grave_fatal_pct": 25.17
+    },
+    {
+      "regiao": "Sul",
+      "ocorrencias": 20715,
+      "mortos": 1354,
+      "feridos_graves": 5242,
+      "fatais": 1160,
+      "graves_ou_fatais": 5213,
+      "pct_total": 28.56,
+      "taxa_fatal_pct": 5.6,
+      "taxa_grave_fatal_pct": 25.17
+    },
+    {
+      "regiao": "Nordeste",
+      "ocorrencias": 16019,
+      "mortos": 1939,
+      "feridos_graves": 5438,
+      "fatais": 1675,
+      "graves_ou_fatais": 5779,
+      "pct_total": 22.09,
+      "taxa_fatal_pct": 10.46,
+      "taxa_grave_fatal_pct": 36.08
+    },
+    {
+      "regiao": "Centro-Oeste",
+      "ocorrencias": 8497,
+      "mortos": 748,
+      "feridos_graves": 2346,
+      "fatais": 630,
+      "graves_ou_fatais": 2338,
+      "pct_total": 11.72,
+      "taxa_fatal_pct": 7.41,
+      "taxa_grave_fatal_pct": 27.52
+    },
+    {
+      "regiao": "Norte",
+      "ocorrencias": 3975,
+      "mortos": 525,
+      "feridos_graves": 1215,
+      "fatais": 442,
+      "graves_ou_fatais": 1292,
+      "pct_total": 5.48,
+      "taxa_fatal_pct": 11.12,
+      "taxa_grave_fatal_pct": 32.5
+    }
+  ],
+  "resumo_por_mes": [
+    {
+      "mes": 1,
+      "ocorrencias": 5528,
+      "mortos": 418,
+      "feridos_graves": 1547,
+      "fatais": 359,
+      "graves_ou_fatais": 1505,
+      "pct_total": 7.62,
+      "taxa_fatal_pct": 6.49,
+      "taxa_grave_fatal_pct": 27.23
+    },
+    {
+      "mes": 2,
+      "ocorrencias": 5287,
+      "mortos": 412,
+      "feridos_graves": 1374,
+      "fatais": 362,
+      "graves_ou_fatais": 1427,
+      "pct_total": 7.29,
+      "taxa_fatal_pct": 6.85,
+      "taxa_grave_fatal_pct": 26.99
+    },
+    {
+      "mes": 3,
+      "ocorrencias": 5960,
+      "mortos": 462,
+      "feridos_graves": 1598,
+      "fatais": 402,
+      "graves_ou_fatais": 1632,
+      "pct_total": 8.22,
+      "taxa_fatal_pct": 6.74,
+      "taxa_grave_fatal_pct": 27.38
+    },
+    {
+      "mes": 4,
+      "ocorrencias": 5786,
+      "mortos": 495,
+      "feridos_graves": 1602,
+      "fatais": 414,
+      "graves_ou_fatais": 1626,
+      "pct_total": 7.98,
+      "taxa_fatal_pct": 7.16,
+      "taxa_grave_fatal_pct": 28.1
+    },
+    {
+      "mes": 5,
+      "ocorrencias": 6096,
+      "mortos": 574,
+      "feridos_graves": 1705,
+      "fatais": 504,
+      "graves_ou_fatais": 1820,
+      "pct_total": 8.4,
+      "taxa_fatal_pct": 8.27,
+      "taxa_grave_fatal_pct": 29.86
+    },
+    {
+      "mes": 6,
+      "ocorrencias": 6122,
+      "mortos": 528,
+      "feridos_graves": 1696,
+      "fatais": 457,
+      "graves_ou_fatais": 1752,
+      "pct_total": 8.44,
+      "taxa_fatal_pct": 7.46,
+      "taxa_grave_fatal_pct": 28.62
+    },
+    {
+      "mes": 7,
+      "ocorrencias": 6238,
+      "mortos": 536,
+      "feridos_graves": 1819,
+      "fatais": 456,
+      "graves_ou_fatais": 1821,
+      "pct_total": 8.6,
+      "taxa_fatal_pct": 7.31,
+      "taxa_grave_fatal_pct": 29.19
+    },
+    {
+      "mes": 8,
+      "ocorrencias": 6246,
+      "mortos": 554,
+      "feridos_graves": 1667,
+      "fatais": 472,
+      "graves_ou_fatais": 1779,
+      "pct_total": 8.61,
+      "taxa_fatal_pct": 7.56,
+      "taxa_grave_fatal_pct": 28.48
+    },
+    {
+      "mes": 9,
+      "ocorrencias": 6017,
+      "mortos": 500,
+      "feridos_graves": 1646,
+      "fatais": 438,
+      "graves_ou_fatais": 1694,
+      "pct_total": 8.3,
+      "taxa_fatal_pct": 7.28,
+      "taxa_grave_fatal_pct": 28.15
+    },
+    {
+      "mes": 10,
+      "ocorrencias": 6252,
+      "mortos": 494,
+      "feridos_graves": 1784,
+      "fatais": 422,
+      "graves_ou_fatais": 1795,
+      "pct_total": 8.62,
+      "taxa_fatal_pct": 6.75,
+      "taxa_grave_fatal_pct": 28.71
+    },
+    {
+      "mes": 11,
+      "ocorrencias": 6209,
+      "mortos": 498,
+      "feridos_graves": 1727,
+      "fatais": 444,
+      "graves_ou_fatais": 1763,
+      "pct_total": 8.56,
+      "taxa_fatal_pct": 7.15,
+      "taxa_grave_fatal_pct": 28.39
+    },
+    {
+      "mes": 12,
+      "ocorrencias": 6788,
+      "mortos": 572,
+      "feridos_graves": 1853,
+      "fatais": 480,
+      "graves_ou_fatais": 1879,
+      "pct_total": 9.36,
+      "taxa_fatal_pct": 7.07,
+      "taxa_grave_fatal_pct": 27.68
+    }
+  ],
+  "resumo_por_tipo_pista": [
+    {
+      "tipo_pista": "Simples",
+      "ocorrencias": 34733,
+      "mortos": 4143,
+      "feridos_graves": 11521,
+      "fatais": 3424,
+      "graves_ou_fatais": 11605,
+      "pct_total": 47.89,
+      "taxa_fatal_pct": 9.86,
+      "taxa_grave_fatal_pct": 33.41
+    },
+    {
+      "tipo_pista": "Dupla",
+      "ocorrencias": 30782,
+      "mortos": 1603,
+      "feridos_graves": 7030,
+      "fatais": 1501,
+      "graves_ou_fatais": 7338,
+      "pct_total": 42.44,
+      "taxa_fatal_pct": 4.88,
+      "taxa_grave_fatal_pct": 23.84
+    },
+    {
+      "tipo_pista": "Múltipla",
+      "ocorrencias": 7014,
+      "mortos": 297,
+      "feridos_graves": 1467,
+      "fatais": 285,
+      "graves_ou_fatais": 1550,
+      "pct_total": 9.67,
+      "taxa_fatal_pct": 4.06,
+      "taxa_grave_fatal_pct": 22.1
+    }
+  ],
+  "resumo_por_fase_dia": [
+    {
+      "fase_dia": "Pleno dia",
+      "ocorrencias": 40375,
+      "mortos": 2391,
+      "feridos_graves": 10432,
+      "fatais": 2049,
+      "graves_ou_fatais": 10280,
+      "pct_total": 55.67,
+      "taxa_fatal_pct": 5.07,
+      "taxa_grave_fatal_pct": 25.46
+    },
+    {
+      "fase_dia": "Plena Noite",
+      "ocorrencias": 24781,
+      "mortos": 2892,
+      "feridos_graves": 7542,
+      "fatais": 2522,
+      "graves_ou_fatais": 8048,
+      "pct_total": 34.17,
+      "taxa_fatal_pct": 10.18,
+      "taxa_grave_fatal_pct": 32.48
+    },
+    {
+      "fase_dia": "Anoitecer",
+      "ocorrencias": 3926,
+      "mortos": 288,
+      "feridos_graves": 1083,
+      "fatais": 253,
+      "graves_ou_fatais": 1102,
+      "pct_total": 5.41,
+      "taxa_fatal_pct": 6.44,
+      "taxa_grave_fatal_pct": 28.07
+    },
+    {
+      "fase_dia": "Amanhecer",
+      "ocorrencias": 3447,
+      "mortos": 472,
+      "feridos_graves": 961,
+      "fatais": 386,
+      "graves_ou_fatais": 1063,
+      "pct_total": 4.75,
+      "taxa_fatal_pct": 11.2,
+      "taxa_grave_fatal_pct": 30.84
+    }
+  ],
+  "resumo_por_dia_semana": [
+    {
+      "dia_semana": "sábado",
+      "ocorrencias": 11554,
+      "mortos": 1120,
+      "feridos_graves": 3407,
+      "fatais": 953,
+      "graves_ou_fatais": 3523,
+      "pct_total": 15.93,
+      "taxa_fatal_pct": 8.25,
+      "taxa_grave_fatal_pct": 30.49
+    },
+    {
+      "dia_semana": "domingo",
+      "ocorrencias": 11470,
+      "mortos": 1183,
+      "feridos_graves": 3490,
+      "fatais": 1017,
+      "graves_ou_fatais": 3496,
+      "pct_total": 15.81,
+      "taxa_fatal_pct": 8.87,
+      "taxa_grave_fatal_pct": 30.48
+    },
+    {
+      "dia_semana": "sexta-feira",
+      "ocorrencias": 11197,
+      "mortos": 907,
+      "feridos_graves": 3065,
+      "fatais": 766,
+      "graves_ou_fatais": 3112,
+      "pct_total": 15.44,
+      "taxa_fatal_pct": 6.84,
+      "taxa_grave_fatal_pct": 27.79
+    },
+    {
+      "dia_semana": "segunda-feira",
+      "ocorrencias": 10285,
+      "mortos": 747,
+      "feridos_graves": 2682,
+      "fatais": 655,
+      "graves_ou_fatais": 2747,
+      "pct_total": 14.18,
+      "taxa_fatal_pct": 6.37,
+      "taxa_grave_fatal_pct": 26.71
+    },
+    {
+      "dia_semana": "quarta-feira",
+      "ocorrencias": 9556,
+      "mortos": 711,
+      "feridos_graves": 2600,
+      "fatais": 608,
+      "graves_ou_fatais": 2635,
+      "pct_total": 13.18,
+      "taxa_fatal_pct": 6.36,
+      "taxa_grave_fatal_pct": 27.57
+    },
+    {
+      "dia_semana": "quinta-feira",
+      "ocorrencias": 9405,
+      "mortos": 694,
+      "feridos_graves": 2404,
+      "fatais": 625,
+      "graves_ou_fatais": 2516,
+      "pct_total": 12.97,
+      "taxa_fatal_pct": 6.65,
+      "taxa_grave_fatal_pct": 26.75
+    },
+    {
+      "dia_semana": "terça-feira",
+      "ocorrencias": 9062,
+      "mortos": 681,
+      "feridos_graves": 2370,
+      "fatais": 586,
+      "graves_ou_fatais": 2464,
+      "pct_total": 12.49,
+      "taxa_fatal_pct": 6.47,
+      "taxa_grave_fatal_pct": 27.19
+    }
+  ],
+  "resumo_por_uso_solo": [
+    {
+      "uso_solo": "Não",
+      "ocorrencias": 41444,
+      "mortos": 4509,
+      "feridos_graves": 12043,
+      "fatais": 3774,
+      "graves_ou_fatais": 12304,
+      "pct_total": 57.14,
+      "taxa_fatal_pct": 9.11,
+      "taxa_grave_fatal_pct": 29.69
+    },
+    {
+      "uso_solo": "Sim",
+      "ocorrencias": 31085,
+      "mortos": 1534,
+      "feridos_graves": 7975,
+      "fatais": 1436,
+      "graves_ou_fatais": 8189,
+      "pct_total": 42.86,
+      "taxa_fatal_pct": 4.62,
+      "taxa_grave_fatal_pct": 26.34
+    }
+  ],
+  "resumo_por_clima": [
+    {
+      "condicao_clima_tratada": "Céu Claro",
+      "ocorrencias": 46375,
+      "mortos": 3948,
+      "feridos_graves": 13099,
+      "fatais": 3419,
+      "graves_ou_fatais": 13509,
+      "pct_total": 63.94,
+      "taxa_fatal_pct": 7.37,
+      "taxa_grave_fatal_pct": 29.13
+    },
+    {
+      "condicao_clima_tratada": "Nublado",
+      "ocorrencias": 11435,
+      "mortos": 955,
+      "feridos_graves": 3176,
+      "fatais": 830,
+      "graves_ou_fatais": 3231,
+      "pct_total": 15.77,
+      "taxa_fatal_pct": 7.26,
+      "taxa_grave_fatal_pct": 28.26
+    },
+    {
+      "condicao_clima_tratada": "Chuva",
+      "ocorrencias": 6438,
+      "mortos": 480,
+      "feridos_graves": 1609,
+      "fatais": 402,
+      "graves_ou_fatais": 1525,
+      "pct_total": 8.88,
+      "taxa_fatal_pct": 6.24,
+      "taxa_grave_fatal_pct": 23.69
+    },
+    {
+      "condicao_clima_tratada": "Sol",
+      "ocorrencias": 4201,
+      "mortos": 286,
+      "feridos_graves": 1121,
+      "fatais": 247,
+      "graves_ou_fatais": 1137,
+      "pct_total": 5.79,
+      "taxa_fatal_pct": 5.88,
+      "taxa_grave_fatal_pct": 27.06
+    },
+    {
+      "condicao_clima_tratada": "Garoa/Chuvisco",
+      "ocorrencias": 2422,
+      "mortos": 175,
+      "feridos_graves": 548,
+      "fatais": 144,
+      "graves_ou_fatais": 578,
+      "pct_total": 3.34,
+      "taxa_fatal_pct": 5.95,
+      "taxa_grave_fatal_pct": 23.86
+    },
+    {
+      "condicao_clima_tratada": "Ignorado",
+      "ocorrencias": 1000,
+      "mortos": 115,
+      "feridos_graves": 279,
+      "fatais": 99,
+      "graves_ou_fatais": 303,
+      "pct_total": 1.38,
+      "taxa_fatal_pct": 9.9,
+      "taxa_grave_fatal_pct": 30.3
+    },
+    {
+      "condicao_clima_tratada": "Nevoeiro/Neblina",
+      "ocorrencias": 553,
+      "mortos": 74,
+      "feridos_graves": 156,
+      "fatais": 60,
+      "graves_ou_fatais": 181,
+      "pct_total": 0.76,
+      "taxa_fatal_pct": 10.85,
+      "taxa_grave_fatal_pct": 32.73
+    },
+    {
+      "condicao_clima_tratada": "Vento",
+      "ocorrencias": 104,
+      "mortos": 10,
+      "feridos_graves": 30,
+      "fatais": 9,
+      "graves_ou_fatais": 29,
+      "pct_total": 0.14,
+      "taxa_fatal_pct": 8.65,
+      "taxa_grave_fatal_pct": 27.88
+    },
+    {
+      "condicao_clima_tratada": "Outros/Raro",
+      "ocorrencias": 1,
+      "mortos": 0,
+      "feridos_graves": 0,
+      "fatais": 0,
+      "graves_ou_fatais": 0,
+      "pct_total": 0.0,
+      "taxa_fatal_pct": 0.0,
+      "taxa_grave_fatal_pct": 0.0
+    }
+  ],
+  "resumo_por_tipo_acidente": [
+    {
+      "tipo_acidente": "Colisão traseira",
+      "ocorrencias": 14360,
+      "mortos": 683,
+      "feridos_graves": 3575,
+      "fatais": 619,
+      "graves_ou_fatais": 3521,
+      "pct_total": 19.8,
+      "taxa_fatal_pct": 4.31,
+      "taxa_grave_fatal_pct": 24.52
+    },
+    {
+      "tipo_acidente": "Saída de leito carroçável",
+      "ocorrencias": 10209,
+      "mortos": 700,
+      "feridos_graves": 2323,
+      "fatais": 605,
+      "graves_ou_fatais": 2287,
+      "pct_total": 14.08,
+      "taxa_fatal_pct": 5.93,
+      "taxa_grave_fatal_pct": 22.4
+    },
+    {
+      "tipo_acidente": "Colisão transversal",
+      "ocorrencias": 9306,
+      "mortos": 481,
+      "feridos_graves": 3223,
+      "fatais": 427,
+      "graves_ou_fatais": 3049,
+      "pct_total": 12.83,
+      "taxa_fatal_pct": 4.59,
+      "taxa_grave_fatal_pct": 32.76
+    },
+    {
+      "tipo_acidente": "Colisão lateral mesmo sentido",
+      "ocorrencias": 7885,
+      "mortos": 228,
+      "feridos_graves": 1604,
+      "fatais": 212,
+      "graves_ou_fatais": 1598,
+      "pct_total": 10.87,
+      "taxa_fatal_pct": 2.69,
+      "taxa_grave_fatal_pct": 20.27
+    },
+    {
+      "tipo_acidente": "Tombamento",
+      "ocorrencias": 6351,
+      "mortos": 293,
+      "feridos_graves": 1363,
+      "fatais": 268,
+      "graves_ou_fatais": 1489,
+      "pct_total": 8.76,
+      "taxa_fatal_pct": 4.22,
+      "taxa_grave_fatal_pct": 23.45
+    },
+    {
+      "tipo_acidente": "Colisão com objeto",
+      "ocorrencias": 5109,
+      "mortos": 323,
+      "feridos_graves": 1029,
+      "fatais": 297,
+      "graves_ou_fatais": 1104,
+      "pct_total": 7.04,
+      "taxa_fatal_pct": 5.81,
+      "taxa_grave_fatal_pct": 21.61
+    },
+    {
+      "tipo_acidente": "Colisão frontal",
+      "ocorrencias": 4739,
+      "mortos": 1863,
+      "feridos_graves": 3148,
+      "fatais": 1396,
+      "graves_ou_fatais": 2998,
+      "pct_total": 6.53,
+      "taxa_fatal_pct": 29.46,
+      "taxa_grave_fatal_pct": 63.26
+    },
+    {
+      "tipo_acidente": "Queda de ocupante de veículo",
+      "ocorrencias": 3450,
+      "mortos": 89,
+      "feridos_graves": 728,
+      "fatais": 87,
+      "graves_ou_fatais": 753,
+      "pct_total": 4.76,
+      "taxa_fatal_pct": 2.52,
+      "taxa_grave_fatal_pct": 21.83
+    },
+    {
+      "tipo_acidente": "Atropelamento de Pedestre",
+      "ocorrencias": 3057,
+      "mortos": 919,
+      "feridos_graves": 1321,
+      "fatais": 902,
+      "graves_ou_fatais": 2053,
+      "pct_total": 4.21,
+      "taxa_fatal_pct": 29.51,
+      "taxa_grave_fatal_pct": 67.16
+    },
+    {
+      "tipo_acidente": "Colisão lateral sentido oposto",
+      "ocorrencias": 2152,
+      "mortos": 255,
+      "feridos_graves": 845,
+      "fatais": 212,
+      "graves_ou_fatais": 804,
+      "pct_total": 2.97,
+      "taxa_fatal_pct": 9.85,
+      "taxa_grave_fatal_pct": 37.36
+    },
+    {
+      "tipo_acidente": "Incêndio",
+      "ocorrencias": 1771,
+      "mortos": 0,
+      "feridos_graves": 2,
+      "fatais": 0,
+      "graves_ou_fatais": 2,
+      "pct_total": 2.44,
+      "taxa_fatal_pct": 0.0,
+      "taxa_grave_fatal_pct": 0.11
+    },
+    {
+      "tipo_acidente": "Capotamento",
+      "ocorrencias": 1373,
+      "mortos": 74,
+      "feridos_graves": 296,
+      "fatais": 63,
+      "graves_ou_fatais": 288,
+      "pct_total": 1.89,
+      "taxa_fatal_pct": 4.59,
+      "taxa_grave_fatal_pct": 20.98
+    },
+    {
+      "tipo_acidente": "Engavetamento",
+      "ocorrencias": 1233,
+      "mortos": 34,
+      "feridos_graves": 185,
+      "fatais": 28,
+      "graves_ou_fatais": 153,
+      "pct_total": 1.7,
+      "taxa_fatal_pct": 2.27,
+      "taxa_grave_fatal_pct": 12.41
+    },
+    {
+      "tipo_acidente": "Atropelamento de Animal",
+      "ocorrencias": 1133,
+      "mortos": 74,
+      "feridos_graves": 289,
+      "fatais": 68,
+      "graves_ou_fatais": 306,
+      "pct_total": 1.56,
+      "taxa_fatal_pct": 6.0,
+      "taxa_grave_fatal_pct": 27.01
+    },
+    {
+      "tipo_acidente": "Eventos atípicos",
+      "ocorrencias": 287,
+      "mortos": 24,
+      "feridos_graves": 69,
+      "fatais": 23,
+      "graves_ou_fatais": 69,
+      "pct_total": 0.4,
+      "taxa_fatal_pct": 8.01,
+      "taxa_grave_fatal_pct": 24.04
+    },
+    {
+      "tipo_acidente": "Derramamento de carga",
+      "ocorrencias": 107,
+      "mortos": 3,
+      "feridos_graves": 14,
+      "fatais": 3,
+      "graves_ou_fatais": 15,
+      "pct_total": 0.15,
+      "taxa_fatal_pct": 2.8,
+      "taxa_grave_fatal_pct": 14.02
+    },
+    {
+      "tipo_acidente": "Sinistro pessoal de trânsito",
+      "ocorrencias": 7,
+      "mortos": 0,
+      "feridos_graves": 4,
+      "fatais": 0,
+      "graves_ou_fatais": 4,
+      "pct_total": 0.01,
+      "taxa_fatal_pct": 0.0,
+      "taxa_grave_fatal_pct": 57.14
+    }
+  ],
+  "resumo_por_causa_top20": [
+    {
+      "causa_acidente": "Ausência de reação do condutor",
+      "ocorrencias": 11469,
+      "mortos": 855,
+      "feridos_graves": 2910,
+      "fatais": 779,
+      "graves_ou_fatais": 3112,
+      "pct_total": 15.81,
+      "taxa_fatal_pct": 6.79,
+      "taxa_grave_fatal_pct": 27.13
+    },
+    {
+      "causa_acidente": "Reação tardia ou ineficiente do condutor",
+      "ocorrencias": 10799,
+      "mortos": 597,
+      "feridos_graves": 2432,
+      "fatais": 528,
+      "graves_ou_fatais": 2482,
+      "pct_total": 14.89,
+      "taxa_fatal_pct": 4.89,
+      "taxa_grave_fatal_pct": 22.98
+    },
+    {
+      "causa_acidente": "Acessar a via sem observar a presença dos outros veículos",
+      "ocorrencias": 7097,
+      "mortos": 421,
+      "feridos_graves": 2344,
+      "fatais": 394,
+      "graves_ou_fatais": 2296,
+      "pct_total": 9.79,
+      "taxa_fatal_pct": 5.55,
+      "taxa_grave_fatal_pct": 32.35
+    },
+    {
+      "causa_acidente": "Condutor deixou de manter distância do veículo da frente",
+      "ocorrencias": 4413,
+      "mortos": 89,
+      "feridos_graves": 879,
+      "fatais": 78,
+      "graves_ou_fatais": 837,
+      "pct_total": 6.08,
+      "taxa_fatal_pct": 1.77,
+      "taxa_grave_fatal_pct": 18.97
+    },
+    {
+      "causa_acidente": "Velocidade Incompatível",
+      "ocorrencias": 4088,
+      "mortos": 470,
+      "feridos_graves": 1309,
+      "fatais": 385,
+      "graves_ou_fatais": 1316,
+      "pct_total": 5.64,
+      "taxa_fatal_pct": 9.42,
+      "taxa_grave_fatal_pct": 32.19
+    },
+    {
+      "causa_acidente": "Manobra de mudança de faixa",
+      "ocorrencias": 4016,
+      "mortos": 188,
+      "feridos_graves": 931,
+      "fatais": 161,
+      "graves_ou_fatais": 909,
+      "pct_total": 5.54,
+      "taxa_fatal_pct": 4.01,
+      "taxa_grave_fatal_pct": 22.63
+    },
+    {
+      "causa_acidente": "Ingestão de álcool pelo condutor",
+      "ocorrencias": 3685,
+      "mortos": 223,
+      "feridos_graves": 905,
+      "fatais": 180,
+      "graves_ou_fatais": 828,
+      "pct_total": 5.08,
+      "taxa_fatal_pct": 4.88,
+      "taxa_grave_fatal_pct": 22.47
+    },
+    {
+      "causa_acidente": "Demais falhas mecânicas ou elétricas",
+      "ocorrencias": 3385,
+      "mortos": 59,
+      "feridos_graves": 372,
+      "fatais": 52,
+      "graves_ou_fatais": 349,
+      "pct_total": 4.67,
+      "taxa_fatal_pct": 1.54,
+      "taxa_grave_fatal_pct": 10.31
+    },
+    {
+      "causa_acidente": "Transitar na contramão",
+      "ocorrencias": 2475,
+      "mortos": 961,
+      "feridos_graves": 1417,
+      "fatais": 736,
+      "graves_ou_fatais": 1505,
+      "pct_total": 3.41,
+      "taxa_fatal_pct": 29.74,
+      "taxa_grave_fatal_pct": 60.81
+    },
+    {
+      "causa_acidente": "Condutor Dormindo",
+      "ocorrencias": 2116,
+      "mortos": 171,
+      "feridos_graves": 634,
+      "fatais": 135,
+      "graves_ou_fatais": 571,
+      "pct_total": 2.92,
+      "taxa_fatal_pct": 6.38,
+      "taxa_grave_fatal_pct": 26.98
+    },
+    {
+      "causa_acidente": "Ultrapassagem Indevida",
+      "ocorrencias": 1770,
+      "mortos": 404,
+      "feridos_graves": 949,
+      "fatais": 302,
+      "graves_ou_fatais": 836,
+      "pct_total": 2.44,
+      "taxa_fatal_pct": 17.06,
+      "taxa_grave_fatal_pct": 47.23
+    },
+    {
+      "causa_acidente": "Trafegar com motocicleta (ou similar) entre as faixas",
+      "ocorrencias": 1325,
+      "mortos": 56,
+      "feridos_graves": 309,
+      "fatais": 53,
+      "graves_ou_fatais": 322,
+      "pct_total": 1.83,
+      "taxa_fatal_pct": 4.0,
+      "taxa_grave_fatal_pct": 24.3
+    },
+    {
+      "causa_acidente": "Animais na Pista",
+      "ocorrencias": 1305,
+      "mortos": 78,
+      "feridos_graves": 330,
+      "fatais": 72,
+      "graves_ou_fatais": 342,
+      "pct_total": 1.8,
+      "taxa_fatal_pct": 5.52,
+      "taxa_grave_fatal_pct": 26.21
+    },
+    {
+      "causa_acidente": "Desrespeitar a preferência no cruzamento",
+      "ocorrencias": 1259,
+      "mortos": 27,
+      "feridos_graves": 401,
+      "fatais": 22,
+      "graves_ou_fatais": 365,
+      "pct_total": 1.74,
+      "taxa_fatal_pct": 1.75,
+      "taxa_grave_fatal_pct": 28.99
+    },
+    {
+      "causa_acidente": "Avarias e/ou desgaste excessivo no pneu",
+      "ocorrencias": 1176,
+      "mortos": 31,
+      "feridos_graves": 245,
+      "fatais": 26,
+      "graves_ou_fatais": 209,
+      "pct_total": 1.62,
+      "taxa_fatal_pct": 2.21,
+      "taxa_grave_fatal_pct": 17.77
+    },
+    {
+      "causa_acidente": "Chuva",
+      "ocorrencias": 1020,
+      "mortos": 46,
+      "feridos_graves": 252,
+      "fatais": 38,
+      "graves_ou_fatais": 195,
+      "pct_total": 1.41,
+      "taxa_fatal_pct": 3.73,
+      "taxa_grave_fatal_pct": 19.12
+    },
+    {
+      "causa_acidente": "Conversão proibida",
+      "ocorrencias": 1018,
+      "mortos": 55,
+      "feridos_graves": 373,
+      "fatais": 48,
+      "graves_ou_fatais": 361,
+      "pct_total": 1.4,
+      "taxa_fatal_pct": 4.72,
+      "taxa_grave_fatal_pct": 35.46
+    },
+    {
+      "causa_acidente": "Acesso irregular",
+      "ocorrencias": 768,
+      "mortos": 43,
+      "feridos_graves": 267,
+      "fatais": 42,
+      "graves_ou_fatais": 251,
+      "pct_total": 1.06,
+      "taxa_fatal_pct": 5.47,
+      "taxa_grave_fatal_pct": 32.68
+    },
+    {
+      "causa_acidente": "Entrada inopinada do pedestre",
+      "ocorrencias": 667,
+      "mortos": 209,
+      "feridos_graves": 298,
+      "fatais": 203,
+      "graves_ou_fatais": 463,
+      "pct_total": 0.92,
+      "taxa_fatal_pct": 30.43,
+      "taxa_grave_fatal_pct": 69.42
+    },
+    {
+      "causa_acidente": "Pedestre andava na pista",
+      "ocorrencias": 606,
+      "mortos": 252,
+      "feridos_graves": 224,
+      "fatais": 250,
+      "graves_ou_fatais": 450,
+      "pct_total": 0.84,
+      "taxa_fatal_pct": 41.25,
+      "taxa_grave_fatal_pct": 74.26
+    }
+  ],
+  "correlacao_spearman": {
+    "severidade_ord": {
+      "severidade_ord": 1.0,
+      "pista_simples": 0.0894,
+      "possui_curva_ou_inclinacao": 0.0251,
+      "zona_rural": 0.0164,
+      "madrugada_ou_noite": 0.0264,
+      "fim_de_semana": 0.001,
+      "veiculos": 0.1388,
+      "n_elementos_tracado": 0.0251
+    },
+    "pista_simples": {
+      "severidade_ord": 0.0894,
+      "pista_simples": 1.0,
+      "possui_curva_ou_inclinacao": 0.0682,
+      "zona_rural": 0.2238,
+      "madrugada_ou_noite": 0.0299,
+      "fim_de_semana": 0.0374,
+      "veiculos": 0.0674,
+      "n_elementos_tracado": 0.0327
+    },
+    "possui_curva_ou_inclinacao": {
+      "severidade_ord": 0.0251,
+      "pista_simples": 0.0682,
+      "possui_curva_ou_inclinacao": 1.0,
+      "zona_rural": 0.2047,
+      "madrugada_ou_noite": -0.0119,
+      "fim_de_semana": 0.0265,
+      "veiculos": -0.0623,
+      "n_elementos_tracado": 0.4894
+    },
+    "zona_rural": {
+      "severidade_ord": 0.0164,
+      "pista_simples": 0.2238,
+      "possui_curva_ou_inclinacao": 0.2047,
+      "zona_rural": 1.0,
+      "madrugada_ou_noite": 0.0346,
+      "fim_de_semana": 0.0531,
+      "veiculos": -0.0754,
+      "n_elementos_tracado": 0.0226
+    },
+    "madrugada_ou_noite": {
+      "severidade_ord": 0.0264,
+      "pista_simples": 0.0299,
+      "possui_curva_ou_inclinacao": -0.0119,
+      "zona_rural": 0.0346,
+      "madrugada_ou_noite": 1.0,
+      "fim_de_semana": 0.1102,
+      "veiculos": -0.0856,
+      "n_elementos_tracado": -0.0197
+    },
+    "fim_de_semana": {
+      "severidade_ord": 0.001,
+      "pista_simples": 0.0374,
+      "possui_curva_ou_inclinacao": 0.0265,
+      "zona_rural": 0.0531,
+      "madrugada_ou_noite": 0.1102,
+      "fim_de_semana": 1.0,
+      "veiculos": -0.0975,
+      "n_elementos_tracado": -0.0084
+    },
+    "veiculos": {
+      "severidade_ord": 0.1388,
+      "pista_simples": 0.0674,
+      "possui_curva_ou_inclinacao": -0.0623,
+      "zona_rural": -0.0754,
+      "madrugada_ou_noite": -0.0856,
+      "fim_de_semana": -0.0975,
+      "veiculos": 1.0,
+      "n_elementos_tracado": 0.0431
+    },
+    "n_elementos_tracado": {
+      "severidade_ord": 0.0251,
+      "pista_simples": 0.0327,
+      "possui_curva_ou_inclinacao": 0.4894,
+      "zona_rural": 0.0226,
+      "madrugada_ou_noite": -0.0197,
+      "fim_de_semana": -0.0084,
+      "veiculos": 0.0431,
+      "n_elementos_tracado": 1.0
+    }
+  }
+}

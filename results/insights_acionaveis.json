@@ -1,0 +1,50 @@
+[
+  {
+    "id": "INSIGHT-01",
+    "titulo": "Sinalização, Controle de Velocidade e Engenharias em Pista Simples (Foco Alagoas)",
+    "padrao": "ocorrências em pista simples apresentaram letalidade de 9,86% contra 4,73% em pistas duplas/múltiplas (OR = 2,21, p_holm = 1,94e-156), risco amplificado em curvas/declives (8,79% vs. 6,45%, OR = 1,40). Em Alagoas, onde 61,8% dos acidentes ocorrem em pista simples e 73,6% em área rural, a letalidade estadual alcançou 13,67% contra 7,13% no resto do país (OR = 2,06, p_holm = 9,78e-10).",
+    "interpretacao": "a predominância de rodovias de pista simples sem separação física de fluxos expõe condutores a colisões frontais (tipo com 29,48% de letalidade somado a atropelamentos, OR = 8,87) e agrava o desfecho em Alagoas.",
+    "acao": "priorizar instalação de tachões reflexivos, sonorizadores, radares fixos e fiscalização de ultrapassagens em pista simples nos 29 blackspots alagoanos identificados pelo DBSCAN — começando pelo corredor crítico #1: BR-316 km 255,0–271,9 (SATUBA, 48 ocorrências e 9 óbitos).",
+    "sustentacao": "testes Qui-quadrado com correção de Holm-Bonferroni (H1a/H1b/H3c/H_AL), clusterização DBSCAN Haversine (Silhouette = 0,6554, capturando 51,0% dos óbitos estaduais em 29 trechos) e explicações SHAP (XGBoost (Cenários A e B)).",
+    "periodo_avaliacao": "6 meses (comparativo semestral antes/depois após implantação nos blackspots)",
+    "metrica_principal": "taxa de acidentes graves/fatais e taxa de colisões frontais por km nos 29 blackspots",
+    "metrica_auxiliar": "velocidade média operacional medida por radares/lombadas e número de autuações por ultrapassagem proibida",
+    "criterio_sucesso": "redução de pelo menos 15% nas ocorrências graves/fatais e de pelo menos 20% nos óbitos nos trechos tratados, sem migração relevante para segmentos adjacentes"
+  },
+  {
+    "id": "INSIGHT-02",
+    "titulo": "Realocação Dinâmica de Patrulhamento Noturno / Madrugada e Fins de Semana",
+    "padrao": "os acidentes durante Plena Noite e Amanhecer registram letalidade de 10,30% contra 5,20% no período diurno/anoitecer (OR = 2,10, p_holm = 1,55e-147), enquanto os fins de semana (sábado/domingo) elevam a mortalidade de 6,54% para 8,56% (OR = 1,34, p_holm = 1,11e-21). O pico absoluto de letalidade ocorre na madrugada (00h–05h), apesar do menor volume absoluto de tráfego.",
+    "interpretacao": "a combinação de fadiga, menor visibilidade, excesso de velocidade em vias menos congestionadas e consumo de álcool fora do horário comercial torna cada sinistro noturno e de fim de semana mais letal e retarda o socorro pré-hospitalar.",
+    "acao": "redistribuir ao menos 25% das horas de patrulhamento móvel preventivo e posicionamento avançado de equipes SAMU/PRF para a janela 22h–05h e sextas-feiras à noite até domingo, guiando os postos pelo escore do modelo pré-sinistro (Cenário A) combinado ao resumo tático por LLM.",
+    "sustentacao": "testes Qui-quadrado/Mann-Whitney (H2a/H2b), mapa de calor horário de letalidade (Fig. 3) e desempenho prospectivo em Q4 do modelo estrutural XGBoost (ROC-AUC = 0,6224, PR-AUC = 0,3949, Recall = 79,8%).",
+    "periodo_avaliacao": "90 dias (ciclo trimestral operacional)",
+    "metrica_principal": "taxa de letalidade na janela 22h–05h e aos fins de semana",
+    "metrica_auxiliar": "tempo médio de resposta da viatura até o local e cobertura de testes de alcoolemia",
+    "criterio_sucesso": "queda igual ou superior a 12% na proporção de sinistros fatais noturnos/FDS acompanhada de redução no tempo de atendimento sem elevar custos extras de hora-homem acima de 10%"
+  },
+  {
+    "id": "INSIGHT-03",
+    "titulo": "Protocolos Rurais, Passarelas/Travessias de Pedestres e Visibilidade sob Neblina",
+    "padrao": "trechos rurais concentram 9,11% de letalidade frente a 4,62% em áreas urbanas (OR = 2,07, p_holm = 1,33e-117), com 78,4% dos óbitos nacionais ocorrendo fora dos 330 clusters urbanos/metropolitanos densos (dispersão rural). Além disso, atropelamento de pedestre + colisão frontal respondem por letalidade de 29,48% (OR = 8,87). No Cenário B (triagem pós-chamado), XGBoost alcança ROC-AUC = 0,7088 e PR-AUC = 0,5285 em Q4.",
+    "interpretacao": "enquanto o DBSCAN captura blackspots urbanos/periurbanos concentrados (ex.: BR-316 em Satuba/AL e BR-104 em Rio Largo/AL), os trechos rurais perdem rapidamente vidas em atropelamentos junto a povoados lindeiros e colisões frontais esparsas — exigindo triagem preditiva imediata.",
+    "acao": "integrar o classificador de risco grave/fatal (Cenário B) ao despacho de emergências para acionar suporte avançado (UTI móvel/aeromédico) automaticamente quando ocorrerem chamados de atropelamento ou colisão frontal em zona rural, e implantar travessias iluminadas nos trechos rurais de Messias, Junqueiro e Santana do Ipanema em Alagoas.",
+    "sustentacao": "contrastes espaciais DBSCAN nacional vs estadual (H3a/H3c) e ganhos de discriminação do modelo XGBoost em Q4 (Recall = 63,1%, Precisão = 42,4%) com justificativa individual via SHAP.",
+    "periodo_avaliacao": "6 meses após integração ao despacho e intervenções pontuais",
+    "metrica_principal": "taxa de sobrevida em sinistros graves/fatais e redução de atropelamentos em travessias urbanas-rurais",
+    "metrica_auxiliar": "índice de acerto da triagem pré-hospitalar (sensibilidade a casos realmente fatais/graves)",
+    "criterio_sucesso": "aumento da cobertura prioritária em ocorrências reais graves/fatais para >= 75% nos acionamentos e redução >= 18% de óbitos por atropelamento nos segmentos rurais-lindeiros"
+  },
+  {
+    "id": "INSIGHT-04",
+    "titulo": "Qualidade dos Boletins PRF: Tratamento da Omissão Informativa (Clima 'Ignorado')",
+    "padrao": "os 1.000 registros com condição meteorológica 'Ignorado' apresentam letalidade de 9,90% contra 7,15% quando o clima é informado (OR = 1,43, p_holm = 1,60e-03), e ocorrem mais frequentemente em zona rural (62,80% vs. 57,06%, p_holm = 8,14e-04). Também auditamos 1 registro fatal com alvo ausente (id=652519), 1 registro espúrio de 'Neve' em MG, 167 ocorrências sem BR (br=0) e 3.823 divergências de soma em pessoas.",
+    "interpretacao": "a omissão do clima não é aleatória (rejeita-se MCAR): em atendimentos complexos/rurais de alta gravidade, o agente prioriza o socorro/perícia e marca 'Ignorado'. Excluir essas linhas em análises tradicionais introduziria viés severo de subestimação da mortalidade.",
+    "acao": "manter 'Ignorado' como categoria analítica explícita nos modelos preditivos e implementar validação cruzada automática no sistema de boletim eletrônico da PRF (bloqueando categorias climaticamente incompatíveis por UF, exigindo coerência de classificacao_acidente quando mortos > 0 e preenchimento pós-ocorrência de clima via API meteorológica georreferenciada).",
+    "sustentacao": "auditoria sistemática dos 72.529 registros brutos (auditoria_qualidade.json) e testes H4a/H4b com correção de Holm-Bonferroni.",
+    "periodo_avaliacao": "120 dias após atualização do formulário eletrônico/validação de boletim",
+    "metrica_principal": "percentual de registros com clima 'Ignorado' ou inconsistências de soma/classificação",
+    "metrica_auxiliar": "concordância entre registro humano e dado meteorológico georreferenciado",
+    "criterio_sucesso": "redução de pelo menos 50% nos campos 'Ignorado' em sinistros graves/fatais e zero registros sem classificação quando houver óbito registrado"
+  }
+]

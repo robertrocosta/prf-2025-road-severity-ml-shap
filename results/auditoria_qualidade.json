@@ -1,0 +1,64 @@
+{
+  "raw_shape": [
+    72529,
+    30
+  ],
+  "clean_shape": [
+    72529,
+    71
+  ],
+  "raw_nulls": {
+    "classificacao_acidente": 1,
+    "regional": 2,
+    "delegacia": 22,
+    "uop": 38
+  },
+  "clean_nulls": {},
+  "duplicate_ids": 0,
+  "duplicate_rows_no_id": 0,
+  "numeric_comma_parse_nans": {
+    "km": 0,
+    "latitude": 0,
+    "longitude": 0
+  },
+  "consistency_checks": {
+    "feridos_ne_leves_plus_graves": 0,
+    "pessoas_ne_sum_outcomes": 3823,
+    "br_zero_count": 167,
+    "br_zero_matches_km0_nao_informado": 167,
+    "neve_spurious_count": 1,
+    "out_of_brazil_bbox": 0,
+    "alagoas_out_of_al_bbox": 0
+  },
+  "classificacao_acidente_imputed_rows": [
+    {
+      "id": 652519,
+      "uf": "CE",
+      "br": 116,
+      "km": 546.2,
+      "municipio": "PENAFORTE",
+      "mortos": 1,
+      "feridos": 1
+    }
+  ],
+  "targets_summary": {
+    "total_rows": 72529,
+    "total_mortos": 6043,
+    "total_feridos_graves": 20018,
+    "alvo_fatal_count": 5210,
+    "alvo_fatal_pct": 7.1833,
+    "alvo_grave_fatal_count": 20493,
+    "alvo_grave_fatal_pct": 28.2549,
+    "train_Q1_Q3_rows": 53280,
+    "test_Q4_rows": 19249
+  },
+  "alagoas_summary": {
+    "rows": 629,
+    "mortos": 96,
+    "feridos_graves": 231,
+    "alvo_fatal_count": 86,
+    "alvo_fatal_pct": 13.6725,
+    "alvo_grave_fatal_count": 255,
+    "alvo_grave_fatal_pct": 40.5405
+  }
+}

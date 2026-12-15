@@ -1,0 +1,101 @@
+cluster_id;uf;municipio;br;km_inicio;km_fim;lat_centro;lon_centro;ocorrencias;mortos;feridos_graves;acidentes_fatais;acidentes_graves_fatais;taxa_fatal_pct;taxa_grave_fatal_pct;pct_noturno;pct_fds;pct_zona_rural;tipo_pista_predom;tipo_acidente_predom;causa_predom;score_prioridade
+1;SC;SAO JOSE;101;0.6;226.9;-27.596651;-48.637971;1686;35;425;32;405;1.9;24.02;35.5;27.1;21.1;Múltipla;Colisão traseira;Reação tardia ou ineficiente do condutor;1868.0
+10;SC;ITAJAI;101;4.0;170.0;-26.970409;-48.660219;1331;61;337;58;359;4.36;26.97;34.0;28.7;37.9;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;1644.5
+3;PE;RECIFE;101;4.8;87.6;-8.023456;-34.937474;1050;48;317;45;312;4.29;29.71;30.7;25.3;23.4;Dupla;Colisão traseira;Ausência de reação do condutor;1399.0
+0;SP;GUARULHOS;116;0.0;231.0;-23.451877;-46.509779;1186;48;170;47;198;3.96;16.69;39.4;25.2;24.4;Múltipla;Colisão traseira;Reação tardia ou ineficiente do condutor;1173.0
+8;PB;JOAO PESSOA;230;0.5;332.5;-7.124813;-34.87529;891;26;261;26;255;2.92;28.62;33.6;26.2;14.5;Dupla;Colisão traseira;Ausência de reação do condutor;1097.5
+5;MG;BETIM;381;0.0;513.0;-19.979615;-44.158772;847;30;193;28;206;3.31;24.32;36.8;29.3;31.3;Dupla;Colisão traseira;Ausência de reação do condutor;959.5
+2;PR;CURITIBA;116;15.0;134.0;-25.549248;-49.297711;885;42;150;41;172;4.63;19.44;38.5;26.8;35.0;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;952.5
+12;RJ;DUQUE DE CAXIAS;40;74.0;125.0;-22.700323;-43.276698;887;34;118;32;144;3.61;16.23;37.3;29.5;25.6;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;849.5
+32;RS;PORTO ALEGRE;116;0.0;444.0;-29.862683;-51.167514;842;31;77;28;93;3.33;11.05;37.4;30.0;26.2;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;730.0
+23;RJ;NOVA IGUACU;116;70.0;202.0;-22.770556;-43.417429;687;29;109;29;124;4.22;18.05;38.3;28.2;32.8;Dupla;Colisão traseira;Ausência de reação do condutor;706.5
+7;ES;CARIACICA;101;14.0;308.0;-20.303935;-40.397321;446;15;158;14;150;3.14;33.63;31.8;20.4;35.7;Dupla;Colisão traseira;Ausência de reação do condutor;614.0
+4;RJ;SAO GONCALO;101;0.0;334.0;-22.840385;-43.096244;680;20;75;19;87;2.79;12.79;30.0;24.6;37.5;Dupla;Colisão traseira;Ausência de reação do condutor;590.0
+37;MG;RIBEIRAO DAS NEVES;40;502.4;532.8;-19.83904;-44.080643;463;13;119;13;117;2.81;25.27;33.3;30.7;28.9;Dupla;Colisão traseira;Ausência de reação do condutor;534.5
+36;PI;TERESINA;343;0.0;349.1;-5.11196;-42.771805;399;17;115;17;116;4.26;29.07;41.4;32.3;10.5;Dupla;Colisão traseira;Ausência de reação do condutor;514.5
+106;ES;SERRA;101;6.9;273.4;-20.185888;-40.27679;403;9;104;8;98;1.99;24.32;36.5;26.3;19.4;Dupla;Colisão traseira;Ausência de reação do condutor;454.5
+75;SP;SAO JOSE DOS CAMPOS;116;109.5;169.0;-23.204037;-45.873121;461;15;74;15;83;3.25;18.0;34.5;28.2;36.4;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;453.5
+26;CE;FORTALEZA;116;0.0;29.3;-3.865306;-38.506436;380;15;94;15;98;3.95;25.79;34.2;21.3;25.0;Dupla;Colisão traseira;Condutor deixou de manter distância do veículo da frente;453.0
+149;DF;BRASILIA;70;0.0;19.4;-15.781768;-48.184585;396;17;75;17;74;4.29;18.69;33.6;32.3;28.8;Dupla;Colisão traseira;Ausência de reação do condutor;433.0
+139;RN;PARNAMIRIM;101;93.5;112.0;-5.880468;-35.238381;387;4;79;4;80;1.03;20.67;25.6;20.4;17.6;Dupla;Colisão traseira;Manobra de mudança de faixa;371.5
+19;SC;BLUMENAU;470;32.0;70.4;-26.873513;-49.15638;300;8;87;8;81;2.67;27.0;36.0;34.7;42.0;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;364.0
+143;PR;MARINGA;376;0.3;201.0;-23.420247;-51.928667;299;12;73;11;77;3.68;25.75;34.8;29.4;30.8;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;355.5
+160;RJ;ANGRA DOS REIS;101;458.0;586.7;-22.988328;-44.272863;276;10;79;9;72;3.26;26.09;39.1;31.5;42.0;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;346.0
+16;BA;FEIRA DE SANTANA;324;0.0;522.0;-12.250955;-38.95301;243;15;69;15;75;6.17;30.86;34.6;23.0;8.2;Dupla;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;334.5
+120;RN;SAO GONCALO DO AMARANTE;101;73.0;168.0;-5.757676;-35.284466;250;10;78;9;74;3.6;29.6;37.6;24.4;30.8;Dupla;Colisão traseira;Ausência de reação do condutor;331.0
+201;PR;SAO JOSE DOS PINHAIS;277;0.0;690.0;-25.486531;-49.180636;319;15;46;15;51;4.7;15.99;42.9;26.6;40.4;Dupla;Colisão traseira;Ausência de reação do condutor;326.5
+39;PE;PETROLINA;428;181.0;192.2;-9.393097;-40.49815;271;9;71;9;69;3.32;25.46;38.7;30.6;9.6;Dupla;Colisão traseira;Acessar a via sem observar a presença dos outros veículos;322.5
+24;GO;VALPARAISO DE GOIAS;40;0.0;31.0;-16.065236;-47.975858;319;11;50;10;52;3.13;16.3;35.4;30.7;11.9;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;314.5
+68;DF;BRASILIA;20;0.0;26.0;-15.644426;-47.763069;283;8;60;8;62;2.83;21.91;35.3;20.5;17.3;Dupla;Colisão lateral mesmo sentido;Ausência de reação do condutor;301.5
+18;BA;SALVADOR;324;0.3;627.0;-12.885085;-38.442604;340;9;38;9;44;2.65;12.94;23.8;21.5;36.8;Dupla;Colisão traseira;Condutor deixou de manter distância do veículo da frente;291.0
+58;MG;GOVERNADOR VALADARES;116;391.0;507.8;-18.875667;-41.961965;203;3;80;3;72;1.48;35.47;40.4;28.1;23.6;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;276.5
+77;PR;LONDRINA;369;142.0;163.2;-23.291805;-51.181703;236;4;69;4;66;1.69;27.97;32.6;20.8;16.9;Dupla;Colisão traseira;Condutor deixou de manter distância do veículo da frente;276.0
+144;SP;TAUBATE;116;96.0;127.0;-23.029063;-45.553451;237;13;43;10;46;4.22;19.41;32.9;33.3;49.4;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;269.5
+30;RJ;RIO DE JANEIRO;465;8.0;22.5;-22.854536;-43.632614;256;7;52;7;53;2.73;20.7;39.5;33.6;31.6;Simples;Colisão transversal;Ausência de reação do condutor;267.0
+78;ES;LINHARES;101;132.5;167.7;-19.36827;-40.067618;241;7;53;7;49;2.9;20.33;35.7;29.9;28.6;Dupla;Colisão transversal;Condutor deixou de manter distância do veículo da frente;261.5
+69;SP;EMBU DAS ARTES;116;275.0;342.0;-23.675238;-46.856135;253;12;31;12;41;4.74;16.21;43.9;29.6;29.2;Dupla;Colisão lateral mesmo sentido;Ausência de reação do condutor;248.5
+41;SC;ARAQUARI;280;20.4;33.4;-26.398658;-48.742686;214;4;58;4;54;1.87;25.23;29.4;22.0;35.5;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;243.0
+63;GO;APARECIDA DE GOIANIA;153;492.0;519.0;-16.761575;-49.238858;227;6;46;6;47;2.64;20.7;40.5;23.3;15.0;Dupla;Colisão traseira;Ausência de reação do condutor;235.5
+157;RJ;MAGE;493;11.0;123.0;-22.660613;-43.067004;179;9;44;8;46;4.47;25.7;40.2;35.2;52.0;Simples;Colisão transversal;Ausência de reação do condutor;222.5
+43;RJ;ITABORAI;101;0.0;309.0;-22.765035;-42.917673;185;12;34;10;36;5.41;19.46;36.2;27.0;26.5;Dupla;Colisão traseira;Ausência de reação do condutor;220.5
+21;PR;PARANAGUA;277;0.0;35.0;-25.543774;-48.569257;209;8;37;8;43;3.83;20.57;48.3;25.4;38.8;Dupla;Colisão transversal;Ausência de reação do condutor;218.5
+44;PR;FOZ DO IGUACU;277;714.0;730.5;-25.501185;-54.544256;173;3;58;3;48;1.73;27.75;36.4;22.0;13.9;Dupla;Colisão traseira;Acessar a via sem observar a presença dos outros veículos;217.5
+121;SP;UBATUBA;101;32.0;52.0;-23.43746;-45.069898;210;4;45;3;41;1.43;19.52;35.2;32.9;20.0;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;215.0
+61;PR;CASCAVEL;277;580.0;600.1;-24.975287;-53.450332;172;5;50;5;52;2.91;30.23;40.1;26.2;18.0;Simples;Colisão traseira;Acessar a via sem observar a presença dos outros veículos;211.0
+116;GO;ANAPOLIS;60;57.0;104.8;-16.370003;-48.94039;165;6;47;6;46;3.64;27.88;41.8;26.7;13.3;Dupla;Colisão traseira;Acessar a via sem observar a presença dos outros veículos;206.5
+103;MG;SABARA;381;418.0;459.0;-19.832566;-43.851164;130;4;58;4;49;3.08;37.69;40.0;36.9;40.0;Simples;Colisão transversal;Ausência de reação do condutor;201.0
+162;MG;UBERLANDIA;365;613.0;630.0;-18.899826;-48.273422;158;8;37;8;43;5.06;27.22;25.9;26.6;19.6;Dupla;Colisão traseira;Ausência de reação do condutor;193.0
+11;SC;JOINVILLE;101;31.4;58.0;-26.321582;-48.872296;196;8;25;8;29;4.08;14.8;31.1;26.5;41.3;Dupla;Colisão traseira;Ausência de reação do condutor;188.0
+47;MA;SAO LUIS;135;0.0;48.9;-2.643775;-44.273901;163;5;39;4;40;2.45;24.54;23.9;28.2;12.9;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;184.5
+29;RO;PORTO VELHO;319;57.0;144.3;-8.768666;-63.876484;180;4;33;4;35;2.22;19.44;33.9;26.1;11.7;Dupla;Colisão lateral mesmo sentido;Acessar a via sem observar a presença dos outros veículos;176.0
+119;RS;SANTA MARIA;158;1.0;334.0;-29.710897;-53.826125;126;5;41;5;34;3.97;26.98;46.0;25.4;13.5;Dupla;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;170.0
+154;MG;UBERABA;50;157.0;186.0;-19.77307;-47.936721;153;6;31;6;33;3.92;21.57;35.3;30.7;25.5;Dupla;Colisão traseira;Ausência de reação do condutor;168.5
+93;RJ;SEROPEDICA;465;0.0;21.0;-22.726255;-43.711453;155;5;31;4;34;2.58;21.94;51.0;27.1;61.9;Simples;Colisão transversal;Ausência de reação do condutor;164.5
+107;PI;FLORIANO;343;588.0;620.0;-6.780397;-43.012221;90;6;44;6;45;6.67;50.0;41.1;40.0;14.4;Simples;Colisão transversal;Ausência de reação do condutor;163.0
+146;GO;ANAPOLIS;153;429.0;442.3;-16.289033;-48.935606;146;2;39;2;39;1.37;26.71;38.4;39.0;24.0;Dupla;Colisão traseira;Ingestão de álcool pelo condutor;161.0
+54;BA;VITORIA DA CONQUISTA;116;0.0;838.3;-14.886741;-40.859362;149;7;24;7;30;4.7;20.13;44.3;36.9;31.5;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;157.5
+170;RS;CAXIAS DO SUL;116;140.0;156.9;-29.158544;-51.150985;159;2;31;2;29;1.26;18.24;39.0;28.9;17.0;Dupla;Colisão transversal;Reação tardia ou ineficiente do condutor;151.5
+45;RJ;CAMPOS DOS GOYTACAZES;101;2.0;72.0;-21.748316;-41.339903;133;4;31;4;29;3.01;21.8;33.1;27.1;33.1;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;148.5
+76;SC;TUBARAO;101;323.5;349.5;-28.465525;-49.002226;161;2;29;2;28;1.24;17.39;31.1;26.1;29.8;Múltipla;Colisão transversal;Desrespeitar a preferência no cruzamento;148.5
+38;SE;NOSSA SENHORA DO SOCORRO;235;0.0;89.5;-10.899248;-37.123595;143;2;30;2;30;1.4;20.98;39.2;26.6;46.9;Dupla;Colisão traseira;Condutor deixou de manter distância do veículo da frente;141.5
+31;MG;TEOFILO OTONI;116;183.0;281.1;-17.859267;-41.516064;90;3;40;3;37;3.33;41.11;32.2;26.7;17.8;Simples;Colisão lateral mesmo sentido;Reação tardia ou ineficiente do condutor;140.0
+108;PA;MARABA;230;109.0;130.0;-5.358954;-49.104367;97;7;28;7;30;7.22;30.93;36.1;40.2;9.3;Dupla;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;139.5
+67;SP;SAO JOSE DO RIO PRETO;153;56.0;67.3;-20.80957;-49.357895;134;6;21;5;23;3.73;17.16;26.1;30.6;14.2;Dupla;Colisão traseira;Ausência de reação do condutor;139.0
+181;MG;MURIAE;116;653.0;733.8;-21.125951;-42.377244;112;1;39;1;30;0.89;26.79;33.9;16.1;24.1;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;139.0
+147;MG;NOVA LIMA;40;510.0;581.9;-20.043396;-43.97156;115;3;32;3;33;2.61;28.7;31.3;22.6;54.8;Dupla;Colisão lateral mesmo sentido;Ausência de reação do condutor;136.5
+74;PR;PONTA GROSSA;376;174.0;491.2;-25.087905;-50.199585;92;9;22;8;28;8.7;30.43;46.7;27.2;27.2;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;135.0
+53;MG;CARATINGA;116;506.9;535.5;-19.775869;-42.134175;112;3;32;3;29;2.68;25.89;33.0;30.4;19.6;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;135.0
+214;MT;BARRA DO GARCAS;70;0.0;475.0;-15.886426;-52.275254;134;1;29;1;30;0.75;22.39;38.1;30.6;16.4;Simples;Colisão transversal;Reação tardia ou ineficiente do condutor;130.0
+65;MT;SINOP;163;819.0;847.0;-11.873694;-55.498475;125;3;26;3;26;2.4;20.8;42.4;29.6;13.6;Simples;Queda de ocupante de veículo;Reação tardia ou ineficiente do condutor;129.5
+122;SP;APARECIDA;116;55.0;92.0;-22.856874;-45.238217;88;7;25;7;24;7.95;27.27;36.4;35.2;38.6;Dupla;Colisão traseira;Ausência de reação do condutor;129.0
+59;MT;RONDONOPOLIS;364;119.0;210.0;-16.46231;-54.663131;104;5;26;5;28;4.81;26.92;45.2;33.7;14.4;Dupla;Colisão traseira;Ausência de reação do condutor;129.0
+57;MS;CAMPO GRANDE;163;479.5;488.6;-20.447178;-54.546334;91;5;28;5;26;5.49;28.57;45.1;29.7;28.6;Simples;Colisão transversal;Ausência de reação do condutor;126.5
+91;PB;CAMPINA GRANDE;230;130.3;158.9;-7.273825;-35.904606;97;5;26;3;26;3.09;26.8;36.1;28.9;26.8;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;125.5
+123;MA;IMPERATRIZ;10;248.0;259.3;-5.517143;-47.468486;86;4;31;4;30;4.65;34.88;25.6;33.7;15.1;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;125.0
+86;CE;FORTALEZA;222;0.0;5.0;-3.740155;-38.594478;96;3;31;3;28;3.12;29.17;43.8;21.9;12.5;Múltipla;Colisão traseira;Condutor deixou de manter distância do veículo da frente;125.0
+27;RN;MOSSORO;304;1.0;43.8;-5.193274;-37.367212;79;6;27;6;29;7.59;36.71;34.2;27.8;20.3;Dupla;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;123.5
+105;RO;JI-PARANA;364;338.0;352.0;-10.879956;-61.947057;132;1;26;1;27;0.76;20.45;34.8;22.0;11.4;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;123.0
+82;PE;SERRA TALHADA;232;232.0;447.8;-7.983342;-38.289491;63;6;30;6;30;9.52;47.62;50.8;34.9;20.6;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;121.5
+40;TO;ARAGUAINA;153;136.0;149.0;-7.189472;-48.227904;101;7;17;6;21;5.94;20.79;33.7;26.7;10.9;Dupla;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;119.5
+94;SC;RIO DO SUL;470;126.0;233.0;-27.193248;-49.619761;108;2;27;2;28;1.85;25.93;38.9;25.9;21.3;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;118.0
+60;ES;SAO MATEUS;101;62.0;73.0;-18.723163;-39.866751;86;5;24;5;25;5.81;29.07;38.4;34.9;36.0;Simples;Colisão traseira;Acessar a via sem observar a presença dos outros veículos;116.0
+185;ES;SERRA;101;2.0;280.5;-20.048084;-40.386436;72;7;22;7;26;9.72;36.11;29.2;33.3;56.9;Dupla;Colisão lateral mesmo sentido;Manobra de mudança de faixa;115.0
+33;RO;JARU;364;421.3;438.6;-10.438851;-62.473303;101;2;27;2;28;1.98;27.72;32.7;31.7;27.7;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;114.5
+9;RO;VILHENA;364;9.0;21.5;-12.735284;-60.130887;137;0;22;0;20;0.0;14.6;29.2;27.7;12.4;Dupla;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;112.5
+101;SC;GUARAMIRIM;280;5.5;75.0;-26.473271;-48.994451;128;2;19;2;21;1.56;16.41;41.4;28.9;39.1;Dupla;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;112.0
+155;MG;SABARA;381;401.0;432.7;-19.787705;-43.692541;52;4;31;4;24;7.69;46.15;38.5;34.6;86.5;Simples;Saída de leito carroçável;Velocidade Incompatível;108.0
+200;PI;PARNAIBA;343;6.5;33.0;-2.915939;-41.744758;86;0;32;0;30;0.0;34.88;36.0;25.6;1.2;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;107.0
+242;PI;ALTOS;343;302.0;310.3;-5.037135;-42.457086;48;4;30;4;29;8.33;60.42;43.8;35.4;10.4;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;104.0
+87;MG;ITAPEVA;381;832.8;934.8;-22.774183;-46.214309;101;5;14;4;16;3.96;15.84;33.7;33.7;92.1;Dupla;Saída de leito carroçável;Velocidade Incompatível;103.5
+98;SC;BARRA VELHA;101;84.4;93.5;-26.656686;-48.692099;80;5;19;4;19;5.0;23.75;46.2;32.5;33.8;Dupla;Colisão lateral mesmo sentido;Reação tardia ou ineficiente do condutor;103.0
+13;TO;PALMAS;10;436.0;469.7;-10.286157;-48.301452;67;4;24;4;24;5.97;35.82;40.3;34.3;31.3;Múltipla;Colisão traseira;Ausência de reação do condutor;101.5
+22;RJ;ITAGUAI;101;383.0;410.0;-22.860245;-43.758041;87;5;16;5;14;5.75;16.09;49.4;28.7;44.8;Dupla;Colisão traseira;Ausência de reação do condutor;100.5
+255;PE;GARANHUNS;423;57.0;120.0;-8.874349;-36.48405;63;4;24;4;23;6.35;36.51;52.4;28.6;34.9;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;99.5
+51;SC;RIO NEGRINHO;280;17.0;155.0;-26.248377;-49.522216;93;1;24;1;21;1.08;22.58;33.3;20.4;26.9;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;99.5
+140;BA;FEIRA DE SANTANA;324;326.0;539.0;-12.355101;-38.832521;82;6;14;6;13;7.32;15.85;37.8;30.5;73.2;Dupla;Colisão traseira;Ausência de reação do condutor;99.0
+124;MG;SABARA;381;430.0;443.0;-19.802709;-43.761327;31;9;19;7;14;22.58;45.16;48.4;32.3;100.0;Simples;Colisão transversal;Velocidade Incompatível;98.5
+84;MG;JOAO MONLEVADE;381;333.0;377.0;-19.846054;-43.201263;60;7;16;5;18;8.33;30.0;43.3;36.7;56.7;Simples;Colisão transversal;Velocidade Incompatível;97.0
+17;RJ;PIRAI;116;223.6;264.0;-22.6689;-43.835052;80;5;16;4;17;5.0;21.25;37.5;31.2;90.0;Dupla;Tombamento;Ausência de reação do condutor;97.0
+194;RN;MOSSORO;110;44.0;52.3;-5.214421;-37.32534;97;2;19;2;21;2.06;21.65;40.2;23.7;7.2;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;96.5
+159;PI;PICOS;316;308.0;317.0;-7.078923;-41.452582;64;2;27;2;25;3.12;39.06;29.7;31.2;9.4;Simples;Colisão transversal;Acessar a via sem observar a presença dos outros veículos;96.0
+152;PR;MORRETES;277;25.0;54.0;-25.566136;-48.825576;90;7;7;7;12;7.78;13.33;36.7;34.4;88.9;Dupla;Colisão traseira;Reação tardia ou ineficiente do condutor;94.0

@@ -1,0 +1,61 @@
+{
+  "simulacao": {
+    "uf": "AL",
+    "br": 316,
+    "km": 260.0,
+    "tipo_pista": "Simples",
+    "zona_rural": 1,
+    "hora": 2,
+    "dia_semana_num": 6,
+    "fase_dia": "Plena Noite",
+    "condicao_clima_tratada": "Céu Claro",
+    "tracado_curva": 1,
+    "tracado_declive": 0,
+    "municipio": "SATUBA",
+    "prob_gf": 0.451,
+    "prob_fatal": 0.2821,
+    "nivel_alerta": "ALTO",
+    "drivers_shap": [
+      {
+        "fator": "latitude",
+        "contribuicao_shap": 0.2697,
+        "efeito": "Aumenta Risco"
+      },
+      {
+        "fator": "hora_cos",
+        "contribuicao_shap": 0.133,
+        "efeito": "Aumenta Risco"
+      },
+      {
+        "fator": "pista_simples",
+        "contribuicao_shap": 0.1275,
+        "efeito": "Aumenta Risco"
+      },
+      {
+        "fator": "br_str_BR-316",
+        "contribuicao_shap": 0.1121,
+        "efeito": "Aumenta Risco"
+      },
+      {
+        "fator": "tracado_reta",
+        "contribuicao_shap": -0.0965,
+        "efeito": "Reduz Risco"
+      },
+      {
+        "fator": "longitude",
+        "contribuicao_shap": -0.0603,
+        "efeito": "Reduz Risco"
+      },
+      {
+        "fator": "hora_sin",
+        "contribuicao_shap": -0.0547,
+        "efeito": "Reduz Risco"
+      }
+    ]
+  },
+  "resposta_llm": {
+    "backend": "llama.cpp offline (llama-3.2-3b-instruct-q4_k_m.gguf)",
+    "prompt": "Você é um assessor de operações rodoviárias da PRF no Brasil. Com base exclusivamente nos dados reais abaixo, redija um BRIEFING OPERACIONAL TÁTICO completo em 4 tópicos curtos (1 frase objetiva por tópico, máximo 110 palavras ao todo): 1) Diagnóstico do risco; 2) Patrulhamento/resgate imediato; 3) Medida preventiva viária; 4) Meta quantitativa de monitoramento em 90 dias.\n\nTrecho: AL BR-316 km 260.0 (SATUBA)\nContexto: Pista Simples, Zona Rural, Plena Noite, Clima Céu Claro\nRisco Grave/Fatal predito (Cenário A): 45.1% (Alerta ALTO)\nRisco Fatal estimado: 28.2%\nPrincipais fatores SHAP: latitude (+0.270); hora_cos (+0.133); pista_simples (+0.128); br_str_BR-316 (+0.112); tracado_reta (-0.097)",
+    "briefing": "**BRIEFING OPERACIONAL TÁTICO**\n\n**1. Diagnóstico do Risco:** Atravessagem noturna na BR-316 km 260,0 com pista simples e clima claro apresenta risco grave/fatal de 45,1% (Alerta ALTO), indicando uma situação crítica que requer atenção imediata.\n\n**2. Patrulhamento/Resgate Imediato:** Despacho imediato de patrulha para a localização do veículo em perigo e resgate dos passageiros, priorizando a segurança humana acima de tudo.\n\n**3. Medida Preventiva Viária:** Implementação de medidas preventivas viárias, como aumento da iluminação ao longo da rodovia, melhoria da visibilidade para os motoristas e redução da velocidade máxima permitida na pista simples.\n\n**4. Meta Quantitativa de Monitoramento em 90 Dias:** Redução do risco grave/fatal estimado a 20% ou menos nos próximos 90 dias, monitorando atentamente as condições climáticas, infraestrutura rodoviária e comportamentos dos motoristas para garantir uma redução significativa da incidência de acidentes. [end of text]"
+  }
+}

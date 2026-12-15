@@ -1,0 +1,854 @@
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{palatino}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Nomes em Portugues sem babel
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabela}
+
+% Paleta institucional UFAL (fundo claro alto contraste para projetor)
+\definecolor{UfalBlue}{HTML}{183680}
+\definecolor{HeroDark}{HTML}{0F172A}
+\definecolor{BlueBrand}{HTML}{1D4ED8}
+\definecolor{BlueBg}{HTML}{EFF6FF}
+\definecolor{SkyAccent}{HTML}{38BDF8}
+\definecolor{HeroLight}{HTML}{DBEAFE}
+\definecolor{RedBrand}{HTML}{B91C1C}
+\definecolor{RedBg}{HTML}{FEF2F2}
+\definecolor{GreenBrand}{HTML}{047857}
+\definecolor{GreenBg}{HTML}{ECFDF5}
+\definecolor{AmberBrand}{HTML}{B45309}
+\definecolor{AmberBg}{HTML}{FFFBEB}
+\definecolor{SlateBg}{HTML}{F8FAFC}
+\definecolor{SlateLine}{HTML}{CBD5E1}
+\definecolor{TextDark}{HTML}{1E293B}
+\definecolor{MutedText}{HTML}{475569}
+
+\hypersetup{
+  pdftitle={Seguranca Viaria em Rodovias Federais (PRF 2025) - UFAL IC},
+  pdfauthor={Robert Rodrigo Oliveira Costa},
+  colorlinks=true,
+  linkcolor=UfalBlue,
+  urlcolor=BlueBrand
+}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.48cm, text margin right=0.48cm}
+
+\setbeamercolor{normal text}{fg=TextDark,bg=white}
+\setbeamercolor{structure}{fg=UfalBlue}
+\setbeamercolor{headline}{fg=white,bg=HeroDark}
+\setbeamercolor{section in head/foot}{fg=HeroLight,bg=HeroDark}
+\setbeamercolor{frametitle}{fg=white,bg=UfalBlue}
+\setbeamercolor{framesubtitle}{fg=HeroLight,bg=UfalBlue}
+\setbeamercolor{footline}{fg=white,bg=HeroDark}
+\setbeamercolor{itemize item}{fg=UfalBlue}
+\setbeamercolor{itemize subitem}{fg=BlueBrand}
+\setbeamercolor{enumerate item}{fg=UfalBlue}
+\setbeamertemplate{itemize item}{$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{$\bullet$}
+
+\setlength{\leftmargini}{1.0em}
+\setlength{\leftmarginii}{0.9em}
+
+\colorlet{BlockAccent}{SkyAccent}
+\setbeamercolor{partbar}{fg=BlockAccent,bg=BlockAccent}
+\newcommand{\setblockaccent}[1]{\colorlet{BlockAccent}{#1}\setbeamercolor{partbar}{fg=#1,bg=#1}}
+
+% Barra superior enxuta
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.95ex,dp=0.75ex,leftskip=0.48cm,rightskip=0.48cm]{headline}%
+    \scriptsize
+    \textbf{UFAL --- IC $\bullet$ Ciência de Dados (2026.1)} \;\textcolor{SkyAccent}{|}\; Segurança Viária PRF 2025%
+    \hfill%
+    \textcolor{HeroLight}{\textbf{\secname}}%
+  \end{beamercolorbox}%
+}
+
+% Barra de titulo dos slides
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.48cm,rightskip=0.48cm,sep=0pt]{frametitle}%
+    \vskip1.5pt%
+    {\normalsize\textbf{\insertframetitle}}\par%
+    \ifx\insertframesubtitle\@empty\else%
+      \vskip0.4pt%
+      {\scriptsize\textcolor{HeroLight}{\insertframesubtitle}}\par%
+    \fi%
+    \vskip1.5pt%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.4pt,dp=0pt]{partbar}\end{beamercolorbox}%
+}
+
+% Rodape
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.95ex,dp=0.75ex,leftskip=0.48cm,rightskip=0.48cm]{footline}%
+    \scriptsize
+    \textcolor{HeroLight}{\textbf{Autor:}} Robert Rodrigo Oliveira Costa%
+    \hfill%
+    \textcolor{SkyAccent}{Slide \insertframenumber\,/\,\inserttotalframenumber}%
+  \end{beamercolorbox}%
+}
+
+% Lista compacta sem folgas excessivas
+\newenvironment{citemize}{%
+  \begin{itemize}%
+  \setlength{\itemsep}{1.5pt}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\topsep}{1.5pt}%
+  \setlength{\partopsep}{0pt}%
+}{%
+  \end{itemize}%
+}
+
+\newenvironment{cenumerate}{%
+  \begin{enumerate}%
+  \setlength{\itemsep}{1.5pt}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\topsep}{1.5pt}%
+  \setlength{\partopsep}{0pt}%
+}{%
+  \end{enumerate}%
+}
+
+% Caixas estruturadas reutilizaveis
+\newcommand{\CardBox}[4]{%
+  \noindent\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{3.0pt}%
+  \fcolorbox{#1}{#2}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \raggedright%
+      {\footnotesize\textbf{\textcolor{#1}{#3}}}\par\vspace{0.09em}\scriptsize #4%
+    }%
+  }\par\vspace{0.08em}%
+}
+
+\newcommand{\KpiCard}[4]{%
+  \noindent\setlength{\fboxrule}{0.85pt}\setlength{\fboxsep}{4pt}%
+  \fcolorbox{#1}{#2}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \centering%
+      {\large\textbf{\textcolor{#1}{#3}}}\par\vspace{0.08em}%
+      {\scriptsize\textcolor{TextDark}{#4}}%
+    }%
+  }%
+}
+
+\newcommand{\Badge}[3]{%
+  \setlength{\fboxrule}{0.6pt}\setlength{\fboxsep}{2.2pt}%
+  \fcolorbox{#1}{#2}{\scriptsize\textbf{\textcolor{#1}{#3}}}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1 — CAPA INSTITUCIONAL
+% ==============================================================================
+\section{Capa}
+{
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \vspace*{0.05cm}
+  \noindent\setlength{\fboxrule}{1.0pt}\setlength{\fboxsep}{6.5pt}%
+  \fcolorbox{UfalBlue}{SlateBg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \begin{minipage}[c]{0.14\linewidth}
+        \centering
+        \includegraphics[height=2.65cm]{../assets/ufal_brasao_clean.png}
+      \end{minipage}%
+      \hfill%
+      \begin{minipage}[c]{0.83\linewidth}
+        \raggedright
+        {\footnotesize\textbf{\textcolor{UfalBlue}{UNIVERSIDADE FEDERAL DE ALAGOAS (UFAL) $\bullet$ INSTITUTO DE COMPUTAÇÃO (IC)}}}\\[0.12em]
+        {\scriptsize\textcolor{MutedText}{Disciplina: Ciência de Dados \quad|\quad Semestre: 2026.1}}\\[0.4em]
+        {\large\textbf{\textcolor{HeroDark}{Segurança Viária em Rodovias Federais (PRF 2025):}}}\\[0.1em]
+        {\normalsize\textbf{\textcolor{UfalBlue}{Predição de Letalidade, Explicabilidade TreeSHAP e Blackspots DBSCAN em Alagoas}}}\\[0.5em]
+        \Badge{UfalBlue}{BlueBg}{PITCH EXECUTIVO: 5 min (Slides 2--6)}\hspace{0.3cm}%
+        \Badge{GreenBrand}{GreenBg}{APRESENTAÇÃO TÉCNICA: 15 min (Slides 7--19)}
+      \end{minipage}%
+    }%
+  }
+
+  \vspace{0.18cm}
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.485\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{Autoria e Escopo}{%
+        \textbf{Autor:} Robert Rodrigo Oliveira Costa\\
+        \textbf{Base oficial:} Boletim PRF \texttt{datatran2025.csv} (72.529 sinistros)\\
+        \textbf{Foco:} Tomada de decisão tática para PRF, DNIT e concessionárias
+      }
+    \end{column}
+    \begin{column}{0.495\linewidth}
+      \CardBox{GreenBrand}{GreenBg}{Solução Entregue (Ponta a Ponta)}{%
+        \textbf{Estatística + ML:} Inferência Holm-Bonferroni + XGBoost (Cenários A e B)\\
+        \textbf{Espacial + XAI:} DBSCAN Haversine (29 blackspots AL) + TreeSHAP\\
+        \textbf{Extra (+1 a +2 pts):} Dashboard HTML5, Folium, Simulador e Briefing LLM
+      }
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \centering
+  {\scriptsize\textcolor{MutedText}{Maceió -- AL -- Brasil $\bullet$ Projeto Final de Ciência de Dados $\bullet$ 2026.1}}
+\end{frame}
+}
+
+% ==============================================================================
+% BLOCO 1 — PITCH EXECUTIVO (5 MINUTOS — SLIDES 2 A 6)
+% ==============================================================================
+\section{Pitch Executivo (5 min)}
+\setblockaccent{RedBrand}
+
+% SLIDE 2 — O PROBLEMA & URGENCIA
+\begin{frame}{O Problema \& Urgência: Alagoas tem quase 2$\times$ a Letalidade Nacional}
+  \framesubtitle{Bloco 1: Pitch Executivo (5 min) $\bullet$ Diagnóstico de Impacto Social e Operacional}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.24\linewidth}
+      \KpiCard{UfalBlue}{BlueBg}{72.529}{Ocorrências PRF no Brasil em 2025}
+    \end{column}
+    \begin{column}{0.24\linewidth}
+      \KpiCard{RedBrand}{RedBg}{6.043}{Mortos no Brasil (\textbf{7,18\%} fatais)}
+    \end{column}
+    \begin{column}{0.24\linewidth}
+      \KpiCard{RedBrand}{RedBg}{13,67\%}{Letalidade em \textbf{Alagoas} (96 óbitos / 629)}
+    \end{column}
+    \begin{column}{0.24\linewidth}
+      \KpiCard{AmberBrand}{AmberBg}{40,54\%}{Graves ou Fatais em AL (vs.\ 28,25\% BR)}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.16cm}
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.54\linewidth}
+      \CardBox{RedBrand}{RedBg}{Por que agir agora em Alagoas?}{%
+        \begin{citemize}
+          \item \textbf{Risco estadual dobrado:} Alagoas registra \textbf{13,67\%} de sinistros fatais frente a \textbf{7,18\%} no Brasil ($\text{OR} = 2{,}06$; $p_{\text{Holm}} = 9{,}78\times 10^{-10}$).
+          \item \textbf{Concentração em 3 eixos:} BR-101 (254 ocorr., 31 óbitos), BR-316 (177 ocorr., 27 óbitos) e BR-104 (130 ocorr., 16 óbitos).
+          \item \textbf{Custo humano e hospitalar:} 20.018 feridos graves no país (231 em AL) pressionam leitos de trauma e equipes SAMU/PRF.
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.44\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{A Dor do Gestor Viário}{%
+        \begin{citemize}
+          \item Viaturas, radares e ambulâncias têm orçamento e efetivo limitados.
+          \item Escalas fixas em horário comercial ignoram as janelas de pico letal.
+          \item \textbf{Pergunta central:} \emph{Onde, quando e como} alocar patrulha, engenharia e resgate para salvar mais vidas?
+        \end{citemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 3 — OPORTUNIDADE & EVIDENCIAS
+\setblockaccent{AmberBrand}
+\begin{frame}{Oportunidade \& Evidências: O Risco Não é Aleatório}
+  \framesubtitle{Bloco 1: Pitch Executivo (5 min) $\bullet$ Três Alavancas Estruturais Validadas com $p_{\text{Holm}} < 0{,}001$}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.32\linewidth}
+      \CardBox{RedBrand}{RedBg}{1. Pista Simples (Via)}{%
+        \centering
+        {\large\textbf{\textcolor{RedBrand}{OR = 2,21}}}\\[0.06em]
+        {\scriptsize [2,08; 2,34] $\bullet$ $p_{\text{Holm}}=1{,}94\times 10^{-156}$}\\[0.12em]
+        \raggedright
+        \begin{citemize}
+          \item Letalidade de \textbf{9,86\%} em pista simples vs.\ \textbf{4,73\%} em dupla/múltipla.
+          \item Em AL, \textbf{61,84\%} dos sinistros são em pista simples (vs.\ 47,77\% BR).
+          \item Curvas/declives elevam risco para \textbf{8,79\%} ($\text{OR}=1{,}40$).
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \CardBox{AmberBrand}{AmberBg}{2. Noite \& Madrugada}{%
+        \centering
+        {\large\textbf{\textcolor{AmberBrand}{OR = 2,10}}}\\[0.06em]
+        {\scriptsize [1,98; 2,22] $\bullet$ $p_{\text{Holm}}=1{,}55\times 10^{-147}$}\\[0.12em]
+        \raggedright
+        \begin{citemize}
+          \item Plena Noite + Amanhecer: \textbf{10,30\%} fatais vs.\ \textbf{5,20\%} dia/anoitecer.
+          \item Madrugada (00h--05h) tem menor volume, mas o \textbf{pico de letalidade}.
+          \item Fins de semana sobem letalidade para \textbf{8,56\%} vs.\ 6,54\% ($\text{OR}=1{,}34$).
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{3. Rural, Frontal \& Pedestre}{%
+        \centering
+        {\large\textbf{\textcolor{UfalBlue}{OR = 8,87}}}\\[0.06em]
+        {\scriptsize [8,35; 9,43] $\bullet$ $p_{\text{Holm}} \approx 0$}\\[0.12em]
+        \raggedright
+        \begin{citemize}
+          \item Colisão frontal + atropelamento: \textbf{29,48\%} fatais vs.\ \textbf{4,50\%} demais tipos.
+          \item Zona rural: \textbf{9,11\%} vs.\ \textbf{4,62\%} urbana ($\text{OR}=2{,}07$); neblina \textbf{10,85\%}.
+          \item Clima \emph{'Ignorado'}: \textbf{9,90\%} fatais ($\text{OR}=1{,}43$) — omissão não aleatória.
+        \end{citemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.08cm}
+  \CardBox{GreenBrand}{GreenBg}{Conclusão Executiva da Oportunidade}{%
+    A combinação \textbf{pista simples + madrugada/noite + zona rural} explica a disparidade de Alagoas e viabiliza intervenções cirúrgicas na prevenção (Cenário A) e na triagem imediata pós-chamado (Cenário B).
+  }
+\end{frame}
+
+% SLIDE 4 — SOLUCAO INTEGRADA
+\setblockaccent{UfalBlue}
+\begin{frame}{Solução Integrada: Do Boletim PRF à Decisão em Tempo Real}
+  \framesubtitle{Bloco 1: Pitch Executivo (5 min) $\bullet$ Arquitetura Analítica e Produto Operacional}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.485\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{1. Motor Preditivo Dual (XGBoost Cenários A e B)}{%
+        \begin{citemize}
+          \item \textbf{Cenário A (Pré-Sinistro, 143 cols):} risco grave/fatal com via, local, clima e hora (ROC Q4 \textbf{0,6224}; fatal \textbf{0,7259}).
+          \item \textbf{Cenário B (Pós-Chamado, 206 cols):} soma veículos, tipo e causa para despacho (ROC Q4 \textbf{0,7088}; fatal \textbf{0,8362}).
+        \end{citemize}
+      }
+      \CardBox{GreenBrand}{GreenBg}{2. Explicabilidade TreeSHAP (Confiança do Gestor)}{%
+        \begin{citemize}
+          \item Traduz cada alerta em contribuições aditivas reais (\emph{log-odds}), eliminando a ``caixa-preta'' para PRF e SAMU.
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.495\linewidth}
+      \CardBox{RedBrand}{RedBg}{3. Mapeamento Espacial DBSCAN Haversine}{%
+        \begin{citemize}
+          \item Detecta \textbf{330 blackspots} no Brasil (Silh.\ 0,5304) e \textbf{29 blackspots em Alagoas} (Silh.\ \textbf{0,6554}).
+          \item Os 29 trechos alagoanos capturam \textbf{51,04\% dos óbitos} do estado (49/96) e \textbf{64,39\%} dos sinistros.
+        \end{citemize}
+      }
+      \CardBox{AmberBrand}{AmberBg}{4. Produto Extra: Dashboard HTML5 + Simulador + LLM}{%
+        \begin{citemize}
+          \item \textbf{Mapa Folium + \texttt{/api/simular}:} risco calibrado por trecho/horário e fatores SHAP ao vivo.
+          \item \textbf{Briefing LLM \texttt{/api/resumo\_llm}:} plano tático em 4 tópicos via \texttt{llama.cpp} offline.
+        \end{citemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 5 — DECISOES RECOMENDADAS (4 INSIGHTS ACIONAVEIS)
+\setblockaccent{GreenBrand}
+\begin{frame}{Decisões Recomendadas: 4 Insights Acionáveis para PRF, DNIT e SAMU}
+  \framesubtitle{Bloco 1: Pitch Executivo (5 min) $\bullet$ Padrão $\to$ Interpretação $\to$ Ação Prática $\to$ Sustentação}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.485\linewidth}
+      \CardBox{RedBrand}{RedBg}{Insight 01: Engenharia em Pista Simples (Foco AL)}{%
+        \textbf{Ação:} Instalar tachões reflexivos, sonorizadores, radares fixos e fiscalizar ultrapassagens nos \textbf{29 blackspots de AL}, iniciando pelo \#1: \textbf{BR-316 km 255--272 (Satuba)} (48 ocorr., 9 óbitos).\\
+        \textbf{Base:} $\text{OR}=2{,}21$ (pista simples), DBSCAN ($\text{Silh.}=0{,}6554$), SHAP.
+      }
+      \CardBox{UfalBlue}{BlueBg}{Insight 03: Triagem Rural \& Travessias de Pedestres}{%
+        \textbf{Ação:} Acionar UTI móvel/aeromédico via \textbf{XGBoost Cenário B} em chamados rurais de atropelamento ou colisão frontal; iluminar travessias em \textbf{Messias, Junqueiro e Santana do Ipanema}.\\
+        \textbf{Base:} $\text{OR}=8{,}87$ (frontal/pedestre), Cenário B PR-AUC \textbf{0,5285}.
+      }
+    \end{column}
+    \begin{column}{0.495\linewidth}
+      \CardBox{AmberBrand}{AmberBg}{Insight 02: Realocação de Patrulhamento Noturno/FDS}{%
+        \textbf{Ação:} Transferir \textbf{$\ge$25\%} das horas de patrulhamento móvel e posicionamento SAMU/PRF para a janela \textbf{22h--05h} e sexta à noite a domingo, guiados pelo Cenário A + briefing LLM.\\
+        \textbf{Base:} $\text{OR}=2{,}10$ (noite), Heatmap 00h--05h, Recall Q4 \textbf{79,8\%}.
+      }
+      \CardBox{GreenBrand}{GreenBg}{Insight 04: Qualidade do Boletim Eletrônico PRF}{%
+        \textbf{Ação:} Manter clima \emph{'Ignorado'} como categoria explícita (9,90\% fatal, $\text{OR}=1{,}43$); bloquear categorias espúrias (ex.\ \emph{Neve}), exigir classificação com \texttt{mortos > 0} e preencher clima via API geo.\\
+        \textbf{Base:} Auditoria (\texttt{id=652519}, 3.823 somas) e H4a/H4b Holm.
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 6 — IMPACTO ESPERADO & KPIS
+\setblockaccent{GreenBrand}
+\begin{frame}{Impacto Esperado \& Metas (KPIs) Auditáveis}
+  \framesubtitle{Bloco 1: Pitch Executivo (5 min) $\bullet$ Como o Gestor Medirá o Sucesso de Cada Decisão}
+
+  \begin{table}
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{4.9cm} @{}}
+      \toprule
+      \rowcolor{UfalBlue}
+      \textbf{\textcolor{white}{Frente / Insight}} & \textbf{\textcolor{white}{Horizonte}} & \textbf{\textcolor{white}{Indicadores Acompanhados}} & \textbf{\textcolor{white}{Critério Objetivo de Sucesso}} \\
+      \midrule
+      \textbf{01. Blackspots AL} (29 trechos) & \textbf{6 meses} (antes/depois) & Taxa de graves/fatais e frontais por km; velocidade média e autuações. & \textbf{-15\%} graves/fatais e \textbf{-20\%} óbitos nos 29 blackspots (sem migração). \\
+      \rowcolor{SlateBg}
+      \textbf{02. Escala 22h--05h \& FDS} & \textbf{90 dias} (trimestral) & Letalidade 22h--05h/FDS; tempo-resposta; testes de etilômetro. & \textbf{-12\%} proporção de fatais noturnos/FDS; hora-homem extra $\le$ 10\%. \\
+      \textbf{03. Triagem Cenário B \& Rural} & \textbf{6 meses} & Sobrevida em graves/fatais; sensibilidade da triagem; atropelamentos. & \textbf{$\ge$75\%} cobertura prioritária em G/F e \textbf{-18\%} óbitos em travessias. \\
+      \rowcolor{SlateBg}
+      \textbf{04. Boletim Eletrônico PRF} & \textbf{120 dias} & \% clima \emph{'Ignorado'} e erros de soma; concordância com API clima. & \textbf{-50\%} campos \emph{'Ignorado'} em G/F e \textbf{zero} óbitos sem classe. \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \vspace{0.04cm}
+  \CardBox{UfalBlue}{BlueBg}{Valor Prático da Solução (Fechamento do Pitch)}{%
+    Em Alagoas, atuar nos \textbf{29 blackspots} (64,4\% dos sinistros) atinge \textbf{51,04\%} dos óbitos estaduais; na malha rural dispersa, a triagem \textbf{XGBoost + TreeSHAP + LLM} garante resposta rápida onde o DBSCAN não aglomera.
+  }
+\end{frame}
+
+% ==============================================================================
+% BLOCO 2 — APRESENTAÇÃO TÉCNICA (15 MINUTOS — SLIDES 7 A 19)
+% ==============================================================================
+\section{Agenda Técnica}
+\setblockaccent{UfalBlue}
+
+% SLIDE 7 — DIVISORIA / AGENDA TECNICA
+\begin{frame}{Bloco 2: Apresentação Técnica (15 min) — Roteiro Metodológico}
+  \framesubtitle{Transição do Pitch Executivo para o Aprofundamento Científico e Experimental}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.485\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{1. Base de Dados \& Preparação (Slides 8--9)}{%
+        \begin{citemize}
+          \item Auditoria do \texttt{datatran2025.csv} ($72.529\times 30 \to 72.529\times 71$).
+          \item Tratamento de anomalias (\texttt{id=652519}, \emph{Neve}, \texttt{br=0}, \emph{Ignorado}).
+          \item Engenharia de atributos e protocolo \textbf{anti-leakage} (Cenários A e B).
+        \end{citemize}
+      }
+      \CardBox{AmberBrand}{AmberBg}{2. EDA \& Inferência Estatística (Slides 10--12)}{%
+        \begin{citemize}
+          \item Contraste Brasil vs.\ Alagoas (Fig.\ 1).
+          \item Testes $\chi^2$, Odds Ratio (IC 95\%), Mann-Whitney e Holm-Bonferroni para H1--H4 + AL (Fig.\ 2).
+          \item Padrão temporal Dia $\times$ Hora (Fig.\ 3).
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.495\linewidth}
+      \CardBox{GreenBrand}{GreenBg}{3. Modelagem, Validação \& XAI (Slides 13--15)}{%
+        \begin{citemize}
+          \item 6 modelos com \textbf{5-Fold CV (Q1--Q3)} + \textbf{Teste Temporal cego (Q4)}.
+          \item Por que PR-AUC é crítica e comparação em Q4 (Fig.\ 4).
+          \item Explicabilidade global e local via \textbf{TreeSHAP} + caso AL (Figs.\ 5--6).
+        \end{citemize}
+      }
+      \CardBox{RedBrand}{RedBg}{4. DBSCAN, Extras \& Limitações (Slides 16--19)}{%
+        \begin{citemize}
+          \item DBSCAN Haversine BR (330) vs.\ AL (29 clusters, Fig.\ 7).
+          \item Recursos extras (+1 a +2 pts): Dashboard, Folium, API e LLM.
+          \item Limitações críticas (\emph{chaining}, VDM) e decisão final.
+        \end{citemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 8 — BASE PRF 2025 & AUDITORIA
+\section{Base e Auditoria}
+\setblockaccent{UfalBlue}
+\begin{frame}{Base PRF 2025: Expansão ($72.529\times 30 \to 72.529\times 71$) \& Auditoria}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ Diagnóstico de Qualidade e Saneamento Determinístico}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.53\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{Achados de Auditoria em \texttt{datatran2025.csv} (\texttt{latin1}, \texttt{;})}{%
+        \begin{citemize}
+          \item \textbf{Integridade:} 0 IDs duplicados; 0 coords fora da bbox BR/AL; vírgula decimal convertida sem NaNs em \texttt{km}, \texttt{latitude}, \texttt{longitude}.
+          \item \textbf{Alvo ausente (\texttt{id=652519}):} Penaforte/CE (BR-116 km 546,2) com \texttt{mortos=1, feridos=1} e classe nula $\to$ imputado para \emph{Com Vítimas Fatais}.
+          \item \textbf{Categoria espúria \emph{'Neve'}:} 1 registro em Frutal/MG $\to$ reclassificado para \texttt{Outros/Raro}.
+          \item \textbf{\texttt{br=0} (167 casos):} 100\% com \texttt{km=0} e \texttt{sentido\_via='Não Informado'} $\to$ flag \texttt{rodovia\_nao\_identificada}.
+          \item \textbf{Clima \emph{'Ignorado'} (1.000 casos):} mantido + flag \texttt{clima\_ignorado}.
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.445\linewidth}
+      \CardBox{AmberBrand}{AmberBg}{Consistência \& Decomposição de Atributos}{%
+        \begin{citemize}
+          \item \textbf{Contagem de vítimas:} \texttt{feridos = leves + graves} com 0 divergências; porém \textbf{3.823 divergências} entre \texttt{pessoas} e soma dos desfechos.
+          \item \textbf{Nulos administrativos:} \texttt{regional} (2), \texttt{delegacia} (22), \texttt{uop} (38) $\to$ preenchidos + flag \texttt{uop\_ausente} (0 nulos finais).
+          \item \textbf{\texttt{tracado\_via} (605 combinações):} decomposto via regex em \textbf{12 flags binárias} (\texttt{tracado\_reta}, \texttt{curva}, \texttt{declive}, \texttt{aclive}, \texttt{ponte}, etc.) + \texttt{n\_elementos\_tracado}.
+        \end{citemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 9 — ENGENHARIA DE ATRIBUTOS & ANTI-LEAKAGE
+\begin{frame}{Engenharia de Atributos \& Protocolo Anti-Leakage}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ Separação Operacional entre Pré-Sinistro e Pós-Chamado}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.485\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{Atributos Derivados sem Vazamento}{%
+        \begin{citemize}
+          \item \textbf{Ciclicidade horária:} \texttt{hora\_sin} $= \sin(2\pi h/24)$ e \texttt{hora\_cos} $= \cos(2\pi h/24)$ preservam continuidade entre 23h e 00h.
+          \item \textbf{Janelas operacionais:} \texttt{fim\_de\_semana}, \texttt{periodo\_estendido\_fds} (sexta $\ge$18h + sáb/dom), \texttt{madrugada\_ou\_noite}.
+          \item \textbf{Espaciais/Viários:} \texttt{regiao}, \texttt{zona\_rural} (\texttt{uso\_solo='Não'}), \texttt{pista\_simples}, \texttt{possui\_curva\_ou\_inclinacao}.
+          \item \textbf{Alvos binários:} \texttt{alvo\_grave\_fatal} (28,25\%) e \texttt{alvo\_fatal} (7,18\%).
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.495\linewidth}
+      \CardBox{RedBrand}{RedBg}{Barreira Estrita Anti-Leakage (Colunas Proibidas)}{%
+        Removidas da matriz $X$: \texttt{classificacao\_acidente}, \texttt{mortos}, \texttt{feridos}, \texttt{feridos\_graves}, \texttt{feridos\_leves}, \texttt{ilesos}, \texttt{ignorados}, \texttt{pessoas}, \texttt{severidade\_ord}, \texttt{total\_vitimas\_graves\_fatais}.
+      }
+      \CardBox{GreenBrand}{GreenBg}{Dois Cenários Operacionais Realistas}{%
+        \begin{citemize}
+          \item \textbf{Cenário A (Pré-Sinistro --- 143 cols OHE):} apenas hora, local, rodovia, clima e geometria. Uso: escala preventiva de viaturas.
+          \item \textbf{Cenário B (Pós-Chamado --- 206 cols OHE):} soma \texttt{veiculos}, \texttt{tipo\_acidente} e \texttt{causa\_acidente}. Uso: despacho SAMU/aeromédico.
+        \end{citemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 10 — ESTATISTICA DESCRITIVA & BR VS AL
+\section{EDA e Inferência}
+\setblockaccent{AmberBrand}
+\begin{frame}{Estatística Descritiva: Brasil vs.\ Alagoas}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ Contrastes Regionais e Composição de Risco}
+
+  \begin{center}
+    \includegraphics[width=0.95\linewidth,height=4.05cm,keepaspectratio]{../figures/fig01_eda_letalidade_ufs_br_al.png}
+  \end{center}
+  \vspace{-0.15cm}
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.485\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{Métricas Descritivas Brasil ($n=72.529$)}{%
+        \textbf{Média (DP) / Mediana:} \texttt{veiculos} $= 2{,}00\,(1{,}13)\,/\,2{,}0$; \texttt{pessoas} $= 2{,}60\,(2{,}26)\,/\,2{,}0$; \texttt{km} $= 260{,}0\,(227{,}9)\,/\,192{,}5$; \texttt{mortos} $= 0{,}083$; \texttt{feridos\_graves} $= 0{,}276$.
+      }
+    \end{column}
+    \begin{column}{0.495\linewidth}
+      \CardBox{RedBrand}{RedBg}{Por que Alagoas tem 13,67\% vs.\ 7,18\% BR?}{%
+        \textbf{Exposição estrutural AL vs.\ BR:} Pista simples \textbf{61,84\%} vs.\ 47,77\%; Zona rural \textbf{73,61\%} vs.\ 57,00\%; Pedestres \textbf{5,72\%} vs.\ 4,20\%. Letalidade AL em pista simples chega a \textbf{15,42\%}.
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 11 — INFERENCIA ESTATISTICA H1-H4 + AL
+\begin{frame}{Inferência Estatística (H1--H4 + Alagoas) com Correção Holm-Bonferroni}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ Qui-quadrado, Odds Ratio (IC 95\%) e Mann-Whitney}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.555\linewidth}
+      {\fontsize{6.6}{8.0}\selectfont
+      \renewcommand{\arraystretch}{1.12}
+      \setlength{\tabcolsep}{1.8pt}
+      \begin{tabular}{@{} l c c c c @{}}
+        \toprule
+        \rowcolor{UfalBlue}
+        \textbf{\textcolor{white}{Hipótese}} & \textbf{\textcolor{white}{Exp.\ vs.\ Ref.}} & \textbf{\textcolor{white}{OR [IC 95\%]}} & \textbf{\textcolor{white}{V}} & \textbf{\textcolor{white}{$p_{\text{Holm}}$}} \\
+        \midrule
+        \textbf{H1a} Simples & 9,86\% vs 4,73\% & \textbf{2,21} [2,08;2,34] & 0,099 & 1,9e-156 \\
+        \rowcolor{SlateBg}
+        \textbf{H1b} Curva & 8,79\% vs 6,45\% & \textbf{1,40} [1,32;1,48] & 0,042 & 7,1e-29 \\
+        \textbf{H2a} Noite & 10,30\% vs 5,20\% & \textbf{2,10} [1,98;2,22] & 0,096 & 1,5e-147 \\
+        \rowcolor{SlateBg}
+        \textbf{H2b} FDS & 8,56\% vs 6,54\% & \textbf{1,34} [1,26;1,42] & 0,036 & 1,1e-21 \\
+        \textbf{H3a} Rural & 9,11\% vs 4,62\% & \textbf{2,07} [1,94;2,20] & 0,086 & 1,3e-117 \\
+        \rowcolor{SlateBg}
+        \textbf{H3b} Neblina & 10,85\% vs 7,16\% & \textbf{1,58} [1,21;2,07] & 0,012 & 1,6e-03 \\
+        \textbf{H3c} Front/Ped & 29,48\% vs 4,50\% & \textbf{8,87} [8,35;9,43] & 0,300 & $\approx 0$ \\
+        \rowcolor{SlateBg}
+        \textbf{H4a} Ignor. & 9,90\% vs 7,15\% & \textbf{1,43} [1,16;1,76] & 0,012 & 1,6e-03 \\
+        $\mathbf{H}_{\text{AL}}$ AL vs BR & 13,67\% vs 7,13\% & \textbf{2,06} [1,64;2,60] & 0,024 & 9,8e-10 \\
+        \bottomrule
+      \end{tabular}}
+      \vspace{0.1cm}
+      \CardBox{GreenBrand}{GreenBg}{Validação de H4b (Quebra de MCAR)}{%
+        Clima \emph{'Ignorado'} ocorre \textbf{62,80\%} em zona rural vs.\ 57,06\% informado ($\text{OR}=1{,}27$, $p_{\text{Holm}}=8{,}14\times 10^{-4}$). Kruskal-Wallis: \texttt{tipo\_pista} ($H=580{,}2$) e \texttt{regiao} ($H=452{,}3$), $p<10^{-95}$.
+      }
+    \end{column}
+    \begin{column}{0.435\linewidth}
+      \centering
+      \includegraphics[width=\linewidth,height=5.25cm,keepaspectratio]{../figures/fig02_eda_fatores_hipoteses.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 12 — PADRAO TEMPORAL CRITICO — HEATMAP DIA X HORA
+\begin{frame}{Padrão Temporal Crítico: Descompasso entre Volume e Letalidade}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ Heatmap Dia da Semana $\times$ Hora do Dia (00h--23h)}
+
+  \begin{center}
+    \includegraphics[width=0.92\linewidth,height=4.45cm,keepaspectratio]{../figures/fig03_eda_heatmap_dia_hora.png}
+  \end{center}
+  \vspace{-0.12cm}
+  \CardBox{AmberBrand}{AmberBg}{Implicação Operacional Direta (Sustentação do Insight 02)}{%
+    \textbf{Painel (a) Volume:} concentra-se nos picos diurnos de deslocamento (07h--08h e 17h--19h, sobretudo sexta e domingo). \textbf{Painel (b) Letalidade:} inverte-se na \textbf{madrugada (00h--05h)}, atingindo taxas $>$16--18\% por fadiga, velocidade e menor prontidão de socorro.
+  }
+\end{frame}
+
+% SLIDE 13 — ESTRATEGIA DE MODELAGEM & DUPLA VALIDACAO
+\section{Modelagem e SHAP}
+\setblockaccent{GreenBrand}
+\begin{frame}{Estratégia de Modelagem \& Protocolo de Dupla Validação}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ 6 Famílias de Modelos, Desbalanceamento e Por que PR-AUC}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.485\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{6 Modelos Supervisionados Comparados}{%
+        \begin{citemize}
+          \item \textbf{Baseline:} \texttt{DummyClassifier} (classe majoritária).
+          \item \textbf{Lineares / Árvore:} Regressão Logística (\texttt{class\_weight='balanced'}) e Árvore de Decisão (\texttt{max\_depth=8}).
+          \item \textbf{Ensembles:} Random Forest (140 árv.), \textbf{XGBoost} (\texttt{hist}, \texttt{scale\_pos\_weight}, \texttt{eval\_metric='aucpr'}) e \textbf{LightGBM} (\texttt{balanced}).
+          \item \textbf{Pré-processamento fitado apenas no treino:} \texttt{StandardScaler} + \texttt{OneHotEncoder(min\_frequency=80)}.
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.495\linewidth}
+      \CardBox{GreenBrand}{GreenBg}{Dupla Validação (Zero Vazamento Temporal)}{%
+        \begin{cenumerate}
+          \item \textbf{5-Fold Stratified CV em Q1--Q3} ($n=53.280$, Jan--Set 2025): avalia variância e robustez estrutural.
+          \item \textbf{Validação Temporal Prospectiva cega em Q4} ($n=19.249$, Out--Dez 2025): simula produção futura.
+          \item \textbf{Calibração de limiar F1:} otimizado apenas na janela \textbf{Ago--Set}, aplicado fixo em Q4.
+        \end{cenumerate}
+      }
+      \CardBox{RedBrand}{RedBg}{Por que PR-AUC é Crítica no Desbalanceamento?}{%
+        Com \textbf{28,25\%} graves/fatais e \textbf{7,18\%} fatais (Q4: 6,99\%), o Dummy acerta \textbf{93,01\%} em acurácia com Recall = 0\%. A \textbf{PR-AUC} isola o ganho real sobre a prevalência base.
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 14 — COMPARACAO DE MODELOS EM Q4 — CENARIOS A E B
+\begin{frame}{Comparação de Modelos em Teste Prospectivo Q4 ($n=19.249$)}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ XGBoost (Cenários A e B) Supera Baselines em ROC-AUC, PR-AUC e F1}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.545\linewidth}
+      {\fontsize{6.8}{8.2}\selectfont
+      \renewcommand{\arraystretch}{1.08}
+      \setlength{\tabcolsep}{2.2pt}
+      \begin{tabular}{@{} l ccc ccc @{}}
+        \toprule
+        \rowcolor{UfalBlue}
+        & \multicolumn{3}{c}{\textbf{\textcolor{white}{Cenário A (Pré)}}} & \multicolumn{3}{c}{\textbf{\textcolor{white}{Cenário B (Pós)}}} \\
+        \rowcolor{UfalBlue}
+        \textbf{\textcolor{white}{Modelo (Q4 G/F)}} & \textbf{\textcolor{white}{ROC}} & \textbf{\textcolor{white}{PR}} & \textbf{\textcolor{white}{F1*}} & \textbf{\textcolor{white}{ROC}} & \textbf{\textcolor{white}{PR}} & \textbf{\textcolor{white}{F1*}} \\
+        \midrule
+        Dummy (Base) & 0,500 & 0,283 & 0,000 & 0,500 & 0,283 & 0,000 \\
+        \rowcolor{SlateBg}
+        Reg.\ Logística & 0,615 & 0,383 & 0,458 & 0,703 & 0,517 & 0,503 \\
+        Árvore Decisão & 0,598 & 0,367 & 0,448 & 0,681 & 0,484 & 0,483 \\
+        \rowcolor{SlateBg}
+        Random Forest & 0,616 & 0,388 & 0,459 & 0,695 & 0,509 & 0,493 \\
+        \rowcolor{GreenBg}
+        \textbf{XGBoost} & \textbf{0,622} & \textbf{0,395} & \textbf{0,460} & \textbf{0,709} & \textbf{0,529} & \textbf{0,507} \\
+        LightGBM & 0,621 & 0,395 & 0,459 & 0,708 & 0,526 & 0,507 \\
+        \bottomrule
+      \end{tabular}}
+      \vspace{0.08cm}
+      \CardBox{UfalBlue}{BlueBg}{Destaques Quantitativos (XGBoost em Q4)}{%
+        \begin{citemize}
+          \item \textbf{Cen.\ A (G/F):} ROC \textbf{0,6224}, PR \textbf{0,3949} (+40\% vs.\ base), Recall \textbf{79,77\%} (thr 0,4157).
+          \item \textbf{Cen.\ B (G/F):} ROC \textbf{0,7088}, PR \textbf{0,5285} (+87\% vs.\ base), Prec.\ \textbf{42,40\%}, Rec.\ \textbf{63,09\%}.
+          \item \textbf{Fatal (\texttt{alvo\_fatal}, base 0,0699):} ROC \textbf{0,7259} / PR \textbf{0,1877} (A) e ROC \textbf{0,8362} / PR \textbf{0,3527} (B — \textbf{5,0$\times$} base).
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.435\linewidth}
+      \centering
+      \includegraphics[width=\linewidth,height=5.20cm,keepaspectratio]{../figures/fig04_modelagem_roc_pr_comparacao.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 15 — EXPLICABILIDADE GLOBAL & LOCAL TREESHAP
+\begin{frame}{Explicabilidade Global \& Local TreeSHAP (+ Caso Real em Alagoas)}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ Fatores Estruturais vs.\ Triagem e Auditoria do Caso ID 726670}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=\linewidth,height=3.10cm,keepaspectratio]{../figures/fig05_shap_importancia_cenario_a_b.png}
+    \end{column}
+    \begin{column}{0.49\linewidth}
+      \centering
+      \includegraphics[width=\linewidth,height=3.10cm,keepaspectratio]{../figures/fig06_matriz_confusao_e_caso_alagoas.png}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.06cm}
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.485\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{Importância Global TreeSHAP (Mean $|\text{SHAP}|$)}{%
+        \begin{citemize}
+          \item \textbf{Cenário A:} \texttt{latitude} (0,179), \texttt{pista\_simples} (0,142), \texttt{hora\_cos} (0,104), \texttt{km} (0,069), \texttt{longitude} (0,065).
+          \item \textbf{Cenário B:} \texttt{latitude} (0,174), \texttt{Colisão frontal} (0,155), \texttt{Atropelamento} (0,140), \texttt{Incêndio} (0,135, prot.), \texttt{veiculos} (0,134).
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.495\linewidth}
+      \CardBox{RedBrand}{RedBg}{Caso Real Q4 Alagoas (\texttt{ID 726670} --- Junqueiro)}{%
+        \begin{citemize}
+          \item \textbf{Contexto:} 22/10/2025, 05h20, BR-101 km 187,9, Pista Simples, Atropelamento de Pedestre (Real: \emph{Fatais}).
+          \item \textbf{Predição Cen.\ B:} \textbf{92,12\%} $\bullet$ SHAP: Atropelamento (\textbf{+1,481}), \texttt{veiculos} (+0,315), \texttt{latitude} (+0,195), Pedestre na pista (+0,161).
+        \end{citemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 16 — DBSCAN HAVERSINE — BR VS AL
+\section{DBSCAN e Extras}
+\setblockaccent{RedBrand}
+\begin{frame}{DBSCAN Haversine: Brasil (330 Clusters) vs.\ Alagoas (29 Clusters)}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ 51,04\% dos Óbitos Alagoanos Concentrados em 29 Trechos Críticos}
+
+  \begin{center}
+    \includegraphics[width=0.95\linewidth,height=3.20cm,keepaspectratio]{../figures/fig07_dbscan_blackspots_alagoas.png}
+  \end{center}
+  \vspace{-0.12cm}
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.36\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{Escala Nacional vs.\ Estadual}{%
+        \begin{citemize}
+          \item \textbf{BR ($\varepsilon=1{,}5$ km, min=20):} 330 clusters; 47,40\% sinistros; \textbf{21,63\% óbitos} (Silh.\ 0,5304).
+          \item \textbf{AL ($\varepsilon=1{,}5$ km, min=5):} \textbf{29 clusters}; \textbf{64,39\%} sinistros (405); \textbf{51,04\% óbitos} (49/96); Silh.\ \textbf{0,6554}.
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.615\linewidth}
+      {\fontsize{6.8}{8.2}\selectfont
+      \renewcommand{\arraystretch}{1.08}
+      \setlength{\tabcolsep}{2.2pt}
+      \begin{tabular}{@{} l p{4.2cm} c c c c @{}}
+        \toprule
+        \rowcolor{RedBrand}
+        \textbf{\textcolor{white}{\#}} & \textbf{\textcolor{white}{Trecho / Município (AL)}} & \textbf{\textcolor{white}{Ocorr.}} & \textbf{\textcolor{white}{Mortos}} & \textbf{\textcolor{white}{G/F}} & \textbf{\textcolor{white}{Score}} \\
+        \midrule
+        \textbf{\#1} & BR-316 km 255--271,9 (\textbf{Satuba}) & 48 & \textbf{9} & 33,3\% & \textbf{93,0} \\
+        \rowcolor{SlateBg}
+        \textbf{\#2} & BR-104 km 73--93,5 (\textbf{Rio Largo}) & 57 & \textbf{4} & 35,1\% & \textbf{92,5} \\
+        \textbf{\#3} & BR-104 km 33--37,2 (\textbf{União Palm.}) & 20 & \textbf{2} & 55,0\% & \textbf{44,0} \\
+        \bottomrule
+      \end{tabular}}
+      \vspace{0.04cm}
+      \par{\scriptsize\textcolor{MutedText}{Score $= 5\times\text{mortos} + 2\times\text{graves} + 0{,}5\times\text{ocorr.}$ $\bullet$ \#1 Satuba: Pista Simples, 68,8\% rural, Frontal. \#3 União: 60\% noite, 45\% FDS.}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 17 — RECURSOS EXTRAS (+1 A +2 PTS)
+\setblockaccent{AmberBrand}
+\begin{frame}{Recursos Extras (+1,0 a +2,0 pts): Dashboard, Folium, API e LLM}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ Módulo \texttt{05\_dashboard\_e\_llm.py} em Produção Local}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.485\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{1. Dashboard HTML5 \& Mapa Folium Interativo}{%
+        \begin{citemize}
+          \item \textbf{Dashboard Executivo (\texttt{Dashboard\_Executivo\_PRF2025.html}):} KPIs nacionais vs.\ AL, ranking dos 29 blackspots de AL, comparativo Q4 e os 4 insights acionáveis.
+          \item \textbf{Mapa Folium (\texttt{mapa\_blackspots\_prf2025.html}):} camadas para os 330 clusters BR e 29 clusters AL com popups de severidade e causa predominante.
+        \end{citemize}
+      }
+      \CardBox{GreenBrand}{GreenBg}{2. Simulador ao Vivo \texttt{POST /api/simular}}{%
+        \begin{citemize}
+          \item Recebe UF, BR, km, pista, horário, clima, traçado e tipologia; geolocaliza via \texttt{km\_geo\_lookup.json}.
+          \item Aplica calibração \emph{prior-shift} e retorna probabilidade (Cenários A, B e Fatal) + barras \textbf{TreeSHAP}.
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.495\linewidth}
+      \CardBox{AmberBrand}{AmberBg}{3. Motor LLM Operacional \texttt{POST /api/resumo\_llm}}{%
+        \begin{citemize}
+          \item Conectado ao \texttt{llama.cpp} offline (\texttt{llama-3.2-3b-instruct} Q4\_K\_M) com fallback estruturado auditado.
+          \item Converte escore + fatores SHAP em \textbf{Briefing Tático de 4 tópicos} ($\le$110 palavras): Diagnóstico, Patrulhamento, Engenharia e Meta 90 dias.
+        \end{citemize}
+      }
+      \CardBox{SlateLine}{SlateBg}{\textcolor{HeroDark}{Exemplo Real Gerado (BR-316 km 260, Satuba/AL, 02h)}}{%
+        \textbf{Saída:} Risco G/F \textbf{45,1\% (ALTO)} | Fatal \textbf{28,2\%} | Drivers SHAP: \texttt{latitude} (+0,270), \texttt{hora\_cos} (+0,133), \texttt{pista\_simples} (+0,128), \texttt{BR-316} (+0,112) $\to$ briefing tático gerado via \texttt{llama.cpp} offline.
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 18 — LIMITACOES CRITICAS
+\section{Limitações e Decisão}
+\setblockaccent{RedBrand}
+\begin{frame}{Limitações Críticas \& Transparência Metodológica}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ Fronteiras da Análise e Cuidados na Implantação}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.485\linewidth}
+      \CardBox{RedBrand}{RedBg}{1. Efeito \emph{Chaining} do DBSCAN em Eixos Densos}{%
+        \begin{citemize}
+          \item Em rodovias metropolitanas contínuas (ex.: BR-101/SC em São José km 0,6--226,9 e Itajaí km 4,0--170,0), $\varepsilon=1{,}5$ km encadeia pontos sequenciais em megaclusters.
+          \item \textbf{Mitigação futura:} HDBSCAN ou restrição por extensão máxima em km.
+        \end{citemize}
+      }
+      \CardBox{AmberBrand}{AmberBg}{2. Ausência de VDM (Volume Diário Médio)}{%
+        \begin{citemize}
+          \item A base PRF não traz fluxo veicular por trecho; logo, estimamos \textbf{letalidade condicional por sinistro}, não taxa de exposição por veículo-km.
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.495\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{3. Desbalanceamento \& Teto Cenário A vs.\ B}{%
+        \begin{citemize}
+          \item No Cenário A (PR-AUC 0,3949), fatores humanos dinâmicos (velocidade, álcool, manobra) não existem antes do sinistro.
+          \item Exige calibração de limiar (Ago--Set) e revisão periódica contra deriva temporal.
+        \end{citemize}
+      }
+      \CardBox{SlateLine}{SlateBg}{\textcolor{HeroDark}{4. Subnotificação Rural \& Omissão de Registro}}{%
+        \begin{citemize}
+          \item Possível sub-registro de sinistros leves em trechos rurais distantes de postos PRF, além de 1.000 casos com clima \emph{'Ignorado'} (MNAR) e 3.823 divergências em \texttt{pessoas}.
+        \end{citemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLIDE 19 — FECHAMENTO & JUSTIFICATIVA DA DECISAO FINAL
+\setblockaccent{UfalBlue}
+\begin{frame}{Fechamento \& Justificativa da Decisão Final}
+  \framesubtitle{Bloco 2: Apresentação Técnica $\bullet$ Evidência $\to$ Decisão Integrada $\to$ Impacto Mensurável}
+
+  \begin{columns}[T,totalwidth=\linewidth]
+    \begin{column}{0.32\linewidth}
+      \CardBox{RedBrand}{RedBg}{Evidência Consolidada}{%
+        \begin{citemize}
+          \item Alagoas tem \textbf{13,67\%} de letalidade vs.\ \textbf{7,18\%} BR ($\text{OR}=2{,}06$).
+          \item Pista simples ($\text{OR}=2{,}21$), noite/madrugada ($\text{OR}=2{,}10$) e frontal/pedestre ($\text{OR}=8{,}87$).
+          \item \textbf{29 blackspots} em AL retêm \textbf{51,04\%} dos óbitos; demais mortes são rurais dispersas.
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.33\linewidth}
+      \CardBox{UfalBlue}{BlueBg}{Decisão Recomendada}{%
+        \begin{citemize}
+          \item Engenharia viária prioritária nos 29 blackspots AL (Satuba, Rio Largo, União dos Palmares).
+          \item Escala móvel ($\ge$25\%) para 22h--05h/FDS via Cenário A.
+          \item Triagem SAMU/PRF via \textbf{XGBoost Cenário B + TreeSHAP + LLM} + validação no boletim.
+        \end{citemize}
+      }
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \CardBox{GreenBrand}{GreenBg}{Impacto \& KPIs Alvo}{%
+        \begin{citemize}
+          \item \textbf{-15\%} graves/fatais e \textbf{-20\%} óbitos em 6 meses nos 29 blackspots.
+          \item \textbf{-12\%} sinistros fatais noturnos/FDS em 90 dias.
+          \item \textbf{$\ge$75\%} cobertura prioritária na triagem pós-chamado.
+          \item \textbf{-50\%} campos \emph{'Ignorado'} em 120 dias.
+        \end{citemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.18cm}
+  \noindent\setlength{\fboxrule}{0.95pt}\setlength{\fboxsep}{6pt}%
+  \fcolorbox{UfalBlue}{BlueBg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \centering
+      {\normalsize\textbf{\textcolor{UfalBlue}{Obrigado! Perguntas \& Demonstração do Dashboard / Simulador}}}\\[0.12em]
+      {\scriptsize\textcolor{TextDark}{Robert Rodrigo Oliveira Costa $\bullet$ Instituto de Computação -- UFAL $\bullet$ Semestre 2026.1}}
+    }%
+  }
+\end{frame}
+
+\end{document}
